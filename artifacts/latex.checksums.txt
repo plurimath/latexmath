@@ -1,10 +1,10 @@
 # Written by scripts/compile.rb. Envelope checksums are Parsanol's own;
 # the sha256 lines are of the files' bytes.
-artifact_checksum sha256:8243828c72faa31eabf02f3eaf9f4743d5faf1898bbd1516a05c9fa48f7a95a8
-compiler_version 1.3.134
+artifact_checksum sha256:4f337dad638b6ff42bf7e16d6d0e16c0399b8189efbcae64dae5da5d30bd119e
+compiler_version 1.7.1.1
 edition 2
 source_hash sha256:7df8aaf22ff73024a5dae6621e54e4794488fa9c8a0f7ba5241ca0dc1ed858d4
-artifacts/latex.json sha256:b6e2027c917e537458d821ab7459c24c133e5b203d305f354fc16be7a0b1a317
+artifacts/latex.json sha256:96df2466e50e51ac88b9d2d5bf07b20ce53dcb7f5ba380376a7d9b318c90c9dc
 bindings ruby checksum sha256:57e974bcea8eff4a8b49ee95c7c8a3b2d61b16aececf58e4ce06b315de357957
 artifacts/latex.bindings.ruby.json sha256:0ed2ac9d681421c1ca6d1fdc93eff588d9256ba0ff44101bfba3c344b9c7831c
 bindings rs checksum sha256:52ff5e740754b65992ea2de1233942104759b998fb686d5508952ddd92a98e61
