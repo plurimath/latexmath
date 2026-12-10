@@ -580,19 +580,19 @@ class Generator
       .then { |r| with_command_vocabulary(r) }
   end
 
-  # {a \atop b} stacks like {a \over b}; Plurimath reads both as Over. The
-  # alternatives copy the \over shapes and sit beside them (the braced one
-  # in over_class, the infix one in expression).
+  # {a \atop b}, {a \brace b} and {a \brack b} stack like {a \over b};
+  # Plurimath reads them all as Over (the bar/brace/brack glyph is the
+  # consumer's Over).
   def with_atop(rules)
     over_atop = lambda do |exprs, rule|
       exprs.transform_values do |expr|
         alts = expr.first == "alt" ? expr.drop(1) : [expr]
         over = alts.index { |a| Array(a).flatten.include?("\\over") }
         abort "\\over alternative not found in #{rule}" if over.nil?
-        atop = deep_with_atop(alts[over])
+        variants = STACK_SYMBOLS.map { |sym| deep_substitute(alts[over], "\\over", sym) }
         # A body that was not an alternative list becomes one of two
         # alternatives (itself, and its \atop variant).
-        ["alt", *alts.insert(over.next, atop)]
+        ["alt", *alts.insert(over.next, *variants)]
       end
     end
     rules
@@ -600,16 +600,19 @@ class Generator
       .merge("over_class" => over_atop.(rules.fetch("over_class"), "over_class"))
   end
 
-  # The \over alternative of the rule again, with \atop in its place.
-  def deep_with_atop(over_alt)
+  STACK_SYMBOLS = ["\\atop", "\\brace", "\\brack"].freeze
+
+  # The \over alternative of the rule again, with the stacking symbol in
+  # its place.
+  def deep_substitute(over_alt, from, to)
     return over_alt if over_alt.is_a?(String)
 
     case over_alt.first
-    when "as" then ["as", over_alt[1], deep_with_atop(over_alt[2])]
-    when "seq" then ["seq", *over_alt.drop(1).map { |n| deep_with_atop(n) }]
-    when "alt" then ["alt", *over_alt.drop(1).map { |n| deep_with_atop(n) }]
-    when "rep" then ["rep", over_alt[1], over_alt[2], over_alt[3], deep_with_atop(over_alt[4])]
-    when "str" then over_alt[1] == "\\over" ? ["str", "\\atop"] : over_alt
+    when "as" then ["as", over_alt[1], deep_substitute(over_alt[2], from, to)]
+    when "seq" then ["seq", *over_alt.drop(1).map { |n| deep_substitute(n, from, to) }]
+    when "alt" then ["alt", *over_alt.drop(1).map { |n| deep_substitute(n, from, to) }]
+    when "rep" then ["rep", over_alt[1], over_alt[2], over_alt[3], deep_substitute(over_alt[4], from, to)]
+    when "str" then over_alt[1] == from ? ["str", to] : over_alt
     else over_alt
     end
   end

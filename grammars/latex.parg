@@ -83,18 +83,24 @@ grammar Latex version "0.1.0" {
     / iteration__dot
     / (iteration__dot) as dividend "\\over" (iteration__dot) as divisor [expression__dot]
     / (iteration__dot) as dividend "\\atop" (iteration__dot) as divisor [expression__dot]
+    / (iteration__dot) as dividend "\\brace" (iteration__dot) as divisor [expression__dot]
+    / (iteration__dot) as dividend "\\brack" (iteration__dot) as divisor [expression__dot]
   }
   expression__comma = {
       iteration__comma expression__comma
     / iteration__comma
     / (iteration__comma) as dividend "\\over" (iteration__comma) as divisor [expression__comma]
     / (iteration__comma) as dividend "\\atop" (iteration__comma) as divisor [expression__comma]
+    / (iteration__comma) as dividend "\\brace" (iteration__comma) as divisor [expression__comma]
+    / (iteration__comma) as dividend "\\brack" (iteration__comma) as divisor [expression__comma]
   }
   expression__arabic = {
       iteration__arabic expression__arabic
     / iteration__arabic
     / (iteration__arabic) as dividend "\\over" (iteration__arabic) as divisor [expression__arabic]
     / (iteration__arabic) as dividend "\\atop" (iteration__arabic) as divisor [expression__arabic]
+    / (iteration__arabic) as dividend "\\brace" (iteration__arabic) as divisor [expression__arabic]
+    / (iteration__arabic) as dividend "\\brack" (iteration__arabic) as divisor [expression__arabic]
   }
   iteration__dot = (sequence__dot) as sequence (iteration__dot) as expression / sequence__dot [expression__dot]
   iteration__comma = (sequence__comma) as sequence (iteration__comma) as expression / sequence__comma [expression__comma]
@@ -6081,14 +6087,20 @@ grammar Latex version "0.1.0" {
   over_class__dot = {
       ("{" ((*(expression__dot)) as items) as dividend "\\over" ((*(expression__dot)) as items) as divisor "}" / ((left_right__dot) as left_right) as power power intermediate_exp__dot / ((left_right__dot) as left_right) as base base intermediate_exp__dot) as over
     / ("{" ((*(expression__dot)) as items) as dividend "\\atop" ((*(expression__dot)) as items) as divisor "}" / ((left_right__dot) as left_right) as power power intermediate_exp__dot / ((left_right__dot) as left_right) as base base intermediate_exp__dot) as over
+    / ("{" ((*(expression__dot)) as items) as dividend "\\brace" ((*(expression__dot)) as items) as divisor "}" / ((left_right__dot) as left_right) as power power intermediate_exp__dot / ((left_right__dot) as left_right) as base base intermediate_exp__dot) as over
+    / ("{" ((*(expression__dot)) as items) as dividend "\\brack" ((*(expression__dot)) as items) as divisor "}" / ((left_right__dot) as left_right) as power power intermediate_exp__dot / ((left_right__dot) as left_right) as base base intermediate_exp__dot) as over
   }
   over_class__comma = {
       ("{" ((*(expression__comma)) as items) as dividend "\\over" ((*(expression__comma)) as items) as divisor "}" / ((left_right__comma) as left_right) as power power intermediate_exp__comma / ((left_right__comma) as left_right) as base base intermediate_exp__comma) as over
     / ("{" ((*(expression__comma)) as items) as dividend "\\atop" ((*(expression__comma)) as items) as divisor "}" / ((left_right__comma) as left_right) as power power intermediate_exp__comma / ((left_right__comma) as left_right) as base base intermediate_exp__comma) as over
+    / ("{" ((*(expression__comma)) as items) as dividend "\\brace" ((*(expression__comma)) as items) as divisor "}" / ((left_right__comma) as left_right) as power power intermediate_exp__comma / ((left_right__comma) as left_right) as base base intermediate_exp__comma) as over
+    / ("{" ((*(expression__comma)) as items) as dividend "\\brack" ((*(expression__comma)) as items) as divisor "}" / ((left_right__comma) as left_right) as power power intermediate_exp__comma / ((left_right__comma) as left_right) as base base intermediate_exp__comma) as over
   }
   over_class__arabic = {
       ("{" ((*(expression__arabic)) as items) as dividend "\\over" ((*(expression__arabic)) as items) as divisor "}" / ((left_right__arabic) as left_right) as power power intermediate_exp__arabic / ((left_right__arabic) as left_right) as base base intermediate_exp__arabic) as over
     / ("{" ((*(expression__arabic)) as items) as dividend "\\atop" ((*(expression__arabic)) as items) as divisor "}" / ((left_right__arabic) as left_right) as power power intermediate_exp__arabic / ((left_right__arabic) as left_right) as base base intermediate_exp__arabic) as over
+    / ("{" ((*(expression__arabic)) as items) as dividend "\\brace" ((*(expression__arabic)) as items) as divisor "}" / ((left_right__arabic) as left_right) as power power intermediate_exp__arabic / ((left_right__arabic) as left_right) as base base intermediate_exp__arabic) as over
+    / ("{" ((*(expression__arabic)) as items) as dividend "\\brack" ((*(expression__arabic)) as items) as divisor "}" / ((left_right__arabic) as left_right) as power power intermediate_exp__arabic / ((left_right__arabic) as left_right) as base base intermediate_exp__arabic) as over
   }
   array_begin = "\\begin{" (("array") as literal) as environment "}"
   array_args__dot = "{" (expression__dot) as args "}"
