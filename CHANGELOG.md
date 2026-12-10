@@ -4,6 +4,21 @@
 
 ### Added
 
+- The grammar reads the real-LaTeX vocabulary of the KaTeX screenshotter
+  corpus (plurimath-rs#65): the `aligned`/`alignedat`/`gather`/`gathered`/
+  `equation`/`rcases` environments, the `\cr`/`\newline` row breaks,
+  `\pod`, `\dfrac`/`\tfrac`/`\dbinom`/`\tbinom`, `\frac12` digit
+  arguments, `\textcolor`/`\colorbox`/`\fcolorbox`, the size, style, text
+  and old-font commands with `\big`…`\Biggl`, the cancel and phantom
+  variants, the math-class and lap wrappers, the arrow accents and the
+  extensible arrows, `\nolimits`/`\nobreak`/`\nonumber`/`\notag`, the
+  kern/hspace spacings, `\operatorname` without braces and starred, the
+  `\lvert`/`\lVert`/long-relation/`\TeX`/`\LaTeX`/`\updownarrow`
+  spellings, the bare `~` and backtick, and `{a \atop b}`. Before, these
+  inputs were refused; 85 of the corpus's 128 sources now parse (37
+  before). See docs/parser-contract.adoc ("KaTeX corpus stage
+  vocabulary") for the shape each addition reads as and for what stays
+  refused.
 - The grammar reads the `cases` environment (`\begin{cases} ... \end{cases}`)
   like the other environments. Before, it was refused.
 - `Latexmath::Model::MathSymbol` carries `value` and `kind` as model

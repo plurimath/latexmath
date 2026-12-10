@@ -439,7 +439,7 @@ class Generator
     @data = JSON.parse(data_bytes)
     abort "unsupported data format #{@data['format']}" unless @data["format"] == FORMAT
     @markers = @data["markers"].map { |m| m["name"] }
-    @rules, @normalizer = Shapes.normalize(with_boxed(@data["rules"].to_h), @markers)
+    @rules, @normalizer = Shapes.normalize(with_boxed(with_corpus_vocabulary(@data["rules"].to_h)), @markers)
     @specialised = specialised_rules.to_h { |n| [n, true] }
     @plurimath_specialised = @specialised.keys
     @defined = {}
@@ -496,6 +496,323 @@ class Generator
   end
 
   def tree_rule(marker) = "#{TREE_CAPTURE}__#{marker}"
+
+  # ---- stage vocabulary for the KaTeX screenshotter corpus (plurimath-rs#65) ----
+  #
+  # Same contract as with_boxed: the exported legacy oracle in
+  # data/latex-atoms.json is never rewritten, and every alternative here is
+  # additive, so the tree of any source the grammar already read is
+  # unchanged. Like the legacy vocabulary, command alternatives carry no
+  # letter lookahead (the preprocessing strips the spaces that delimit a
+  # command name, so \Huge x arrives as \Hugex); spellings that extend a
+  # stage name (\bigcup vs \big, \slash vs \sl) are repeated ahead of the
+  # stage alternatives, longest first. The command names flow to Plurimath's
+  # LaTeX mapper, which resolves the ones that stand for an existing class
+  # (dfrac -> frac, pod -> mod, bcancel -> cancel, ...) and passes the
+  # wrapper commands through to their argument.
+  EXTRA_ENVIRONMENTS = %w[aligned alignedat gather gathered equation rcases].freeze
+  ROW_BREAKS = %w[cr newline].freeze
+  ROW_BREAK_CAPTURE = "\\\\".freeze
+  MOD_LITERALS = %w[pod].freeze
+  FRACTION_COMMANDS = %w[dfrac tfrac].freeze
+  BINOM_COMMANDS = %w[dbinom tbinom].freeze
+  FONT_COMMANDS = %w[
+    scriptscriptstyle scriptstyle textstyle normalsize footnotesize
+    scriptsize tiny Huge LARGE Large huge small large
+    mathsfit boldsymbol mathnormal mathscr
+    textnormal textup textmd textsl textsc textsf texttt
+    tt sc sl it
+  ].freeze
+  # Delimiter sizing: consumed with its operand (\big x keeps x).
+  SIZES = %w[Biggl biggl Bigg bigg Bigl bigl Bigm bigm Bigr bigr Big big].freeze
+  # The data/latex-symbols.json spellings a stage name extends; they must
+  # stay ahead of the stage commands (\bigcup, \smallsetminus, \slash, ...).
+  CONFLICT_PREFIXES = %w[big small sc sl].freeze
+  UNARY_ALIASES = %w[bcancel xcancel vphantom hphantom].freeze
+  # No Plurimath model wraps the argument, so these read through the fonts
+  # node (a FontStyle the writers pass through for an unknown name); the
+  # argument stays visible. (\atop is infix; see with_atop.)
+  WRAP_IN_FONT = %w[
+    mathop mathbin mathrel mathpunct mathord mathinner mathllap mathrlap
+    mathclap llap rlap clap raisebox reflectbox tag
+  ].freeze
+  # Consumed as a space: no Plurimath model for them (\nolimits still
+  # leaves ^/_ as side scripts).
+  CONSUME = %w[nolimits nobreak nonumber notag].freeze
+  # \kern 1em and friends read as a space.
+  KERN_COMMANDS = %w[hspace kern mkern mskip].freeze
+  KERN_UNITS = %w[mu em ex px pt mm cm in bp dd cc sp].freeze
+  # \overrightarrow{AB}: the command reads as a unary accent over its body
+  # (the sinh argument shape); Plurimath builds the arrow symbol itself.
+  OVERSET_ARROWS = %w[overrightarrow overleftarrow overleftrightarrow].freeze
+  UNDERTSET_ARROWS = %w[underleftarrow underrightarrow underleftrightarrow].freeze
+  SYMBOL_SPELLINGS = %w[lvert rvert rVert TeX LaTeX updownarrow].freeze
+  LONG_RELATIONS = %w[
+    longrightarrow Longrightarrow longleftarrow Longleftarrow
+    longleftrightarrow Longleftrightarrow longmapsto
+  ].freeze
+  BARE_SYMBOLS = ["`", "~"].freeze
+  EXTENSIBLE_ARROWS = %w[
+    xrightarrow xleftarrow xleftrightarrow xrightleftarrows xleftrightarrows
+    xmapsto xhookrightarrow xhookleftarrow
+    xrightleftharpoons xleftrightharpoons xtwoheadrightarrow xtwoheadleftarrow
+    xrightequilibrium xleftequilibrium
+    xrightharpoonup xrightharpoondown xleftharpoonup xleftharpoondown
+    xRightarrow xLeftarrow xLeftrightarrow
+  ].freeze
+
+  def conflicting_spellings
+    @conflicting_spellings ||= begin
+      data = JSON.parse(File.read(File.join(ROOT, "data/latex-symbols.json")))
+      data.fetch("symbols").map { |s| s.fetch("spelling") }
+           .select { |spelling| CONFLICT_PREFIXES.any? { |p| spelling.start_with?(p) } }
+           .sort_by { |s| -s.length }
+    end
+  end
+
+  def with_corpus_vocabulary(rules)
+    rules
+      .then { |r| with_environments(r) }
+      .then { |r| with_row_breaks(r) }
+      .then { |r| with_mod_family(r) }
+      .then { |r| with_fraction_and_color_commands(r) }
+      .then { |r| with_atop(r) }
+      .then { |r| with_command_vocabulary(r) }
+  end
+
+  # {a \atop b} stacks like {a \over b}; Plurimath reads both as Over. The
+  # alternatives copy the \over shapes and sit beside them (the braced one
+  # in over_class, the infix one in expression).
+  def with_atop(rules)
+    over_atop = lambda do |exprs, rule|
+      exprs.transform_values do |expr|
+        alts = expr.first == "alt" ? expr.drop(1) : [expr]
+        over = alts.index { |a| Array(a).flatten.include?("\\over") }
+        abort "\\over alternative not found in #{rule}" if over.nil?
+        atop = deep_with_atop(alts[over])
+        # A body that was not an alternative list becomes one of two
+        # alternatives (itself, and its \atop variant).
+        ["alt", *alts.insert(over.next, atop)]
+      end
+    end
+    rules
+      .merge("expression" => over_atop.(rules.fetch("expression"), "expression"))
+      .merge("over_class" => over_atop.(rules.fetch("over_class"), "over_class"))
+  end
+
+  # The \over alternative of the rule again, with \atop in its place.
+  def deep_with_atop(over_alt)
+    return over_alt if over_alt.is_a?(String)
+
+    case over_alt.first
+    when "as" then ["as", over_alt[1], deep_with_atop(over_alt[2])]
+    when "seq" then ["seq", *over_alt.drop(1).map { |n| deep_with_atop(n) }]
+    when "alt" then ["alt", *over_alt.drop(1).map { |n| deep_with_atop(n) }]
+    when "rep" then ["rep", over_alt[1], over_alt[2], over_alt[3], deep_with_atop(over_alt[4])]
+    when "str" then over_alt[1] == "\\over" ? ["str", "\\atop"] : over_alt
+    else over_alt
+    end
+  end
+
+  def with_environments(rules)
+    rules.merge("environment" => rules.fetch("environment").transform_values do |expr|
+      names = expr.drop(1).filter_map { |a| a.dig(2, 1) }
+      # PEG ordered choice: a name that prefixes a longer one (align /
+      # aligned, gather / gathered) must be tried after it.
+      ["alt", *(names + EXTRA_ENVIRONMENTS).uniq.sort_by { |n| -n.length }.map do |e|
+        ["as", "environment", ["str", e]]
+      end]
+    end)
+  end
+
+  # \cr and \newline break the row like \\\\; they share its capture (the
+  # configuration renames it to row_break), and they must win before the
+  # symbol spellings can read \cr as the letters c, r.
+  def with_row_breaks(rules)
+    additions = ROW_BREAKS.map do |name|
+      ["as", ROW_BREAK_CAPTURE, ["seq", ["ref", "slash"], ["str", name]]]
+    end
+    rules.merge("symbol_text_or_integer" => rules.fetch("symbol_text_or_integer").transform_values do |expr|
+      alts = expr.drop(1)
+      idx = alts.index { |a| Array(a).flatten.include?("symbol_class_commands") }
+      abort "symbol_class_commands alternative not found in symbol_text_or_integer" if idx.nil?
+      ["alt", *alts.insert(idx, *additions)]
+    end)
+  end
+
+  def with_mod_family(rules)
+    additions = MOD_LITERALS.map { |name| ["as", "binary", ["str", name]] }
+    rules.merge("underover_classes" => rules.fetch("underover_classes").transform_values do |expr|
+      ["alt", *expr.drop(1), *additions]
+    end)
+  end
+
+  # \dfrac/\tfrac keep their own literal (the mapper maps them to frac);
+  # \frac12 reads two single-digit arguments before the argument rules can
+  # read 12 as one number. \textcolor and friends share the \color node:
+  # first_value is the color, second_value the colored body (\fcolorbox
+  # drops its border-color argument, which Plurimath has no model for).
+  def with_fraction_and_color_commands(rules)
+    binary_arg = ->(capture) { ["as", capture, ["ref", "intermediate_exp"]] }
+    two_args = lambda do |name|
+      ["as", "binary", ["seq", ["ref", "slash"],
+        ["as", "binary", ["str", name]],
+        binary_arg.(:first_value), binary_arg.(:second_value)]]
+    end
+    digit = ["re", "[0-9]"]
+    frac_digits = ["as", "binary", ["seq", ["ref", "slash"],
+      ["as", "binary", ["str", "frac"]],
+      ["as", "first_value", digit], ["as", "second_value", digit]]]
+    body = ["rep", 0, 1, "maybe", ["as", "second_value", ["ref", "intermediate_exp"]]]
+    textcolor = ["as", "binary", ["seq", ["ref", "slash"],
+      ["as", "binary", ["str", "textcolor"]],
+      ["as", "first_value", ["ref", "color"]], body]]
+    colorbox = ["as", "binary", ["seq", ["ref", "slash"],
+      ["as", "binary", ["str", "colorbox"]],
+      ["as", "first_value", ["ref", "color"]],
+      ["as", "second_value", ["ref", "intermediate_exp"]]]]
+    fcolorbox = ["as", "binary", ["seq", ["ref", "slash"],
+      ["as", "binary", ["str", "fcolorbox"]],
+      ["as", "first_value", ["ref", "color"]],
+      # the border color: the color rule consumes its own braces
+      ["ref", "color"],
+      ["as", "second_value", ["ref", "intermediate_exp"]]]]
+    additions = [frac_digits, *FRACTION_COMMANDS.map { |n| two_args.(n) },
+                 *BINOM_COMMANDS.map { |n| two_args.(n) },
+                 textcolor, colorbox, fcolorbox]
+    rules.merge("binary_functions" => rules.fetch("binary_functions").transform_values do |expr|
+      ["alt", *additions, *expr.drop(1)]
+    end)
+  end
+
+  # Everything on symbol_class_commands, prepended so the stage
+  # alternatives win before the symbol spellings can read them letterwise.
+  # Spellings that extend a stage name come first, longest ahead of
+  # shortest (\bigcup before \big).
+  def with_command_vocabulary(rules)
+    additions = [
+      *conflicting_spellings.map { |s| spelling_alternative(s) },
+      *UNARY_ALIASES.map { |n| unary_alternative(n) },
+      *(OVERSET_ARROWS + UNDERTSET_ARROWS).map { |n| unary_alternative(n) },
+      smash_alternative,
+      *WRAP_IN_FONT.map { |n| font_alternative(n) },
+      *CONSUME.map { |n| consume_alternative(n) },
+      *KERN_COMMANDS.flat_map { |n| kern_alternatives(n) },
+      *EXTENSIBLE_ARROWS.flat_map { |n| extensible_arrow_alternative(n) },
+      *FONT_COMMANDS.map { |n| font_alternative(n) },
+      *SIZES.map { |n| font_alternative(n) },
+      *SYMBOL_SPELLINGS.map { |n| symbol_alternative(n) },
+      *LONG_RELATIONS.map { |n| symbol_alternative(n) },
+      *operatorname_alternatives,
+      *BARE_SYMBOLS.map { |c| ["as", "symbols", ["str", c]] },
+    ]
+    rules.merge("symbol_class_commands" => rules.fetch("symbol_class_commands").transform_values do |expr|
+      ["alt", *additions, *expr.drop(1)]
+    end)
+  end
+
+  # \bcancel 5, \bcancel{5}, \vphantom{x}: the unary argument shapes of
+  # the legacy vocabulary, with the matched name for the mapper to alias.
+  def unary_alternative(name)
+    ["as", "unary_functions", ["seq", ["ref", "slash"],
+      ["as", "unary", ["str", name]],
+      ["as", "first_value", ["alt", ["ref", "left_right"], ["ref", "intermediate_exp"]]]]]
+  end
+
+  def command_prefix(name)
+    ["seq", ["ref", "slash"], ["str", name]]
+  end
+
+  # \smash[b]{2}: the optional bracket argument is consumed uncaptured so
+  # the fonts node wraps only the braced body.
+  def smash_alternative
+    optional_bracket = ["rep", 0, 1, "maybe", ["seq",
+      ["str", "["],
+      ["rep", 0, nil, "repetition", ["seq", ["look", false, ["str", "]"]], ["re", "."]]],
+      ["str", "]"]]]
+    ["seq", ["ref", "slash"], ["as", "fonts", ["str", "smash"]], optional_bracket,
+     ["as", "intermediate_exp", ["seq", ["str", "{"],
+       ["as", "intermediate_exp", ["ref", "intermediate_exp"]], ["str", "}"]]]]
+  end
+
+  # \nolimits, \nobreak: no Plurimath model for them, so they read as a
+  # space (\nolimits still leaves ^/_ as side scripts).
+  def consume_alternative(name)
+    ["as", "space", ["seq", command_prefix(name)]]
+  end
+
+  # \kern 1em, \mkern 1mu, \hspace*{1em}: a spacing command reads as a
+  # space; Plurimath builds Text(" ") from the space capture regardless of
+  # the matched text.
+  def kern_alternatives(name)
+    dimension = ["seq",
+      ["rep", 0, nil, "repetition", ["alt", ["re", "[0-9]"], ["str", "."]]],
+      ["alt", *KERN_UNITS.map { |u| ["str", u] }]]
+    star = ["rep", 0, 1, "maybe", ["str", "*"]]
+    [
+      ["as", "space", ["seq", ["ref", "slash"], ["str", name], star, dimension]],
+      ["as", "space", ["seq", ["ref", "slash"], ["str", name], star, braced_any]],
+    ]
+  end
+
+  # \overrightarrow{AB}: the command reads as the arrow symbol set over
+  # (overset) or under (underset) its body, the binary Plurimath already
+  # has; the mapper aliases the command name to the class.
+  def set_arrow_alternative(name, symbol, _command)
+    ["as", "binary", ["seq", ["ref", "slash"],
+      ["as", "binary", ["str", name]],
+      ["as", "first_value", ["seq", ["ref", "slash"], ["as", "symbols", ["str", symbol]]]],
+      ["as", "second_value", ["ref", "intermediate_exp"]]]]
+  end
+
+  # \xrightarrow[under]{over}: the arrow symbol's name as the symbols text
+  # with the two optional arguments as sibling subscript and supscript
+  # captures, which Plurimath renders as the under/over of the arrow. The
+  # argument combinations are ordered alternatives (as the legacy script
+  # shapes are), not independent optionals: two maybes in one sequence
+  # would each normalize to an empty-text wrapper and collide.
+  def extensible_arrow_alternative(name)
+    # both arguments ride on intermediate_exp (its bracket machinery for
+    # [\under], its braces for {\over}, whose content it unwraps)
+    bracket = ["as", "subscript", ["ref", "intermediate_exp"]]
+    braces = ["as", "supscript", ["ref", "intermediate_exp"]]
+    [[bracket, braces], [braces, bracket], [braces], [bracket], []].map do |parts|
+      ["seq", ["ref", "slash"], ["as", "symbols", ["str", name]], *parts]
+    end
+  end
+
+  def font_alternative(name)
+    ["seq", ["ref", "slash"], ["as", "fonts", ["str", name]],
+     ["as", "intermediate_exp", ["alt", ["ref", "binary_functions"], ["ref", "intermediate_exp"]]]]
+  end
+
+  def symbol_alternative(name)
+    ["seq", ["ref", "slash"], ["as", "symbols", ["str", name]]]
+  end
+
+  # A symbol spelling repeated ahead of the stage commands, so that
+  # \bigcup keeps parsing as itself when \big exists.
+  def spelling_alternative(name)
+    ["seq", ["ref", "slash"], ["as", "symbols", ["str", name]]]
+  end
+
+  def braced_any
+    ["seq", ["str", "{"],
+     ["rep", 0, nil, "repetition", ["seq", ["look", false, ["str", "}"]], ["re", "."]]],
+     ["str", "}"]]
+  end
+
+  # \operatorname{asin}, \operatorname*{asin} and \operatorname g without
+  # braces read the argument as the symbol's text.
+  def operatorname_alternatives
+    content = ["as", "symbols", ["rep", 0, nil, "repetition", ["re", "[^}]"]]]
+    [
+      ["seq", ["ref", "slash"], ["str", "operatorname"], ["rep", 0, 1, "maybe", ["str", "*"]],
+       ["str", "{"], content, ["str", "}"]],
+      ["seq", ["ref", "slash"], ["str", "operatorname"],
+       ["as", "symbols", ["re", "[a-zA-Z]"]]],
+    ]
+  end
 
   # The legacy root under one capture, so that the declared bindings can
   # carry the whole raw tree (a `raw` binding) without naming its fields.
