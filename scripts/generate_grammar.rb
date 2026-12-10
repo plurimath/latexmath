@@ -521,7 +521,7 @@ class Generator
     scriptsize tiny Huge LARGE Large huge small large
     mathsfit boldsymbol mathnormal mathscr
     textnormal textup textmd textsl textsc textsf texttt
-    tt sc sl it
+    tt sf sc sl it
   ].freeze
   # Delimiter sizing: consumed with its operand (\big x keeps x).
   SIZES = %w[Biggl biggl Bigg bigg Bigl bigl Bigm bigm Bigr bigr Big big].freeze
@@ -538,7 +538,7 @@ class Generator
   ].freeze
   # Consumed as a space: no Plurimath model for them (\nolimits still
   # leaves ^/_ as side scripts).
-  CONSUME = %w[nolimits nobreak nonumber notag].freeze
+  CONSUME = %w[nolimits nobreak nonumber notag allowbreak].freeze
   # \kern 1em and friends read as a space.
   KERN_COMMANDS = %w[hspace kern mkern mskip].freeze
   KERN_UNITS = %w[mu em ex px pt mm cm in bp dd cc sp].freeze
@@ -695,6 +695,7 @@ class Generator
       *UNARY_ALIASES.map { |n| unary_alternative(n) },
       *(OVERSET_ARROWS + UNDERTSET_ARROWS).map { |n| unary_alternative(n) },
       smash_alternative,
+      font_alternative("smash"),
       *WRAP_IN_FONT.map { |n| font_alternative(n) },
       *CONSUME.map { |n| consume_alternative(n) },
       *KERN_COMMANDS.flat_map { |n| kern_alternatives(n) },
