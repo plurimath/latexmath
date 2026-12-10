@@ -96,8 +96,7 @@ read is unchanged.
   included) read as a space.
 * `\operatorname` with braces, starred, or with a bare single-letter
   argument; `\lvert`/`\rvert`/`\rVert`/`\TeX`/`\LaTeX`/`\updownarrow`,
-  the long relations (`\longrightarrow` and kin) and the bare `~` and
-  backtick as symbols.
+  the long relations (`\longrightarrow` and kin) and the bare backtick as a symbol.
 * `{a \atop b}` stacks like `{a \over b}` (both expression and
   `over_class`).
 

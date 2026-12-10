@@ -501,8 +501,7 @@ grammar Latex version "0.1.0" {
     / (("`") as spelling) as symbols
   }
   symbol_class_commands_run3_part2 = {
-      (("~") as spelling) as symbols
-    / (("&#x" *(hex_digit) ";") as spelling) as unicode_symbols
+      (("&#x" *(hex_digit) ";") as spelling) as unicode_symbols
     / ("\\;") as three_per_em_space
     / slash (("\\text{P[leftrightwavearrow]}") as spelling) as symbols
     / slash (("&#xa0;&#xa0;&#xa0;&#xa0;") as spelling) as symbols
@@ -517,10 +516,10 @@ grammar Latex version "0.1.0" {
     / slash (("smallblacktriangleright") as spelling) as symbols
     / slash (("downupharpoonsleftright") as spelling) as symbols
     / slash (("updownharpoonrightright") as spelling) as symbols
+    / slash (("updownharpoonsleftright") as spelling) as symbols
   }
   symbol_class_commands_run3_part3 = {
-      slash (("updownharpoonsleftright") as spelling) as symbols
-    / slash (("\\text{P[looparrowleft]}") as spelling) as symbols
+      slash (("\\text{P[looparrowleft]}") as spelling) as symbols
     / slash (("nVtwoheadrightarrowtail") as spelling) as symbols
     / slash (("invwhitelowerhalfcircle") as spelling) as symbols
     / slash (("concavediamondtickright") as spelling) as symbols
@@ -535,10 +534,10 @@ grammar Latex version "0.1.0" {
     / slash (("leftrightharpoondownup") as spelling) as symbols
     / slash (("smallblacktriangleleft") as spelling) as symbols
     / slash (("downtrianglerightblack") as spelling) as symbols
+    / slash (("blackcircleulquadwhite") as spelling) as symbols
   }
   symbol_class_commands_run3_part4 = {
-      slash (("blackcircleulquadwhite") as spelling) as symbols
-    / slash (("partialmeetcontraction") as spelling) as symbols
+      slash (("partialmeetcontraction") as spelling) as symbols
     / slash (("barovernorthwestarrow") as spelling) as symbols
     / slash (("rangledownzigzagarrow") as spelling) as symbols
     / slash (("underrightharpoondown") as spelling) as symbols
@@ -553,10 +552,10 @@ grammar Latex version "0.1.0" {
     / slash (("\\text{P[diamondsuit]}") as spelling) as symbols
     / slash (("blackdiamonddownarrow") as spelling) as symbols
     / slash (("twoheadleftarrowtail") as spelling) as symbols
+    / slash (("whiteinwhitetriangle") as spelling) as symbols
   }
   symbol_class_commands_run3_part5 = {
-      slash (("whiteinwhitetriangle") as spelling) as symbols
-    / slash (("leftrightharpoondown") as spelling) as symbols
+      slash (("leftrightharpoondown") as spelling) as symbols
     / slash (("downrightcurvedarrow") as spelling) as symbols
     / slash (("curvearrowrightminus") as spelling) as symbols
     / slash (("dashrightharpoondown") as spelling) as symbols
@@ -571,10 +570,10 @@ grammar Latex version "0.1.0" {
     / slash (("underleftharpoondown") as spelling) as symbols
     / slash (("leftrightarrowcircle") as spelling) as symbols
     / slash (("twoheaduparrowcircle") as spelling) as symbols
+    / slash (("blackrighthalfcircle") as spelling) as symbols
   }
   symbol_class_commands_run3_part6 = {
-      slash (("blackrighthalfcircle") as spelling) as symbols
-    / slash (("leftrightharpoonupup") as spelling) as symbols
+      slash (("leftrightharpoonupup") as spelling) as symbols
     / slash (("bigblacktriangledown") as spelling) as symbols
     / slash (("whitesquaretickright") as spelling) as symbols
     / slash (("\\text{P[rightangle]}") as spelling) as symbols
@@ -589,10 +588,10 @@ grammar Latex version "0.1.0" {
     / slash (("leftrightsquigarrow") as spelling) as symbols
     / slash (("upharpoonsleftright") as spelling) as symbols
     / slash (("blackinwhitediamond") as spelling) as symbols
+    / slash (("blockthreeqtrshaded") as spelling) as symbols
   }
   symbol_class_commands_run3_part7 = {
-      slash (("blockthreeqtrshaded") as spelling) as symbols
-    / slash (("rightharpoonsupdown") as spelling) as symbols
+      slash (("rightharpoonsupdown") as spelling) as symbols
     / slash (("downharpoonrightbar") as spelling) as symbols
     / slash (("leftdowncurvedarrow") as spelling) as symbols
     / slash (("twoheadleftdbkarrow") as spelling) as symbols
@@ -607,10 +606,10 @@ grammar Latex version "0.1.0" {
     / slash (("diamondleftarrowbar") as spelling) as symbols
     / slash (("smalltriangleright") as spelling) as symbols
     / slash (("overleftrightarrow") as spelling) as symbols
+    / slash (("leftrightharpoonup") as spelling) as symbols
   }
   symbol_class_commands_run3_part8 = {
-      slash (("leftrightharpoonup") as spelling) as symbols
-    / slash (("measuredrightangle") as spelling) as symbols
+      slash (("measuredrightangle") as spelling) as symbols
     / slash (("downharpoonleftbar") as spelling) as symbols
     / slash (("Longleftrightarrow") as spelling) as symbols
     / slash (("errbarblackdiamond") as spelling) as symbols
@@ -625,10 +624,10 @@ grammar Latex version "0.1.0" {
     / slash (("blackinwhitesquare") as spelling) as symbols
     / slash (("RightDownTeeVector") as spelling) as symbols
     / slash (("acwopencirclearrow") as spelling) as symbols
+    / slash (("circledwhitebullet") as spelling) as symbols
   }
   symbol_class_commands_run3_part9 = {
-      slash (("circledwhitebullet") as spelling) as symbols
-    / slash (("RightDownVectorBar") as spelling) as symbols
+      slash (("RightDownVectorBar") as spelling) as symbols
     / slash (("upharpoonrightdown") as spelling) as symbols
     / slash (("rightharpoonaccent") as spelling) as symbols
     / slash (("nVtwoheadleftarrow") as spelling) as symbols
@@ -643,10 +642,10 @@ grammar Latex version "0.1.0" {
     / slash (("circletophalfblack") as spelling) as symbols
     / slash (("\\text{P[setminus]}") as spelling) as symbols
     / slash (("DownRightVectorBar") as spelling) as symbols
+    / slash (("circleonrightarrow") as spelling) as symbols
   }
   symbol_class_commands_run3_part10 = {
-      slash (("circleonrightarrow") as spelling) as symbols
-    / slash (("\\text{P[pppprime]}") as spelling) as symbols
+      slash (("\\text{P[pppprime]}") as spelling) as symbols
     / slash (("DownRightTeeVector") as spelling) as symbols
     / slash (("barleftharpoondown") as spelling) as symbols
     / slash (("rightarrowbsimilar") as spelling) as symbols
@@ -661,10 +660,10 @@ grammar Latex version "0.1.0" {
     / slash (("whitepointerright") as spelling) as symbols
     / slash (("leftrightharpoons") as spelling) as symbols
     / slash (("barrightharpoonup") as spelling) as symbols
+    / slash (("errbarblacksquare") as spelling) as symbols
   }
   symbol_class_commands_run3_part11 = {
-      slash (("errbarblacksquare") as spelling) as symbols
-    / slash (("\\text{P[angrtvb]}") as spelling) as symbols
+      slash (("\\text{P[angrtvb]}") as spelling) as symbols
     / slash (("smalltriangledown") as spelling) as symbols
     / slash (("\\text{P[ppprime]}") as spelling) as symbols
     / slash (("rightarrowsimilar") as spelling) as symbols
@@ -679,10 +678,10 @@ grammar Latex version "0.1.0" {
     / slash (("rightleftharpoons") as spelling) as symbols
     / slash (("blackpointerright") as spelling) as symbols
     / slash (("upharpoonleftdown") as spelling) as symbols
+    / slash (("vardoublebarwedge") as spelling) as symbols
   }
   symbol_class_commands_run3_part12 = {
-      slash (("vardoublebarwedge") as spelling) as symbols
-    / slash (("similarrightarrow") as spelling) as symbols
+      slash (("similarrightarrow") as spelling) as symbols
     / slash (("LeftDownVectorBar") as spelling) as symbols
     / slash (("LeftDownTeeVector") as spelling) as symbols
     / slash (("barupharpoonright") as spelling) as symbols
@@ -697,10 +696,10 @@ grammar Latex version "0.1.0" {
     / slash (("measuredangleleft") as spelling) as symbols
     / slash (("circleurquadblack") as spelling) as symbols
     / slash (("smalltriangleleft") as spelling) as symbols
+    / slash (("bsimilarleftarrow") as spelling) as symbols
   }
   symbol_class_commands_run3_part13 = {
-      slash (("bsimilarleftarrow") as spelling) as symbols
-    / slash (("leftarrowtriangle") as spelling) as symbols
+      slash (("leftarrowtriangle") as spelling) as symbols
     / slash (("cwopencirclearrow") as spelling) as symbols
     / slash (("varhexagonlrbonds") as spelling) as symbols
     / slash (("rightharpoonupbar") as spelling) as symbols
@@ -715,10 +714,10 @@ grammar Latex version "0.1.0" {
     / slash (("downdownharpoons") as spelling) as symbols
     / slash (("RightTriangleBar") as spelling) as symbols
     / slash (("rightarrowapprox") as spelling) as symbols
+    / slash (("vartriangleright") as spelling) as symbols
   }
   symbol_class_commands_run3_part14 = {
-      slash (("vartriangleright") as spelling) as symbols
-    / slash (("\\text{P[bullet]}") as spelling) as symbols
+      slash (("\\text{P[bullet]}") as spelling) as symbols
     / slash (("uprevequilibrium") as spelling) as symbols
     / slash (("APLrightarrowbox") as spelling) as symbols
     / slash (("\\text{P[rddots]}") as spelling) as symbols
@@ -733,10 +732,10 @@ grammar Latex version "0.1.0" {
     / slash (("\\text{P[pprime]}") as spelling) as symbols
     / slash (("RightUpTeeVector") as spelling) as symbols
     / slash (("rightrightarrows") as spelling) as symbols
+    / slash (("twoheadleftarrow") as spelling) as symbols
   }
   symbol_class_commands_run3_part15 = {
-      slash (("twoheadleftarrow") as spelling) as symbols
-    / slash (("twoheaddownarrow") as spelling) as symbols
+      slash (("twoheaddownarrow") as spelling) as symbols
     / slash (("rightleftharpoon") as spelling) as symbols
     / slash (("\\text{P[square]}") as spelling) as symbols
     / slash (("cwgapcirclearrow") as spelling) as symbols
@@ -751,10 +750,10 @@ grammar Latex version "0.1.0" {
     / slash (("rightharpoondown") as spelling) as symbols
     / slash (("blackpointerleft") as spelling) as symbols
     / slash (("diamondleftblack") as spelling) as symbols
+    / slash (("diamondleftarrow") as spelling) as symbols
   }
   symbol_class_commands_run3_part16 = {
-      slash (("diamondleftarrow") as spelling) as symbols
-    / slash (("upharpoonleftbar") as spelling) as symbols
+      slash (("upharpoonleftbar") as spelling) as symbols
     / slash (("leftarrowonoplus") as spelling) as symbols
     / slash (("nVrightarrowtail") as spelling) as symbols
     / slash (("multimapdotbothA") as spelling) as symbols
@@ -769,10 +768,10 @@ grammar Latex version "0.1.0" {
     / slash (("varointclockwise") as spelling) as symbols
     / slash (("rightcurvedarrow") as spelling) as symbols
     / slash (("nLeftrightarrow") as spelling) as symbols
+    / slash (("smalltriangleup") as spelling) as symbols
   }
   symbol_class_commands_run3_part17 = {
-      slash (("smalltriangleup") as spelling) as symbols
-    / slash (("downarrowbarred") as spelling) as symbols
+      slash (("downarrowbarred") as spelling) as symbols
     / slash (("squareleftblack") as spelling) as symbols
     / slash (("circlearrowleft") as spelling) as symbols
     / slash (("llblacktriangle") as spelling) as symbols
@@ -787,10 +786,10 @@ grammar Latex version "0.1.0" {
     / slash (("leftthreearrows") as spelling) as symbols
     / slash (("NotLeftTriangle") as spelling) as symbols
     / slash (("underrightarrow") as spelling) as symbols
+    / slash (("\\text{P[rlhar]}") as spelling) as symbols
   }
   symbol_class_commands_run3_part18 = {
-      slash (("\\text{P[rlhar]}") as spelling) as symbols
-    / slash (("measanglerutone") as spelling) as symbols
+      slash (("measanglerutone") as spelling) as symbols
     / slash (("measangleultonw") as spelling) as symbols
     / slash (("vrectangleblack") as spelling) as symbols
     / slash (("equalrightarrow") as spelling) as symbols
@@ -805,10 +804,10 @@ grammar Latex version "0.1.0" {
     / slash (("rightthreetimes") as spelling) as symbols
     / slash (("vartriangleleft") as spelling) as symbols
     / slash (("diamondbotblack") as spelling) as symbols
+    / slash (("twoheadmapsfrom") as spelling) as symbols
   }
   symbol_class_commands_run3_part19 = {
-      slash (("twoheadmapsfrom") as spelling) as symbols
-    / slash (("circledparallel") as spelling) as symbols
+      slash (("circledparallel") as spelling) as symbols
     / slash (("circledrightdot") as spelling) as symbols
     / slash (("urblacktriangle") as spelling) as symbols
     / slash (("hrectangleblack") as spelling) as symbols
@@ -823,10 +822,10 @@ grammar Latex version "0.1.0" {
     / slash (("measangleldtosw") as spelling) as symbols
     / slash (("measanglelutonw") as spelling) as symbols
     / slash (("\\text{P[colon]}") as spelling) as symbols
+    / slash (("\\text{P[lrhar]}") as spelling) as symbols
   }
   symbol_class_commands_run3_part20 = {
-      slash (("\\text{P[lrhar]}") as spelling) as symbols
-    / slash (("LeftUpVectorBar") as spelling) as symbols
+      slash (("LeftUpVectorBar") as spelling) as symbols
     / slash (("downzigzagarrow") as spelling) as symbols
     / slash (("ulblacktriangle") as spelling) as symbols
     / slash (("leftrightarrows") as spelling) as symbols
@@ -841,10 +840,10 @@ grammar Latex version "0.1.0" {
     / slash (("enclosetriangle") as spelling) as symbols
     / slash (("cwrightarcarrow") as spelling) as symbols
     / slash (("lrblacktriangle") as spelling) as symbols
+    / slash (("LeftTriangleBar") as spelling) as symbols
   }
   symbol_class_commands_run3_part21 = {
-      slash (("LeftTriangleBar") as spelling) as symbols
-    / slash (("widebridgeabove") as spelling) as symbols
+      slash (("widebridgeabove") as spelling) as symbols
     / slash (("leftcurvedarrow") as spelling) as symbols
     / slash (("APLleftarrowbox") as spelling) as symbols
     / slash (("\\text{P[medsp]}") as spelling) as symbols
@@ -859,10 +858,10 @@ grammar Latex version "0.1.0" {
     / slash (("\\text{P[oast]}") as spelling) as symbols
     / slash (("underleftarrow") as spelling) as symbols
     / slash (("circlevertfill") as spelling) as symbols
+    / slash (("fdiagovnearrow") as spelling) as symbols
   }
   symbol_class_commands_run3_part22 = {
-      slash (("fdiagovnearrow") as spelling) as symbols
-    / slash (("RightVectorBar") as spelling) as symbols
+      slash (("RightVectorBar") as spelling) as symbols
     / slash (("circledtwodots") as spelling) as symbols
     / slash (("rparenextender") as spelling) as symbols
     / slash (("Longmappedfrom") as spelling) as symbols
@@ -877,10 +876,10 @@ grammar Latex version "0.1.0" {
     / slash (("equalleftarrow") as spelling) as symbols
     / slash (("blockrighthalf") as spelling) as symbols
     / slash (("blockqtrshaded") as spelling) as symbols
+    / slash (("\\text{P[degc]}") as spelling) as symbols
   }
   symbol_class_commands_run3_part23 = {
-      slash (("\\text{P[degc]}") as spelling) as symbols
-    / slash (("\\text{P[degf]}") as spelling) as symbols
+      slash (("\\text{P[degf]}") as spelling) as symbols
     / slash (("rightharpoonup") as spelling) as symbols
     / slash (("mdlgblklozenge") as spelling) as symbols
     / slash (("\\text{P[rarr]}") as spelling) as symbols
@@ -895,10 +894,10 @@ grammar Latex version "0.1.0" {
     / slash (("\\text{P[rdsh]}") as spelling) as symbols
     / slash (("downupharpoons") as spelling) as symbols
     / slash (("downwhitearrow") as spelling) as symbols
+    / slash (("rdiagovsearrow") as spelling) as symbols
   }
   symbol_class_commands_run3_part24 = {
-      slash (("rdiagovsearrow") as spelling) as symbols
-    / slash (("wedgedoublebar") as spelling) as symbols
+      slash (("wedgedoublebar") as spelling) as symbols
     / slash (("mdlgblkdiamond") as spelling) as symbols
     / slash (("Leftrightarrow") as spelling) as symbols
     / slash (("blackhourglass") as spelling) as symbols
@@ -913,10 +912,10 @@ grammar Latex version "0.1.0" {
     / slash (("\\text{P[grad]}") as spelling) as symbols
     / slash (("\\text{P[rArr]}") as spelling) as symbols
     / slash (("revequilibrium") as spelling) as symbols
+    / slash (("ocommatopright") as spelling) as symbols
   }
   symbol_class_commands_run3_part25 = {
-      slash (("ocommatopright") as spelling) as symbols
-    / slash (("\\text{P[|><|]}") as spelling) as symbols
+      slash (("\\text{P[|><|]}") as spelling) as symbols
     / slash (("updownarrowbar") as spelling) as symbols
     / slash (("\\text{P[ddag]}") as spelling) as symbols
     / slash (("rightleftarrow") as spelling) as symbols
@@ -931,10 +930,10 @@ grammar Latex version "0.1.0" {
     / slash (("\\text{P[vbar]}") as spelling) as symbols
     / slash (("leftleftarrows") as spelling) as symbols
     / slash (("vbraceextender") as spelling) as symbols
+    / slash (("enclosediamond") as spelling) as symbols
   }
   symbol_class_commands_run3_part26 = {
-      slash (("enclosediamond") as spelling) as symbols
-    / slash (("\\text{P[nsup]}") as spelling) as symbols
+      slash (("\\text{P[nsup]}") as spelling) as symbols
     / slash (("\\text{P[uarr]}") as spelling) as symbols
     / slash (("looparrowright") as spelling) as symbols
     / slash (("\\text{P[nsub]}") as spelling) as symbols
@@ -949,10 +948,10 @@ grammar Latex version "0.1.0" {
     / slash (("sphericalangle") as spelling) as symbols
     / slash (("rbrackextender") as spelling) as symbols
     / slash (("acwcirclearrow") as spelling) as symbols
+    / slash (("\\text{P[zwnj]}") as spelling) as symbols
   }
   symbol_class_commands_run3_part27 = {
-      slash (("\\text{P[zwnj]}") as spelling) as symbols
-    / slash (("\\text{P[zwsp]}") as spelling) as symbols
+      slash (("\\text{P[zwsp]}") as spelling) as symbols
     / slash (("\\text{P[sube]}") as spelling) as symbols
     / slash (("\\text{P[hArr]}") as spelling) as symbols
     / slash (("harrowextender") as spelling) as symbols
@@ -967,10 +966,10 @@ grammar Latex version "0.1.0" {
     / slash (("bigslopedwedge") as spelling) as symbols
     / slash (("\\text{P[eqno]}") as spelling) as symbols
     / slash (("\\text{P[oeq]}") as spelling) as symbols
+    / slash (("\\text{P[sub]}") as spelling) as symbols
   }
   symbol_class_commands_run3_part28 = {
-      slash (("\\text{P[sub]}") as spelling) as symbols
-    / slash (("mdsmblkcircle") as spelling) as symbols
+      slash (("mdsmblkcircle") as spelling) as symbols
     / slash (("\\text{P[uuu]}") as spelling) as symbols
     / slash (("parallelogram") as spelling) as symbols
     / slash (("errbardiamond") as spelling) as symbols
@@ -985,10 +984,10 @@ grammar Latex version "0.1.0" {
     / slash (("circledbslash") as spelling) as symbols
     / slash (("sansLmirrored") as spelling) as symbols
     / slash (("draftingarrow") as spelling) as symbols
+    / slash (("\\text{P[del]}") as spelling) as symbols
   }
   symbol_class_commands_run3_part29 = {
-      slash (("\\text{P[del]}") as spelling) as symbols
-    / slash (("\\text{P[nnn]}") as spelling) as symbols
+      slash (("\\text{P[nnn]}") as spelling) as symbols
     / slash (("\\text{P[***]}") as spelling) as symbols
     / slash (("LeftTeeVector") as spelling) as symbols
     / slash (("threeunderdot") as spelling) as symbols
@@ -1003,10 +1002,10 @@ grammar Latex version "0.1.0" {
     / slash (("upharpoonleft") as spelling) as symbols
     / slash (("\\text{P[mgt]}") as spelling) as symbols
     / slash (("vysmwhtcircle") as spelling) as symbols
+    / slash (("\\text{P[|==]}") as spelling) as symbols
   }
   symbol_class_commands_run3_part30 = {
-      slash (("\\text{P[|==]}") as spelling) as symbols
-    / slash (("wideangledown") as spelling) as symbols
+      slash (("wideangledown") as spelling) as symbols
     / slash (("\\text{P[!in]}") as spelling) as symbols
     / slash (("mdsmblksquare") as spelling) as symbols
     / slash (("\\text{P[-<=]}") as spelling) as symbols
@@ -1021,10 +1020,10 @@ grammar Latex version "0.1.0" {
     / slash (("equalparallel") as spelling) as symbols
     / slash (("\\text{P[iff]}") as spelling) as symbols
     / slash (("rightdotarrow") as spelling) as symbols
+    / slash (("\\text{P[/_\\]}") as spelling) as symbols
   }
   symbol_class_commands_run3_part31 = {
-      slash (("\\text{P[/_\\]}") as spelling) as symbols
-    / slash (("botsemicircle") as spelling) as symbols
+      slash (("botsemicircle") as spelling) as symbols
     / slash (("mdsmwhtsquare") as spelling) as symbols
     / slash (("\\text{P[not]}") as spelling) as symbols
     / slash (("APLuparrowbox") as spelling) as symbols
@@ -1039,10 +1038,10 @@ grammar Latex version "0.1.0" {
     / slash (("varlrtriangle") as spelling) as symbols
     / slash (("mdlgwhtsquare") as spelling) as symbols
     / slash (("rightanglesqr") as spelling) as symbols
+    / slash (("fullouterjoin") as spelling) as symbols
   }
   symbol_class_commands_run3_part32 = {
-      slash (("fullouterjoin") as spelling) as symbols
-    / slash (("\\text{P[vvv]}") as spelling) as symbols
+      slash (("\\text{P[vvv]}") as spelling) as symbols
     / slash (("\\text{P[^^^]}") as spelling) as symbols
     / slash (("mdlgblksquare") as spelling) as symbols
     / slash (("upbackepsilon") as spelling) as symbols
@@ -1057,10 +1056,10 @@ grammar Latex version "0.1.0" {
     / slash (("squareurblack") as spelling) as symbols
     / slash (("squarelrblack") as spelling) as symbols
     / slash (("\\text{P[mlt]}") as spelling) as symbols
+    / slash (("leftarrowless") as spelling) as symbols
   }
   symbol_class_commands_run3_part33 = {
-      slash (("leftarrowless") as spelling) as symbols
-    / slash (("wasytherefore") as spelling) as symbols
+      slash (("wasytherefore") as spelling) as symbols
     / slash (("sixteenthnote") as spelling) as symbols
     / slash (("leftarrowtail") as spelling) as symbols
     / slash (("dotsminusdots") as spelling) as symbols
@@ -1075,10 +1074,10 @@ grammar Latex version "0.1.0" {
     / slash (("llparenthesis") as spelling) as symbols
     / slash (("\\text{P[sup]}") as spelling) as symbols
     / slash (("\\text{P[dag]}") as spelling) as symbols
+    / slash (("vysmwhtsquare") as spelling) as symbols
   }
   symbol_class_commands_run3_part34 = {
-      slash (("vysmwhtsquare") as spelling) as symbols
-    / slash (("triangletimes") as spelling) as symbols
+      slash (("triangletimes") as spelling) as symbols
     / slash (("\\text{P[qed]}") as spelling) as symbols
     / slash (("inversebullet") as spelling) as symbols
     / slash (("\\text{P[box]}") as spelling) as symbols
@@ -1093,10 +1092,10 @@ grammar Latex version "0.1.0" {
     / slash (("cwcirclearrow") as spelling) as symbols
     / slash (("shortlefttack") as spelling) as symbols
     / slash (("\\text{P[><|]}") as spelling) as symbols
+    / slash (("DifferentialD") as spelling) as symbols
   }
   symbol_class_commands_run3_part35 = {
-      slash (("DifferentialD") as spelling) as symbols
-    / slash (("\\text{P[<=>]}") as spelling) as symbols
+      slash (("\\text{P[<=>]}") as spelling) as symbols
     / slash (("mdlgblkcircle") as spelling) as symbols
     / slash (("\\text{P[->>]}") as spelling) as symbols
     / slash (("biginterleave") as spelling) as symbols
@@ -1111,10 +1110,10 @@ grammar Latex version "0.1.0" {
     / slash (("mdwhtdiamond") as spelling) as symbols
     / slash (("odotslashdot") as spelling) as symbols
     / slash (("\\text{P[~~]}") as spelling) as symbols
+    / slash (("varsubsetneq") as spelling) as symbols
   }
   symbol_class_commands_run3_part36 = {
-      slash (("varsubsetneq") as spelling) as symbols
-    / slash (("blocklowhalf") as spelling) as symbols
+      slash (("blocklowhalf") as spelling) as symbols
     / slash (("emptysetobar") as spelling) as symbols
     / slash (("triangleodot") as spelling) as symbols
     / slash (("circleurquad") as spelling) as symbols
@@ -1129,10 +1128,10 @@ grammar Latex version "0.1.0" {
     / slash (("cntclockoint") as spelling) as symbols
     / slash (("\\text{P[<=]}") as spelling) as symbols
     / slash (("closedvarcap") as spelling) as symbols
+    / slash (("smblkdiamond") as spelling) as symbols
   }
   symbol_class_commands_run3_part37 = {
-      slash (("smblkdiamond") as spelling) as symbols
-    / slash (("closedvarcup") as spelling) as symbols
+      slash (("closedvarcup") as spelling) as symbols
     / slash (("underbracket") as spelling) as symbols
     / slash (("triangleleft") as spelling) as symbols
     / slash (("supsetapprox") as spelling) as symbols
@@ -1147,10 +1146,10 @@ grammar Latex version "0.1.0" {
     / slash (("\\text{P[>-]}") as spelling) as symbols
     / slash (("mdwhtlozenge") as spelling) as symbols
     / slash (("\\text{P[gt]}") as spelling) as symbols
+    / slash (("lrtriangleeq") as spelling) as symbols
   }
   symbol_class_commands_run3_part38 = {
-      slash (("lrtriangleeq") as spelling) as symbols
-    / slash (("updownarrows") as spelling) as symbols
+      slash (("updownarrows") as spelling) as symbols
     / slash (("oturnedcomma") as spelling) as symbols
     / slash (("\\text{P[=>]}") as spelling) as symbols
     / slash (("\\text{P['']}") as spelling) as symbols
@@ -1165,10 +1164,10 @@ grammar Latex version "0.1.0" {
     / slash (("&#xa0;&#xa0;") as spelling) as symbols
     / slash (("wedgeonwedge") as spelling) as symbols
     / slash (("\\text{P[O/]}") as spelling) as symbols
+    / slash (("emptysetoarr") as spelling) as symbols
   }
   symbol_class_commands_run3_part39 = {
-      slash (("emptysetoarr") as spelling) as symbols
-    / slash (("circlellquad") as spelling) as symbols
+      slash (("circlellquad") as spelling) as symbols
     / slash (("circlelrquad") as spelling) as symbols
     / slash (("triangleplus") as spelling) as symbols
     / slash (("medwhitestar") as spelling) as symbols
@@ -1183,10 +1182,10 @@ grammar Latex version "0.1.0" {
     / slash (("bigwhitestar") as spelling) as symbols
     / slash (("downarrowbar") as spelling) as symbols
     / slash (("DownArrowBar") as spelling) as symbols
+    / slash (("\\text{P[->]}") as spelling) as symbols
   }
   symbol_class_commands_run3_part40 = {
-      slash (("\\text{P[->]}") as spelling) as symbols
-    / slash (("\\text{P[^^]}") as spelling) as symbols
+      slash (("\\text{P[^^]}") as spelling) as symbols
     / slash (("squarellquad") as spelling) as symbols
     / slash (("hyphenbullet") as spelling) as symbols
     / slash (("\\text{P[!=]}") as spelling) as symbols
@@ -1201,10 +1200,10 @@ grammar Latex version "0.1.0" {
     / slash (("downfishtail") as spelling) as symbols
     / slash (("varspadesuit") as spelling) as symbols
     / slash (("\\text{P[:']}") as spelling) as symbols
+    / slash (("squareulquad") as spelling) as symbols
   }
   symbol_class_commands_run3_part41 = {
-      slash (("squareulquad") as spelling) as symbols
-    / slash (("fdiagovrdiag") as spelling) as symbols
+      slash (("fdiagovrdiag") as spelling) as symbols
     / slash (("nVrightarrow") as spelling) as symbols
     / slash (("ogreaterthan") as spelling) as symbols
     / slash (("mathsterling") as spelling) as symbols
@@ -1219,10 +1218,10 @@ grammar Latex version "0.1.0" {
     / slash (("hermitmatrix") as spelling) as symbols
     / slash (("\\text{P[-:]}") as spelling) as symbols
     / slash (("varheartsuit") as spelling) as symbols
+    / slash (("bigslopedvee") as spelling) as symbols
   }
   symbol_class_commands_run3_part42 = {
-      slash (("bigslopedvee") as spelling) as symbols
-    / slash (("rightbkarrow") as spelling) as symbols
+      slash (("rightbkarrow") as spelling) as symbols
     / slash (("veedoublebar") as spelling) as symbols
     / slash (("mdblkdiamond") as spelling) as symbols
     / slash (("revangleubar") as spelling) as symbols

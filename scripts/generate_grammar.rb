@@ -551,7 +551,7 @@ class Generator
     longrightarrow Longrightarrow longleftarrow Longleftarrow
     longleftrightarrow Longleftrightarrow longmapsto
   ].freeze
-  BARE_SYMBOLS = ["`", "~"].freeze
+  BARE_SYMBOLS = ["`"].freeze
   EXTENSIBLE_ARROWS = %w[
     xrightarrow xleftarrow xleftrightarrow xrightleftarrows xleftrightarrows
     xmapsto xhookrightarrow xhookleftarrow
