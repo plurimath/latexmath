@@ -54,6 +54,61 @@ model rather than discard the command. This syntax extension is applied by
 the generator before shape normalization. The pinned oracle export and
 shared corpus generations are unchanged.
 
+=== KaTeX corpus stage vocabulary
+
+A second stage extension, from the KaTeX screenshotter corpus
+(plurimath-rs#65), adds the real-LaTeX vocabulary the pinned legacy grammar
+lacks. Like `\boxed`, it is applied by the generator before shape
+normalization (`with_corpus_vocabulary` in `scripts/generate_grammar.rb`);
+the pinned oracle export and shared corpus generations are unchanged, and
+every alternative is additive, so the tree of a source the grammar already
+read is unchanged.
+
+* Environments `aligned`, `alignedat`, `gather`, `gathered`, `equation`,
+  `rcases` (longest name first, so `align` and `gather` keep reading as
+  themselves).
+* Row breaks `\cr` and `\newline` (they share the `\\` capture).
+* `\pod`, and `\dfrac`/`\tfrac`/`\dbinom`/`\tbinom` with their own
+  literals (the consumer maps them to mod, frac and binom).
+* `\frac12` reads two single-digit arguments before the argument rules can
+  read `12` as one number.
+* `\textcolor`/`\colorbox`/`\fcolorbox` through the color node
+  (`\fcolorbox` drops its border color, which has no consumer model).
+* Fonts `\tiny`…`\Huge`, `\scriptstyle`/`\textstyle`/`\scriptscriptstyle`,
+  `\texttt`/`\textsf`/`\textnormal`/`\textmd`/`\textup`/`\textsl`/
+  `\textsc`, `\mathscr`/`\mathnormal`/`\boldsymbol`/`\mathsfit`, old fonts
+  `\it`/`\sl`/`\sc`/`\tt`, and the delimiter sizes `\big`…`\Biggl`, each
+  wrapping its argument (an unknown font name is the consumer's generic
+  FontStyle). Spellings that extend a stage name (`\bigcup`,
+  `\smallsetminus`, `\slash`) are repeated ahead of the stage commands.
+* `\bcancel`/`\xcancel`/`\vphantom`/`\hphantom` through cancel and
+  phantom; `\mathop`/`\mathbin`/`\mathrel`/`\mathpunct`/`\mathord`/
+  `\mathinner`/`\mathllap`/`\mathrlap`/`\mathclap`/`\llap`/`\rlap`/
+  `\clap`/`\raisebox`/`\reflectbox`/`\tag`/`\smash` wrap their argument
+  in the fonts node (no consumer model wraps it; the argument stays
+  visible).
+* `\overrightarrow` and friends read as a unary accent whose consumer
+  builds the arrow symbol itself; the extensible arrows
+  (`\xrightarrow[under]{over}` and kin) keep their name as the symbols
+  text with the two arguments as subscript and supscript.
+* `\nolimits`/`\nobreak`/`\nonumber`/`\notag` and `\kern`/`\mkern`/
+  `\mskip`/`\hspace` (with their dimension or braced argument, `*`
+  included) read as a space.
+* `\operatorname` with braces, starred, or with a bare single-letter
+  argument; `\lvert`/`\rvert`/`\rVert`/`\TeX`/`\LaTeX`/`\updownarrow`,
+  the long relations (`\longrightarrow` and kin) and the bare `~` and
+  backtick as symbols.
+* `{a \atop b}` stacks like `{a \over b}` (both expression and
+  `over_class`).
+
+The spellings the consumer resolves (`\pod` as mod, `\lvert` as `|`, the
+stage fonts, the arrow accents) are its own decision — plurimath maps them
+in `Plurimath::Latex::Mapper` and `Latex::Utility`. Commands with no
+consumer model (`\verb`, `\mathchoice`, `\not`, `\vcenter`,
+`\hbox`, the KaTeX-only vocabulary `\KaTeX`, `\blue`/`\red`/`\green`,
+`\HTML`, `\phase`, `\angl`, `\def` and macro definitions, the `CD`
+environment) stay refused.
+
 == Reference implementation
 
 The behaviour to reproduce is the LaTeX path of Plurimath at one fixed commit.

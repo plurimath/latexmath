@@ -8,10 +8,10 @@
     "text_list": "text_list"
   },
   "rules": {
-    "N1 text alternative": 145,
-    "N10 list site": 5,
+    "N1 text alternative": 162,
+    "N10 list site": 7,
     "N11 named option": 11,
-    "N8 catalog text": 3246,
-    "N9 empty list": 4
+    "N8 catalog text": 3406,
+    "N9 empty list": 5
   }
 }
