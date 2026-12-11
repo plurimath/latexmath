@@ -325,6 +325,10 @@
           "type": "string"
         },
         {
+          "name": "symbol",
+          "type": "Latexmath::Model::SymbolNode"
+        },
+        {
           "name": "third_value",
           "type": "Latexmath::Model::ThirdValue"
         }
