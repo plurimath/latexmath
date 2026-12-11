@@ -566,7 +566,7 @@ class Generator
       data = JSON.parse(File.read(File.join(ROOT, "data/latex-symbols.json")))
       data.fetch("symbols").map { |s| s.fetch("spelling") }
            .select { |spelling| CONFLICT_PREFIXES.any? { |p| spelling.start_with?(p) } }
-           .sort_by { |s| -s.length }
+           .sort_by { |s| [-s.length, s] }
     end
   end
 
@@ -622,7 +622,7 @@ class Generator
       names = expr.drop(1).filter_map { |a| a.dig(2, 1) }
       # PEG ordered choice: a name that prefixes a longer one (align /
       # aligned, gather / gathered) must be tried after it.
-      ["alt", *(names + EXTRA_ENVIRONMENTS).uniq.sort_by { |n| -n.length }.map do |e|
+      ["alt", *(names + EXTRA_ENVIRONMENTS).uniq.sort_by { |n| [-n.length, n] }.map do |e|
         ["as", "environment", ["str", e]]
       end]
     end)
@@ -662,7 +662,9 @@ class Generator
         ["as", "binary", ["str", name]],
         binary_arg.(:first_value), binary_arg.(:second_value)]]
     end
-    digit = ["re", "[0-9]"]
+    # the digits read as number nodes (the model keeps the number capture;
+    # a bare text capture does not survive the typed model)
+    digit = ["as", "number", ["re", "[0-9]"]]
     frac_digits = ["as", "binary", ["seq", ["ref", "slash"],
       ["as", "binary", ["str", "frac"]],
       ["as", "first_value", digit], ["as", "second_value", digit]]]

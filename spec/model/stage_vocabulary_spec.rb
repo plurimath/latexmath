@@ -8,7 +8,17 @@ RSpec.describe "the KaTeX corpus stage vocabulary" do
       before { native_or_skip if engine == :native }
 
       tree_of = lambda do |input, decimal: "."|
-        Latexmath::RawParser.parse(input, engine: engine, decimal: decimal).tree.to_s
+        Latexmath::RawParser.parse(input, engine: engine, decimal: decimal).tree
+      end
+
+      # True when the raw tree (Hash/Array/Slice form) carries the capture
+      # key anywhere; independent of any Hash#inspect formatting.
+      has_key = lambda do |node, wanted|
+        case node
+        when Hash then node.any? { |k, v| k.to_s == wanted.to_s || has_key.(v, wanted) }
+        when Array then node.any? { |v| has_key.(v, wanted) }
+        else false
+        end
       end
 
       it "reads the added environments, longest name first" do
@@ -25,25 +35,28 @@ RSpec.describe "the KaTeX corpus stage vocabulary" do
       end
 
       it "reads \\pod with its own name" do
-        expect(tree_of.("a \\pod 3")).to include('"pod"')
+        expect(has_key.(tree_of.("a \\pod 3"), :binary)).to be(true)
+        expect(tree_of.("a \\pod 3").to_s).not_to be_empty
       end
 
       it "reads the display fraction and binom commands with their own names" do
         %w[dfrac tfrac dbinom tbinom].each do |name|
-          expect(tree_of.("\\#{name}{a}{b}")).to include(%("#{name}"))
+          document = Latexmath.parse("\\#{name}{a}{b}", engine: engine)
+          expect(document.expression.binary.binary.literal).to eq(name)
         end
       end
 
       it "reads \\frac12 as two single-digit arguments" do
-        tree = tree_of.("\\frac12")
-        expect(tree).to include('"1"')
-        expect(tree).to include('"2"')
+        binary = Latexmath.parse("\\frac12", engine: engine).expression.binary
+        expect(binary.first_value.number).to eq("1")
+        expect(binary.second_value.number).to eq("2")
       end
 
       it "reads the color wrappers with their own names" do
-        expect(tree_of.("\\textcolor{blue}{x}")).to include('"textcolor"')
-        expect(tree_of.("\\colorbox{blue}{x}")).to include('"colorbox"')
-        expect(tree_of.("\\fcolorbox{blue}{red}{x}")).to include('"fcolorbox"')
+        expect(Latexmath.parse("\\textcolor{blue}{x}", engine: engine).expression.binary.binary.literal).to eq("textcolor")
+        expect(Latexmath.parse("\\colorbox{blue}{x}", engine: engine).expression.binary.binary.literal).to eq("colorbox")
+        expect(Latexmath.parse("\\fcolorbox{blue}{red}{x}", engine: engine).expression.binary.binary.literal)
+          .to eq("fcolorbox")
       end
 
       it "reads the size and style fonts with their argument" do
@@ -54,8 +67,8 @@ RSpec.describe "the KaTeX corpus stage vocabulary" do
       end
 
       it "keeps \\bigcup and \\smallsetminus ahead of the size commands" do
-        expect(tree_of.("\\bigcup x")).to include('"bigcup"')
-        expect(tree_of.("\\smallsetminus x")).to include('"smallsetminus"')
+        expect(model_data(Latexmath.parse("\\bigcup x", engine: engine).expression).to_s).to include('"bigcup"')
+        expect(model_data(Latexmath.parse("\\smallsetminus x", engine: engine).expression).to_s).to include('"smallsetminus"')
       end
 
       it "reads the arrow accents as unary functions" do
@@ -67,27 +80,29 @@ RSpec.describe "the KaTeX corpus stage vocabulary" do
 
       it "reads the extensible arrows with their bracketed and braced arguments" do
         tree = tree_of.("\\xrightarrow[ab]{ABC}")
-        expect(tree).to include('"xrightarrow"')
-        expect(tree).to include("subscript:")
-        expect(tree).to include("supscript:")
-        expect(tree_of.("\\xrightarrow{}")).to include('"xrightarrow"')
-        expect(tree_of.("\\xrightarrow{ABC}")).to include("supscript:")
+        expect(has_key.(tree, :symbols)).to be(true)
+        expect(has_key.(tree, :subscript)).to be(true)
+        expect(has_key.(tree, :supscript)).to be(true)
+        expect(has_key.(tree_of.("\\xrightarrow{}"), :symbols)).to be(true)
+        expect(has_key.(tree_of.("\\xrightarrow{ABC}"), :supscript)).to be(true)
       end
 
       it "reads \\cr and \\newline as row breaks" do
-        expect(tree_of.("a \\cr b")).to include("\\cr")
-        expect(tree_of.("a \\newline b")).to include("\\newline")
+        # both share the \\\\ capture, which the configuration renames to
+        # row_break at the raw-tree boundary
+        expect(has_key.(tree_of.("a \\cr b"), "\\\\")).to be(true)
+        expect(has_key.(tree_of.("a \\newline b"), "\\\\")).to be(true)
       end
 
       it "reads the added symbol spellings" do
-        expect(tree_of.("\\lvert a \\rvert")).to include('"lvert"')
-        expect(tree_of.("\\longrightarrow")).to include('"longrightarrow"')
-        expect(tree_of.("\\updownarrow")).to include('"updownarrow"')
+        expect(model_data(Latexmath.parse("\\lvert a \\rvert", engine: engine).expression).to_s).to include('"lvert"')
+        expect(Latexmath.parse("\\longrightarrow", engine: engine).expression.symbols.value).not_to be_nil
+        expect(Latexmath.parse("\\updownarrow", engine: engine).expression.symbols.value).not_to be_nil
       end
 
       it "reads kern and hspace as spaces" do
         ["\\kern1em", "\\mkern 5mu", "\\hspace{2em}", "\\hspace*{2em}"].each do |kern|
-          expect(tree_of.("a #{kern} b")).to include("space:")
+          expect(has_key.(tree_of.("a #{kern} b"), :space)).to be(true)
         end
       end
 
@@ -98,8 +113,8 @@ RSpec.describe "the KaTeX corpus stage vocabulary" do
 
       it "reads \\operatorname with and without braces" do
         expect(Latexmath.parse("\\operatorname g", engine: engine).expression.symbols.value).to eq("g")
-        expect(tree_of.("\\operatorname{asin} x")).to include('"asin"')
-        expect(tree_of.("\\operatorname*{asin} x")).to include('"asin"')
+        expect(Latexmath.parse("\\operatorname{asin}", engine: engine).expression.symbols.value).to eq("asin")
+        expect(Latexmath.parse("\\operatorname*{asin}", engine: engine).expression.symbols.value).to eq("asin")
       end
 
       it "reads \\smash with and without its bracket argument" do

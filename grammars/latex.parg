@@ -428,42 +428,42 @@ grammar Latex version "0.1.0" {
     / slash (("bigblacktriangledown") as spelling) as symbols
     / slash (("bigblacktriangleup") as spelling) as symbols
     / slash (("smalltriangleright") as spelling) as symbols
-    / slash (("smalltriangleleft") as spelling) as symbols
     / slash (("smalltriangledown") as spelling) as symbols
-    / slash (("smalltriangleup") as spelling) as symbols
-    / slash (("bigtriangleleft") as spelling) as symbols
+    / slash (("smalltriangleleft") as spelling) as symbols
     / slash (("bigtriangledown") as spelling) as symbols
+    / slash (("bigtriangleleft") as spelling) as symbols
+    / slash (("smalltriangleup") as spelling) as symbols
     / slash (("bigslopedwedge") as spelling) as symbols
-    / slash (("smallsetminus") as spelling) as symbols
     / slash (("biginterleave") as spelling) as symbols
-    / slash (("bigtriangleup") as spelling) as symbols
     / slash (("bigtalloblong") as spelling) as symbols
-    / slash (("bigwhitestar") as spelling) as symbols
+    / slash (("bigtriangleup") as spelling) as symbols
+    / slash (("smallsetminus") as spelling) as symbols
+    / slash (("bigslopedvee") as spelling) as symbols
   }
   symbol_class_commands_run1_part2 = {
-      slash (("bigslopedvee") as spelling) as symbols
-    / slash (("bigotimes") as spelling) as symbols
+      slash (("bigwhitestar") as spelling) as symbols
     / slash (("bigcupdot") as spelling) as symbols
-    / slash (("bigsqcap") as spelling) as symbols
-    / slash (("scpolint") as spelling) as symbols
-    / slash (("bigsqcup") as spelling) as symbols
-    / slash (("bigwedge") as spelling) as symbols
-    / slash (("biguplus") as spelling) as symbols
+    / slash (("bigotimes") as spelling) as symbols
     / slash (("bigoplus") as spelling) as symbols
+    / slash (("bigsqcap") as spelling) as symbols
+    / slash (("bigsqcup") as spelling) as symbols
     / slash (("bigtimes") as spelling) as symbols
-    / slash (("scorpio") as spelling) as symbols
-    / slash (("bigstar") as spelling) as symbols
+    / slash (("biguplus") as spelling) as symbols
+    / slash (("bigwedge") as spelling) as symbols
+    / slash (("scpolint") as spelling) as symbols
     / slash (("bigodot") as spelling) as symbols
+    / slash (("bigstar") as spelling) as symbols
+    / slash (("scorpio") as spelling) as symbols
     / slash (("smallin") as spelling) as symbols
     / slash (("smallni") as spelling) as symbols
-    / slash (("bigcap") as spelling) as symbols
+    / slash (("bigbot") as spelling) as symbols
   }
   symbol_class_commands_run1_part3 = {
-      slash (("bigcup") as spelling) as symbols
-    / slash (("bigbot") as spelling) as symbols
-    / slash (("scurel") as spelling) as symbols
-    / slash (("bigvee") as spelling) as symbols
+      slash (("bigcap") as spelling) as symbols
+    / slash (("bigcup") as spelling) as symbols
     / slash (("bigtop") as spelling) as symbols
+    / slash (("bigvee") as spelling) as symbols
+    / slash (("scurel") as spelling) as symbols
     / slash (("slash") as spelling) as symbols
   }
   symbol_class_commands_run2 = {
@@ -5827,7 +5827,7 @@ grammar Latex version "0.1.0" {
   slash = "\\"
   binary_functions__dot = {
       (slash ("boxed") as unary ("{" (expression__dot / "" as absent) as expression "}") as first_value) as unary_functions
-    / (slash (("frac") as literal) as binary ((%x30-39) as literal) as first_value ((%x30-39) as literal) as second_value) as binary
+    / (slash (("frac") as literal) as binary ((%x30-39) as number) as first_value ((%x30-39) as number) as second_value) as binary
     / (slash (("dfrac") as literal) as binary (intermediate_exp__dot) as first_value (intermediate_exp__dot) as second_value) as binary
     / (slash (("tfrac") as literal) as binary (intermediate_exp__dot) as first_value (intermediate_exp__dot) as second_value) as binary
     / (slash (("dbinom") as literal) as binary (intermediate_exp__dot) as first_value (intermediate_exp__dot) as second_value) as binary
@@ -5843,7 +5843,7 @@ grammar Latex version "0.1.0" {
   }
   binary_functions__comma = {
       (slash ("boxed") as unary ("{" (expression__comma / "" as absent) as expression "}") as first_value) as unary_functions
-    / (slash (("frac") as literal) as binary ((%x30-39) as literal) as first_value ((%x30-39) as literal) as second_value) as binary
+    / (slash (("frac") as literal) as binary ((%x30-39) as number) as first_value ((%x30-39) as number) as second_value) as binary
     / (slash (("dfrac") as literal) as binary (intermediate_exp__comma) as first_value (intermediate_exp__comma) as second_value) as binary
     / (slash (("tfrac") as literal) as binary (intermediate_exp__comma) as first_value (intermediate_exp__comma) as second_value) as binary
     / (slash (("dbinom") as literal) as binary (intermediate_exp__comma) as first_value (intermediate_exp__comma) as second_value) as binary
@@ -5859,7 +5859,7 @@ grammar Latex version "0.1.0" {
   }
   binary_functions__arabic = {
       (slash ("boxed") as unary ("{" (expression__arabic / "" as absent) as expression "}") as first_value) as unary_functions
-    / (slash (("frac") as literal) as binary ((%x30-39) as literal) as first_value ((%x30-39) as literal) as second_value) as binary
+    / (slash (("frac") as literal) as binary ((%x30-39) as number) as first_value ((%x30-39) as number) as second_value) as binary
     / (slash (("dfrac") as literal) as binary (intermediate_exp__arabic) as first_value (intermediate_exp__arabic) as second_value) as binary
     / (slash (("tfrac") as literal) as binary (intermediate_exp__arabic) as first_value (intermediate_exp__arabic) as second_value) as binary
     / (slash (("dbinom") as literal) as binary (intermediate_exp__arabic) as first_value (intermediate_exp__arabic) as second_value) as binary
@@ -6018,21 +6018,21 @@ grammar Latex version "0.1.0" {
   environment = environment_part1 / (("split") as literal) as environment
   environment_part1 = {
       (("alignedat") as literal) as environment
-    / (("multline") as literal) as environment
     / (("equation") as literal) as environment
     / (("gathered") as literal) as environment
-    / (("Vmatrix") as literal) as environment
-    / (("vmatrix") as literal) as environment
-    / (("pmatrix") as literal) as environment
+    / (("multline") as literal) as environment
     / (("Bmatrix") as literal) as environment
-    / (("bmatrix") as literal) as environment
+    / (("Vmatrix") as literal) as environment
     / (("aligned") as literal) as environment
-    / (("rcases") as literal) as environment
+    / (("bmatrix") as literal) as environment
+    / (("pmatrix") as literal) as environment
+    / (("vmatrix") as literal) as environment
     / (("gather") as literal) as environment
     / (("matrix") as literal) as environment
-    / (("cases") as literal) as environment
-    / (("array") as literal) as environment
+    / (("rcases") as literal) as environment
     / (("align") as literal) as environment
+    / (("array") as literal) as environment
+    / (("cases") as literal) as environment
   }
   numeric_values = {
       ("zero") as numeric_values
