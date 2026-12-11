@@ -2,7 +2,7 @@
 # document, then the sha256 of the documents file.
 Latexmath::Model::Args sha256:5462960711eec1726badec07cd0a0697463c8fc35df4769e10bd23323bfabaa6
 Latexmath::Model::Base sha256:3ce2dcae82ec2dc51287195a3cee13977f9325889a8523da2643f56c9d3ef1f4
-Latexmath::Model::Binary sha256:10ab6af22512dc6e3b794d02d715b4b45e23c7a448766233d09e12cc96e5fb1f
+Latexmath::Model::Binary sha256:e5f25d6dcd5b91a84a82fd8e572db130a06a047427191d0a9f9215e47ff3baad
 Latexmath::Model::BinaryFunctions sha256:dc78f63341c65df531d7fe1a12889d98c036e16b80dd62feb36d929abc056e6f
 Latexmath::Model::Dividend sha256:b3e9b1d3d03d9640d83b3268ced1204f7d8ccde89453115823df34bf43aa0dd8
 Latexmath::Model::Divisor sha256:8830d0ca59e31ba6645cde667705156f73d02fdc60d87745f8d8beac81725f0a
@@ -33,4 +33,4 @@ Latexmath::Model::TernaryClass sha256:bd741ce478aa270bd90cd24c9e2e8a073afc750e97
 Latexmath::Model::ThirdValue sha256:2ce323686afb2f7ad053ac49a62eb1dc092cbddd126f94f5ac2bc39cf043c4ac
 Latexmath::Model::UnaryFunctions sha256:df5b690a991e6963faecbfdd2bebb06deb319bd0485d20c48379a3d844a67326
 Latexmath::Model::UnderOver sha256:a6e7aa8d2ae55610b8473eed4fa39481c75bbfc09e1a44f4d14fd2df63ce8713
-model/latex.lml.json sha256:85ec6c7b9cb9a4acde98613680ddfc900f6e42edf6b0767730b22ff60ddaa7ce
+model/latex.lml.json sha256:480d9a879768f47269fb9fe087fdd2e0e65e795a8a10ff218e435d00065fd305
