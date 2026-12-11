@@ -90,6 +90,7 @@ module Latexmath
       attribute :rule, :string
       attribute :second_value, "Latexmath::Model::SecondValue"
       attribute :sqrt, :string
+      attribute :symbol, "Latexmath::Model::SymbolNode"
       attribute :third_value, "Latexmath::Model::ThirdValue"
     end
 
