@@ -82,6 +82,7 @@ grammar Latex version "0.1.0" {
       iteration__dot expression__dot
     / iteration__dot
     / (iteration__dot) as dividend "\\over" (iteration__dot) as divisor [expression__dot]
+    / (iteration__dot) as dividend "\\above" (*(%x30-39 / ".") ("mu" / "em" / "ex" / "px" / "pt" / "mm" / "cm" / "in" / "bp" / "dd" / "cc" / "sp")) (iteration__dot) as divisor [expression__dot]
     / (iteration__dot) as dividend "\\atop" (iteration__dot) as divisor [expression__dot]
     / (iteration__dot) as dividend "\\brace" (iteration__dot) as divisor [expression__dot]
     / (iteration__dot) as dividend "\\brack" (iteration__dot) as divisor [expression__dot]
@@ -90,6 +91,7 @@ grammar Latex version "0.1.0" {
       iteration__comma expression__comma
     / iteration__comma
     / (iteration__comma) as dividend "\\over" (iteration__comma) as divisor [expression__comma]
+    / (iteration__comma) as dividend "\\above" (*(%x30-39 / ".") ("mu" / "em" / "ex" / "px" / "pt" / "mm" / "cm" / "in" / "bp" / "dd" / "cc" / "sp")) (iteration__comma) as divisor [expression__comma]
     / (iteration__comma) as dividend "\\atop" (iteration__comma) as divisor [expression__comma]
     / (iteration__comma) as dividend "\\brace" (iteration__comma) as divisor [expression__comma]
     / (iteration__comma) as dividend "\\brack" (iteration__comma) as divisor [expression__comma]
@@ -98,6 +100,7 @@ grammar Latex version "0.1.0" {
       iteration__arabic expression__arabic
     / iteration__arabic
     / (iteration__arabic) as dividend "\\over" (iteration__arabic) as divisor [expression__arabic]
+    / (iteration__arabic) as dividend "\\above" (*(%x30-39 / ".") ("mu" / "em" / "ex" / "px" / "pt" / "mm" / "cm" / "in" / "bp" / "dd" / "cc" / "sp")) (iteration__arabic) as divisor [expression__arabic]
     / (iteration__arabic) as dividend "\\atop" (iteration__arabic) as divisor [expression__arabic]
     / (iteration__arabic) as dividend "\\brace" (iteration__arabic) as divisor [expression__arabic]
     / (iteration__arabic) as dividend "\\brack" (iteration__arabic) as divisor [expression__arabic]
@@ -123,8 +126,8 @@ grammar Latex version "0.1.0" {
     / (left_right__dot) as left_right base (intermediate_exp__dot) as subscript
     / (left_right__dot) as left_right
     / slash ("substack") as substack intermediate_exp__dot
-    / (array_begin array_args__dot (expression__dot) as table_data ending__dot) as environment
-    / (begining__dot (expression__dot) as table_data ending__dot) as environment
+    / (array_begin array_args__dot ((iteration__dot) as dividend "\\over" (iteration__dot) as divisor [expression__dot] / (iteration__dot) as dividend "\\atop" (iteration__dot) as divisor [expression__dot] / (iteration__dot) as dividend "\\brace" (iteration__dot) as divisor [expression__dot] / (iteration__dot) as dividend "\\brack" (iteration__dot) as divisor [expression__dot] / expression__dot) as table_data ending__dot) as environment
+    / (begining__dot ((iteration__dot) as dividend "\\over" (iteration__dot) as divisor [expression__dot] / (iteration__dot) as dividend "\\atop" (iteration__dot) as divisor [expression__dot] / (iteration__dot) as dividend "\\brace" (iteration__dot) as divisor [expression__dot] / (iteration__dot) as dividend "\\brack" (iteration__dot) as divisor [expression__dot] / expression__dot) as table_data ending__dot) as environment
   }
   sequence_part1__comma = {
       ((slash ("boxed") as unary ("{" (expression__comma / "" as absent) as expression "}") as first_value) as unary_functions base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript) as power_base
@@ -141,8 +144,8 @@ grammar Latex version "0.1.0" {
     / (left_right__comma) as left_right base (intermediate_exp__comma) as subscript
     / (left_right__comma) as left_right
     / slash ("substack") as substack intermediate_exp__comma
-    / (array_begin array_args__comma (expression__comma) as table_data ending__comma) as environment
-    / (begining__comma (expression__comma) as table_data ending__comma) as environment
+    / (array_begin array_args__comma ((iteration__comma) as dividend "\\over" (iteration__comma) as divisor [expression__comma] / (iteration__comma) as dividend "\\atop" (iteration__comma) as divisor [expression__comma] / (iteration__comma) as dividend "\\brace" (iteration__comma) as divisor [expression__comma] / (iteration__comma) as dividend "\\brack" (iteration__comma) as divisor [expression__comma] / expression__comma) as table_data ending__comma) as environment
+    / (begining__comma ((iteration__comma) as dividend "\\over" (iteration__comma) as divisor [expression__comma] / (iteration__comma) as dividend "\\atop" (iteration__comma) as divisor [expression__comma] / (iteration__comma) as dividend "\\brace" (iteration__comma) as divisor [expression__comma] / (iteration__comma) as dividend "\\brack" (iteration__comma) as divisor [expression__comma] / expression__comma) as table_data ending__comma) as environment
   }
   sequence_part1__arabic = {
       ((slash ("boxed") as unary ("{" (expression__arabic / "" as absent) as expression "}") as first_value) as unary_functions base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript) as power_base
@@ -159,8 +162,8 @@ grammar Latex version "0.1.0" {
     / (left_right__arabic) as left_right base (intermediate_exp__arabic) as subscript
     / (left_right__arabic) as left_right
     / slash ("substack") as substack intermediate_exp__arabic
-    / (array_begin array_args__arabic (expression__arabic) as table_data ending__arabic) as environment
-    / (begining__arabic (expression__arabic) as table_data ending__arabic) as environment
+    / (array_begin array_args__arabic ((iteration__arabic) as dividend "\\over" (iteration__arabic) as divisor [expression__arabic] / (iteration__arabic) as dividend "\\atop" (iteration__arabic) as divisor [expression__arabic] / (iteration__arabic) as dividend "\\brace" (iteration__arabic) as divisor [expression__arabic] / (iteration__arabic) as dividend "\\brack" (iteration__arabic) as divisor [expression__arabic] / expression__arabic) as table_data ending__arabic) as environment
+    / (begining__arabic ((iteration__arabic) as dividend "\\over" (iteration__arabic) as divisor [expression__arabic] / (iteration__arabic) as dividend "\\atop" (iteration__arabic) as divisor [expression__arabic] / (iteration__arabic) as dividend "\\brace" (iteration__arabic) as divisor [expression__arabic] / (iteration__arabic) as dividend "\\brack" (iteration__arabic) as divisor [expression__arabic] / expression__arabic) as table_data ending__arabic) as environment
   }
   sequence_part2__dot = {
       (slash environment intermediate_exp__dot) as table_data
@@ -418,9 +421,9 @@ grammar Latex version "0.1.0" {
     / ("\\text{P[norm]}") as rparen
   }
   rparen_part10 = ("\\}") as rparen / ("\\]") as rparen / ("\\)") as rparen / (")") as rparen / ("]") as rparen
-  symbol_class_commands__dot = symbol_class_commands_part26__dot / symbol_class_commands_part27__dot
-  symbol_class_commands__comma = symbol_class_commands_part26__comma / symbol_class_commands_part27__comma
-  symbol_class_commands__arabic = symbol_class_commands_part26__arabic / symbol_class_commands_part27__arabic
+  symbol_class_commands__dot = symbol_class_commands_part27__dot / symbol_class_commands_part28__dot
+  symbol_class_commands__comma = symbol_class_commands_part27__comma / symbol_class_commands_part28__comma
+  symbol_class_commands__arabic = symbol_class_commands_part27__arabic / symbol_class_commands_part28__arabic
   symbol_class_commands_run1 = symbol_class_commands_run1_part1 / symbol_class_commands_run1_part2 / symbol_class_commands_run1_part3
   symbol_class_commands_run1_part1 = {
       slash (("smallblacktriangleright") as spelling) as symbols
@@ -466,7 +469,7 @@ grammar Latex version "0.1.0" {
     / slash (("scurel") as spelling) as symbols
     / slash (("slash") as spelling) as symbols
   }
-  symbol_class_commands_run2 = symbol_class_commands_run2_part1 / (slash "mskip" ["*"] ("{" *(!("}") any_char) "}")) as space
+  symbol_class_commands_run2 = symbol_class_commands_run2_part1 / symbol_class_commands_run2_part2
   symbol_class_commands_run2_part1 = {
       ((slash "nolimits")) as space
     / ((slash "nobreak")) as space
@@ -477,15 +480,20 @@ grammar Latex version "0.1.0" {
     / ((slash "startExp")) as space
     / ((slash "endExp")) as space
     / ((slash "vcenter")) as space
+    / ((slash "Set")) as space
+    / ((slash "mathstrut")) as space
     / (slash "hspace" ["*"] (*(%x30-39 / ".") ("mu" / "em" / "ex" / "px" / "pt" / "mm" / "cm" / "in" / "bp" / "dd" / "cc" / "sp"))) as space
     / (slash "hspace" ["*"] ("{" *(!("}") any_char) "}")) as space
     / (slash "kern" ["*"] (*(%x30-39 / ".") ("mu" / "em" / "ex" / "px" / "pt" / "mm" / "cm" / "in" / "bp" / "dd" / "cc" / "sp"))) as space
     / (slash "kern" ["*"] ("{" *(!("}") any_char) "}")) as space
     / (slash "mkern" ["*"] (*(%x30-39 / ".") ("mu" / "em" / "ex" / "px" / "pt" / "mm" / "cm" / "in" / "bp" / "dd" / "cc" / "sp"))) as space
-    / (slash "mkern" ["*"] ("{" *(!("}") any_char) "}")) as space
-    / (slash "mskip" ["*"] (*(%x30-39 / ".") ("mu" / "em" / "ex" / "px" / "pt" / "mm" / "cm" / "in" / "bp" / "dd" / "cc" / "sp"))) as space
   }
-  symbol_class_commands_run3 = symbol_class_commands_run3_part44 / symbol_class_commands_run3_part45 / symbol_class_commands_run3_part46
+  symbol_class_commands_run2_part2 = {
+      (slash "mkern" ["*"] ("{" *(!("}") any_char) "}")) as space
+    / (slash "mskip" ["*"] (*(%x30-39 / ".") ("mu" / "em" / "ex" / "px" / "pt" / "mm" / "cm" / "in" / "bp" / "dd" / "cc" / "sp"))) as space
+    / (slash "mskip" ["*"] ("{" *(!("}") any_char) "}")) as space
+  }
+  symbol_class_commands_run3 = symbol_class_commands_run3_part45 / symbol_class_commands_run3_part46 / symbol_class_commands_run3_part47
   symbol_class_commands_run3_part1 = {
       slash (("lvert") as spelling) as symbols
     / slash (("rvert") as spelling) as symbols
@@ -502,10 +510,13 @@ grammar Latex version "0.1.0" {
     / slash (("superr") as spelling) as symbols
     / slash (("suberr") as spelling) as symbols
     / slash (("sqrterr") as spelling) as symbols
-    / slash (("longrightarrow") as spelling) as symbols
+    / slash (("{") as spelling) as symbols
   }
   symbol_class_commands_run3_part2 = {
-      slash (("Longrightarrow") as spelling) as symbols
+      slash (("}") as spelling) as symbols
+    / slash (("hdashline") as spelling) as symbols
+    / slash (("longrightarrow") as spelling) as symbols
+    / slash (("Longrightarrow") as spelling) as symbols
     / slash (("longleftarrow") as spelling) as symbols
     / slash (("Longleftarrow") as spelling) as symbols
     / slash (("longleftrightarrow") as spelling) as symbols
@@ -514,6 +525,20 @@ grammar Latex version "0.1.0" {
     / slash "operatorname" ["*"] "{" ((*(not_rbrace) &(*(not_rbrace))) as spelling) as symbols "}"
     / slash "operatorname" ((ascii_letter) as spelling) as symbols
     / (("`") as spelling) as symbols
+    / ((")") as spelling) as symbols
+    / (("]") as spelling) as symbols
+    / (("@<<<") as spelling) as symbols
+    / (("@>>>") as spelling) as symbols
+  }
+  symbol_class_commands_run3_part3 = {
+      (("@VVV") as spelling) as symbols
+    / (("@AAA") as spelling) as symbols
+    / (("@=") as spelling) as symbols
+    / (("@|") as spelling) as symbols
+    / (("@<" 0*5(!("<" / "<") any_char) "<<") as spelling) as symbols
+    / (("@>" 0*5(!(">" / ">") any_char) ">>") as spelling) as symbols
+    / (("@A" 0*5(!("A") any_char) "A") as spelling) as symbols
+    / (("@V" 0*5(!("V") any_char) "V") as spelling) as symbols
     / (("&#x" *(hex_digit) ";") as spelling) as unicode_symbols
     / ("\\;") as three_per_em_space
     / slash (("\\text{P[leftrightwavearrow]}") as spelling) as symbols
@@ -521,10 +546,10 @@ grammar Latex version "0.1.0" {
     / slash (("\\text{P[curvearrowleft]}") as spelling) as symbols
     / slash (("rightarrowshortleftarrow") as spelling) as symbols
     / slash (("shortrightarrowleftarrow") as spelling) as symbols
+    / slash (("leftarrowshortrightarrow") as spelling) as symbols
   }
-  symbol_class_commands_run3_part3 = {
-      slash (("leftarrowshortrightarrow") as spelling) as symbols
-    / slash (("leftrightharpoondowndown") as spelling) as symbols
+  symbol_class_commands_run3_part4 = {
+      slash (("leftrightharpoondowndown") as spelling) as symbols
     / slash (("\\text{P[dasharrowright]}") as spelling) as symbols
     / slash (("barleftarrowrightarrowba") as spelling) as symbols
     / slash (("\\text{P[divideontimes]}") as spelling) as symbols
@@ -539,10 +564,10 @@ grammar Latex version "0.1.0" {
     / slash (("invwhiteupperhalfcircle") as spelling) as symbols
     / slash (("\\text{P[nsqsuperseteq]}") as spelling) as symbols
     / slash (("concavediamondtickleft") as spelling) as symbols
+    / slash (("updownharpoonrightleft") as spelling) as symbols
   }
-  symbol_class_commands_run3_part4 = {
-      slash (("updownharpoonrightleft") as spelling) as symbols
-    / slash (("updownharpoonleftright") as spelling) as symbols
+  symbol_class_commands_run3_part5 = {
+      slash (("updownharpoonleftright") as spelling) as symbols
     / slash (("leftrightarrowtriangle") as spelling) as symbols
     / slash (("nVtwoheadleftarrowtail") as spelling) as symbols
     / slash (("leftrightharpoonupdown") as spelling) as symbols
@@ -557,10 +582,10 @@ grammar Latex version "0.1.0" {
     / slash (("closedvarcupsmashprod") as spelling) as symbols
     / slash (("leftrightharpoonsdown") as spelling) as symbols
     / slash (("updownharpoonleftleft") as spelling) as symbols
+    / slash (("rightleftharpoonsdown") as spelling) as symbols
   }
-  symbol_class_commands_run3_part5 = {
-      slash (("rightleftharpoonsdown") as spelling) as symbols
-    / slash (("twoheadrightarrowtail") as spelling) as symbols
+  symbol_class_commands_run3_part6 = {
+      slash (("twoheadrightarrowtail") as spelling) as symbols
     / slash (("downharpoonsleftright") as spelling) as symbols
     / slash (("circlebottomhalfblack") as spelling) as symbols
     / slash (("downtriangleleftblack") as spelling) as symbols
@@ -575,10 +600,10 @@ grammar Latex version "0.1.0" {
     / slash (("\\text{P[varepsilon]}") as spelling) as symbols
     / slash (("blackcircledownarrow") as spelling) as symbols
     / slash (("rightarrowbackapprox") as spelling) as symbols
+    / slash (("barrightarrowdiamond") as spelling) as symbols
   }
-  symbol_class_commands_run3_part6 = {
-      slash (("barrightarrowdiamond") as spelling) as symbols
-    / slash (("rightdowncurvedarrow") as spelling) as symbols
+  symbol_class_commands_run3_part7 = {
+      slash (("rightdowncurvedarrow") as spelling) as symbols
     / slash (("blackcircledrightdot") as spelling) as symbols
     / slash (("\\text{P[downarrows]}") as spelling) as symbols
     / slash (("\\text{P[mapstoleft]}") as spelling) as symbols
@@ -593,10 +618,10 @@ grammar Latex version "0.1.0" {
     / slash (("nVtwoheadrightarrow") as spelling) as symbols
     / slash (("\\text{P[funcapply]}") as spelling) as symbols
     / slash (("leftarrowbackapprox") as spelling) as symbols
+    / slash (("bardownharpoonright") as spelling) as symbols
   }
-  symbol_class_commands_run3_part7 = {
-      slash (("bardownharpoonright") as spelling) as symbols
-    / slash (("longrightsquigarrow") as spelling) as symbols
+  symbol_class_commands_run3_part8 = {
+      slash (("longrightsquigarrow") as spelling) as symbols
     / slash (("\\text{P[nsupseteq]}") as spelling) as symbols
     / slash (("whitearrowupfrombar") as spelling) as symbols
     / slash (("blackcircledtwodots") as spelling) as symbols
@@ -611,10 +636,10 @@ grammar Latex version "0.1.0" {
     / slash (("barrightharpoondown") as spelling) as symbols
     / slash (("dashleftharpoondown") as spelling) as symbols
     / slash (("rightharpoondownbar") as spelling) as symbols
+    / slash (("nvtwoheadrightarrow") as spelling) as symbols
   }
-  symbol_class_commands_run3_part8 = {
-      slash (("nvtwoheadrightarrow") as spelling) as symbols
-    / slash (("whitesquaretickleft") as spelling) as symbols
+  symbol_class_commands_run3_part9 = {
+      slash (("whitesquaretickleft") as spelling) as symbols
     / slash (("leftrightharpoonsup") as spelling) as symbols
     / slash (("blacklefthalfcircle") as spelling) as symbols
     / slash (("rightleftharpoonsup") as spelling) as symbols
@@ -629,10 +654,10 @@ grammar Latex version "0.1.0" {
     / slash (("bigblacktriangleup") as spelling) as symbols
     / slash (("rightarrowtriangle") as spelling) as symbols
     / slash (("inversewhitecircle") as spelling) as symbols
+    / slash (("rightpentagonblack") as spelling) as symbols
   }
-  symbol_class_commands_run3_part9 = {
-      slash (("rightpentagonblack") as spelling) as symbols
-    / slash (("rightrightharpoons") as spelling) as symbols
+  symbol_class_commands_run3_part10 = {
+      slash (("rightrightharpoons") as spelling) as symbols
     / slash (("\\text{P[hearsuit]}") as spelling) as symbols
     / slash (("bsimilarrightarrow") as spelling) as symbols
     / slash (("trianglerightblack") as spelling) as symbols
@@ -647,10 +672,10 @@ grammar Latex version "0.1.0" {
     / slash (("leftharpoondownbar") as spelling) as symbols
     / slash (("\\text{P[subseteq]}") as spelling) as symbols
     / slash (("leftharpoonsupdown") as spelling) as symbols
+    / slash (("rightupdownharpoon") as spelling) as symbols
   }
-  symbol_class_commands_run3_part10 = {
-      slash (("rightupdownharpoon") as spelling) as symbols
-    / slash (("curvearrowleftplus") as spelling) as symbols
+  symbol_class_commands_run3_part11 = {
+      slash (("curvearrowleftplus") as spelling) as symbols
     / slash (("SucceedsSlantEqual") as spelling) as symbols
     / slash (("bardownharpoonleft") as spelling) as symbols
     / slash (("ccwundercurvearrow") as spelling) as symbols
@@ -665,10 +690,10 @@ grammar Latex version "0.1.0" {
     / slash (("rightharpoonupdash") as spelling) as symbols
     / slash (("longleftsquigarrow") as spelling) as symbols
     / slash (("PrecedesSlantEqual") as spelling) as symbols
+    / slash (("parallelogramblack") as spelling) as symbols
   }
-  symbol_class_commands_run3_part11 = {
-      slash (("parallelogramblack") as spelling) as symbols
-    / slash (("acwgapcirclearrow") as spelling) as symbols
+  symbol_class_commands_run3_part12 = {
+      slash (("acwgapcirclearrow") as spelling) as symbols
     / slash (("leftupdownharpoon") as spelling) as symbols
     / slash (("leftharpoonupdash") as spelling) as symbols
     / slash (("\\text{P[implies]}") as spelling) as symbols
@@ -683,10 +708,10 @@ grammar Latex version "0.1.0" {
     / slash (("blacktriangledown") as spelling) as symbols
     / slash (("leftarrowbsimilar") as spelling) as symbols
     / slash (("uprightcurvearrow") as spelling) as symbols
+    / slash (("DownLeftVectorBar") as spelling) as symbols
   }
-  symbol_class_commands_run3_part12 = {
-      slash (("DownLeftVectorBar") as spelling) as symbols
-    / slash (("circleonleftarrow") as spelling) as symbols
+  symbol_class_commands_run3_part13 = {
+      slash (("circleonleftarrow") as spelling) as symbols
     / slash (("DownLeftTeeVector") as spelling) as symbols
     / slash (("kernelcontraction") as spelling) as symbols
     / slash (("\\text{P[Deltaeq]}") as spelling) as symbols
@@ -701,10 +726,10 @@ grammar Latex version "0.1.0" {
     / slash (("diamondrightblack") as spelling) as symbols
     / slash (("upharpoonrightbar") as spelling) as symbols
     / slash (("rightarrowonoplus") as spelling) as symbols
+    / slash (("twoheadrightarrow") as spelling) as symbols
   }
-  symbol_class_commands_run3_part13 = {
-      slash (("twoheadrightarrow") as spelling) as symbols
-    / slash (("rightarrowdiamond") as spelling) as symbols
+  symbol_class_commands_run3_part14 = {
+      slash (("rightarrowdiamond") as spelling) as symbols
     / slash (("cwundercurvearrow") as spelling) as symbols
     / slash (("errbarblackcircle") as spelling) as symbols
     / slash (("triangleleftblack") as spelling) as symbols
@@ -719,10 +744,10 @@ grammar Latex version "0.1.0" {
     / slash (("varcarriagereturn") as spelling) as symbols
     / slash (("leftharpoonupbar") as spelling) as symbols
     / slash (("downarrowuparrow") as spelling) as symbols
+    / slash (("nvLeftrightarrow") as spelling) as symbols
   }
-  symbol_class_commands_run3_part14 = {
-      slash (("nvLeftrightarrow") as spelling) as symbols
-    / slash (("\\text{P[models]}") as spelling) as symbols
+  symbol_class_commands_run3_part15 = {
+      slash (("\\text{P[models]}") as spelling) as symbols
     / slash (("downharpoonright") as spelling) as symbols
     / slash (("leftleftharpoons") as spelling) as symbols
     / slash (("multimapdotbothB") as spelling) as symbols
@@ -737,10 +762,10 @@ grammar Latex version "0.1.0" {
     / slash (("\\text{P[rmoust]}") as spelling) as symbols
     / slash (("\\text{P[angsph]}") as spelling) as symbols
     / slash (("\\text{P[angmsd]}") as spelling) as symbols
+    / slash (("whitepointerleft") as spelling) as symbols
   }
-  symbol_class_commands_run3_part15 = {
-      slash (("whitepointerleft") as spelling) as symbols
-    / slash (("sphericalangleup") as spelling) as symbols
+  symbol_class_commands_run3_part16 = {
+      slash (("sphericalangleup") as spelling) as symbols
     / slash (("NotRightTriangle") as spelling) as symbols
     / slash (("leftrightharpoon") as spelling) as symbols
     / slash (("acwunderarcarrow") as spelling) as symbols
@@ -755,10 +780,10 @@ grammar Latex version "0.1.0" {
     / slash (("uparrowdownarrow") as spelling) as symbols
     / slash (("leftarrowsimilar") as spelling) as symbols
     / slash (("rightthreearrows") as spelling) as symbols
+    / slash (("nvrightarrowtail") as spelling) as symbols
   }
-  symbol_class_commands_run3_part16 = {
-      slash (("nvrightarrowtail") as spelling) as symbols
-    / slash (("\\text{P[subsub]}") as spelling) as symbols
+  symbol_class_commands_run3_part17 = {
+      slash (("\\text{P[subsub]}") as spelling) as symbols
     / slash (("similarleftarrow") as spelling) as symbols
     / slash (("\\text{P[degree]}") as spelling) as symbols
     / slash (("circlearrowright") as spelling) as symbols
@@ -773,10 +798,10 @@ grammar Latex version "0.1.0" {
     / slash (("RightUpVectorBar") as spelling) as symbols
     / slash (("barleftharpoonup") as spelling) as symbols
     / slash (("squarerightblack") as spelling) as symbols
+    / slash (("rightarrowsupset") as spelling) as symbols
   }
-  symbol_class_commands_run3_part17 = {
-      slash (("rightarrowsupset") as spelling) as symbols
-    / slash (("barupharpoonleft") as spelling) as symbols
+  symbol_class_commands_run3_part18 = {
+      slash (("barupharpoonleft") as spelling) as symbols
     / slash (("\\text{P[lmoust]}") as spelling) as symbols
     / slash (("ntrianglerighteq") as spelling) as symbols
     / slash (("ointctrclockwise") as spelling) as symbols
@@ -791,10 +816,10 @@ grammar Latex version "0.1.0" {
     / slash (("\\text{P[ratio]}") as spelling) as symbols
     / slash (("circledownarrow") as spelling) as symbols
     / slash (("leftarrowsubset") as spelling) as symbols
+    / slash (("diamondtopblack") as spelling) as symbols
   }
-  symbol_class_commands_run3_part18 = {
-      slash (("diamondtopblack") as spelling) as symbols
-    / slash (("downharpoonleft") as spelling) as symbols
+  symbol_class_commands_run3_part19 = {
+      slash (("downharpoonleft") as spelling) as symbols
     / slash (("LeftUpTeeVector") as spelling) as symbols
     / slash (("barrightharpoon") as spelling) as symbols
     / slash (("squarecrossfill") as spelling) as symbols
@@ -809,10 +834,10 @@ grammar Latex version "0.1.0" {
     / slash (("blacktriangleup") as spelling) as symbols
     / slash (("unicodeellipsis") as spelling) as symbols
     / slash (("nVleftarrowtail") as spelling) as symbols
+    / slash (("bigtriangleleft") as spelling) as symbols
   }
-  symbol_class_commands_run3_part19 = {
-      slash (("bigtriangleleft") as spelling) as symbols
-    / slash (("bigtriangledown") as spelling) as symbols
+  symbol_class_commands_run3_part20 = {
+      slash (("bigtriangledown") as spelling) as symbols
     / slash (("upharpoonleftup") as spelling) as symbols
     / slash (("blockhalfshaded") as spelling) as symbols
     / slash (("leftarrowapprox") as spelling) as symbols
@@ -827,10 +852,10 @@ grammar Latex version "0.1.0" {
     / slash (("rightwhitearrow") as spelling) as symbols
     / slash (("measangledltosw") as spelling) as symbols
     / slash (("measangledrtose") as spelling) as symbols
+    / slash (("\\text{P[odash]}") as spelling) as symbols
   }
-  symbol_class_commands_run3_part20 = {
-      slash (("\\text{P[odash]}") as spelling) as symbols
-    / slash (("rightleftarrows") as spelling) as symbols
+  symbol_class_commands_run3_part21 = {
+      slash (("rightleftarrows") as spelling) as symbols
     / slash (("curvearrowright") as spelling) as symbols
     / slash (("APLdownarrowbox") as spelling) as symbols
     / slash (("rightbarharpoon") as spelling) as symbols
@@ -845,10 +870,10 @@ grammar Latex version "0.1.0" {
     / slash (("\\text{P[ocirc]}") as spelling) as symbols
     / slash (("measanglerdtose") as spelling) as symbols
     / slash (("leftharpoondown") as spelling) as symbols
+    / slash (("NotGreaterTilde") as spelling) as symbols
   }
-  symbol_class_commands_run3_part21 = {
-      slash (("NotGreaterTilde") as spelling) as symbols
-    / slash (("enleadertwodots") as spelling) as symbols
+  symbol_class_commands_run3_part22 = {
+      slash (("enleadertwodots") as spelling) as symbols
     / slash (("measangleurtone") as spelling) as symbols
     / slash (("varhexagonblack") as spelling) as symbols
     / slash (("\\text{P[prcue]}") as spelling) as symbols
@@ -863,10 +888,10 @@ grammar Latex version "0.1.0" {
     / slash (("trianglerighteq") as spelling) as symbols
     / slash (("acwleftarcarrow") as spelling) as symbols
     / slash (("acwoverarcarrow") as spelling) as symbols
+    / slash (("APLnotbackslash") as spelling) as symbols
   }
-  symbol_class_commands_run3_part22 = {
-      slash (("APLnotbackslash") as spelling) as symbols
-    / slash (("uparrowoncircle") as spelling) as symbols
+  symbol_class_commands_run3_part23 = {
+      slash (("uparrowoncircle") as spelling) as symbols
     / slash (("ntrianglelefteq") as spelling) as symbols
     / slash (("rightsquigarrow") as spelling) as symbols
     / slash (("triangleserifs") as spelling) as symbols
@@ -881,10 +906,10 @@ grammar Latex version "0.1.0" {
     / slash (("concavediamond") as spelling) as symbols
     / slash (("lparenextender") as spelling) as symbols
     / slash (("ntriangleright") as spelling) as symbols
+    / slash (("Longrightarrow") as spelling) as symbols
   }
-  symbol_class_commands_run3_part23 = {
-      slash (("Longrightarrow") as spelling) as symbols
-    / slash (("\\text{P[perp]}") as spelling) as symbols
+  symbol_class_commands_run3_part24 = {
+      slash (("\\text{P[perp]}") as spelling) as symbols
     / slash (("\\text{P[larr]}") as spelling) as symbols
     / slash (("mdlgwhtlozenge") as spelling) as symbols
     / slash (("carriagereturn") as spelling) as symbols
@@ -899,10 +924,10 @@ grammar Latex version "0.1.0" {
     / slash (("downdownarrows") as spelling) as symbols
     / slash (("rightanglemdot") as spelling) as symbols
     / slash (("\\text{P[prop]}") as spelling) as symbols
+    / slash (("leftthreetimes") as spelling) as symbols
   }
-  symbol_class_commands_run3_part24 = {
-      slash (("leftthreetimes") as spelling) as symbols
-    / slash (("squarebotblack") as spelling) as symbols
+  symbol_class_commands_run3_part25 = {
+      slash (("squarebotblack") as spelling) as symbols
     / slash (("upharpoonright") as spelling) as symbols
     / slash (("\\text{P[harr]}") as spelling) as symbols
     / slash (("leftrightarrow") as spelling) as symbols
@@ -917,10 +942,10 @@ grammar Latex version "0.1.0" {
     / slash (("\\text{P[>->>]}") as spelling) as symbols
     / slash (("trianglelefteq") as spelling) as symbols
     / slash (("leftbarharpoon") as spelling) as symbols
+    / slash (("\\text{P[darr]}") as spelling) as symbols
   }
-  symbol_class_commands_run3_part25 = {
-      slash (("\\text{P[darr]}") as spelling) as symbols
-    / slash (("dashrightarrow") as spelling) as symbols
+  symbol_class_commands_run3_part26 = {
+      slash (("dashrightarrow") as spelling) as symbols
     / slash (("rightdasharrow") as spelling) as symbols
     / slash (("rightouterjoin") as spelling) as symbols
     / slash (("lbrackextender") as spelling) as symbols
@@ -935,10 +960,10 @@ grammar Latex version "0.1.0" {
     / slash (("updownharpoons") as spelling) as symbols
     / slash (("leftsquigarrow") as spelling) as symbols
     / slash (("hookrightarrow") as spelling) as symbols
+    / slash (("barleftharpoon") as spelling) as symbols
   }
-  symbol_class_commands_run3_part26 = {
-      slash (("barleftharpoon") as spelling) as symbols
-    / slash (("\\text{P[dots]}") as spelling) as symbols
+  symbol_class_commands_run3_part27 = {
+      slash (("\\text{P[dots]}") as spelling) as symbols
     / slash (("squarenwsefill") as spelling) as symbols
     / slash (("squareneswfill") as spelling) as symbols
     / slash (("doublebarwedge") as spelling) as symbols
@@ -953,10 +978,10 @@ grammar Latex version "0.1.0" {
     / slash (("\\text{P[ldsh]}") as spelling) as symbols
     / slash (("twoheaduparrow") as spelling) as symbols
     / slash (("\\text{P[lneq]}") as spelling) as symbols
+    / slash (("\\text{P[supe]}") as spelling) as symbols
   }
-  symbol_class_commands_run3_part27 = {
-      slash (("\\text{P[supe]}") as spelling) as symbols
-    / slash (("rightwavearrow") as spelling) as symbols
+  symbol_class_commands_run3_part28 = {
+      slash (("rightwavearrow") as spelling) as symbols
     / slash (("RightTeeVector") as spelling) as symbols
     / slash (("APLboxquestion") as spelling) as symbols
     / slash (("\\text{P[epar]}") as spelling) as symbols
@@ -971,10 +996,10 @@ grammar Latex version "0.1.0" {
     / slash (("rightarrowplus") as spelling) as symbols
     / slash (("squaretopblack") as spelling) as symbols
     / slash (("\\text{P[lArr]}") as spelling) as symbols
+    / slash (("rightarrowtail") as spelling) as symbols
   }
-  symbol_class_commands_run3_part28 = {
-      slash (("rightarrowtail") as spelling) as symbols
-    / slash (("NotGreaterLess") as spelling) as symbols
+  symbol_class_commands_run3_part29 = {
+      slash (("NotGreaterLess") as spelling) as symbols
     / slash (("\\text{P[hbar]}") as spelling) as symbols
     / slash (("leftwhitearrow") as spelling) as symbols
     / slash (("vardiamondsuit") as spelling) as symbols
@@ -989,10 +1014,10 @@ grammar Latex version "0.1.0" {
     / slash (("enclosesquare") as spelling) as symbols
     / slash (("fallingdotseq") as spelling) as symbols
     / slash (("emptysetoarrl") as spelling) as symbols
+    / slash (("emptysetocirc") as spelling) as symbols
   }
-  symbol_class_commands_run3_part29 = {
-      slash (("emptysetocirc") as spelling) as symbols
-    / slash (("topsemicircle") as spelling) as symbols
+  symbol_class_commands_run3_part30 = {
+      slash (("topsemicircle") as spelling) as symbols
     / slash (("enclosecircle") as spelling) as symbols
     / slash (("rightfishtail") as spelling) as symbols
     / slash (("leftouterjoin") as spelling) as symbols
@@ -1007,10 +1032,10 @@ grammar Latex version "0.1.0" {
     / slash (("\\text{P[_|_]}") as spelling) as symbols
     / slash (("SucceedsTilde") as spelling) as symbols
     / slash (("RightArrowBar") as spelling) as symbols
+    / slash (("upequilibrium") as spelling) as symbols
   }
-  symbol_class_commands_run3_part30 = {
-      slash (("upequilibrium") as spelling) as symbols
-    / slash (("vysmblkcircle") as spelling) as symbols
+  symbol_class_commands_run3_part31 = {
+      slash (("vysmblkcircle") as spelling) as symbols
     / slash (("ntriangleleft") as spelling) as symbols
     / slash (("triangleright") as spelling) as symbols
     / slash (("triangleminus") as spelling) as symbols
@@ -1025,10 +1050,10 @@ grammar Latex version "0.1.0" {
     / slash (("twoheadmapsto") as spelling) as symbols
     / slash (("\\text{P[|><]}") as spelling) as symbols
     / slash (("mdsmwhtcircle") as spelling) as symbols
+    / slash (("rightpentagon") as spelling) as symbols
   }
-  symbol_class_commands_run3_part31 = {
-      slash (("rightpentagon") as spelling) as symbols
-    / slash (("APLboxupcaret") as spelling) as symbols
+  symbol_class_commands_run3_part32 = {
+      slash (("APLboxupcaret") as spelling) as symbols
     / slash (("uparrowbarred") as spelling) as symbols
     / slash (("bigtriangleup") as spelling) as symbols
     / slash (("bigtalloblong") as spelling) as symbols
@@ -1043,10 +1068,10 @@ grammar Latex version "0.1.0" {
     / slash (("rightarrowbar") as spelling) as symbols
     / slash (("\\text{P[|->]}") as spelling) as symbols
     / slash (("rrparenthesis") as spelling) as symbols
+    / slash (("hookleftarrow") as spelling) as symbols
   }
-  symbol_class_commands_run3_part32 = {
-      slash (("hookleftarrow") as spelling) as symbols
-    / slash (("rightarrowgtr") as spelling) as symbols
+  symbol_class_commands_run3_part33 = {
+      slash (("rightarrowgtr") as spelling) as symbols
     / slash (("blacktriangle") as spelling) as symbols
     / slash (("PrecedesTilde") as spelling) as symbols
     / slash (("bdtriplevdash") as spelling) as symbols
@@ -1061,10 +1086,10 @@ grammar Latex version "0.1.0" {
     / slash (("\\text{P[|--]}") as spelling) as symbols
     / slash (("blocklefthalf") as spelling) as symbols
     / slash (("vysmblksquare") as spelling) as symbols
+    / slash (("leftwavearrow") as spelling) as symbols
   }
-  symbol_class_commands_run3_part33 = {
-      slash (("leftwavearrow") as spelling) as symbols
-    / slash (("pentagonblack") as spelling) as symbols
+  symbol_class_commands_run3_part34 = {
+      slash (("pentagonblack") as spelling) as symbols
     / slash (("squarellblack") as spelling) as symbols
     / slash (("\\text{P[>-=]}") as spelling) as symbols
     / slash (("LeftVectorBar") as spelling) as symbols
@@ -1079,10 +1104,10 @@ grammar Latex version "0.1.0" {
     / slash (("shortdowntack") as spelling) as symbols
     / slash (("squareulblack") as spelling) as symbols
     / slash (("dashleftarrow") as spelling) as symbols
+    / slash (("\\text{P[...]}") as spelling) as symbols
   }
-  symbol_class_commands_run3_part34 = {
-      slash (("\\text{P[...]}") as spelling) as symbols
-    / slash (("smallsetminus") as spelling) as symbols
+  symbol_class_commands_run3_part35 = {
+      slash (("smallsetminus") as spelling) as symbols
     / slash (("leftarrowplus") as spelling) as symbols
     / slash (("leftharpoonup") as spelling) as symbols
     / slash (("leftdasharrow") as spelling) as symbols
@@ -1097,10 +1122,10 @@ grammar Latex version "0.1.0" {
     / slash (("\\text{P[>->]}") as spelling) as symbols
     / slash (("\\text{P[ngt]}") as spelling) as symbols
     / slash (("\\text{P[inc]}") as spelling) as symbols
+    / slash (("Longleftarrow") as spelling) as symbols
   }
-  symbol_class_commands_run3_part35 = {
-      slash (("Longleftarrow") as spelling) as symbols
-    / slash (("longleftarrow") as spelling) as symbols
+  symbol_class_commands_run3_part36 = {
+      slash (("longleftarrow") as spelling) as symbols
     / slash (("overleftarrow") as spelling) as symbols
     / slash (("downdasharrow") as spelling) as symbols
     / slash (("threedotcolon") as spelling) as symbols
@@ -1115,10 +1140,10 @@ grammar Latex version "0.1.0" {
     / slash (("Hermaphrodite") as spelling) as symbols
     / slash (("circledbullet") as spelling) as symbols
     / slash (("measuredangle") as spelling) as symbols
+    / slash (("hexagonblack") as spelling) as symbols
   }
-  symbol_class_commands_run3_part36 = {
-      slash (("hexagonblack") as spelling) as symbols
-    / slash (("\\text{P[lt]}") as spelling) as symbols
+  symbol_class_commands_run3_part37 = {
+      slash (("\\text{P[lt]}") as spelling) as symbols
     / slash (("\\text{P[-<]}") as spelling) as symbols
     / slash (("\\text{P[o.]}") as spelling) as symbols
     / slash (("intclockwise") as spelling) as symbols
@@ -1133,10 +1158,10 @@ grammar Latex version "0.1.0" {
     / slash (("\\text{P[+-]}") as spelling) as symbols
     / slash (("\\text{P[xx]}") as spelling) as symbols
     / slash (("smblklozenge") as spelling) as symbols
+    / slash (("\\text{P[AA]}") as spelling) as symbols
   }
-  symbol_class_commands_run3_part37 = {
-      slash (("\\text{P[AA]}") as spelling) as symbols
-    / slash (("triangledown") as spelling) as symbols
+  symbol_class_commands_run3_part38 = {
+      slash (("triangledown") as spelling) as symbols
     / slash (("trianglecdot") as spelling) as symbols
     / slash (("risingdotseq") as spelling) as symbols
     / slash (("\\text{P[TT]}") as spelling) as symbols
@@ -1151,10 +1176,10 @@ grammar Latex version "0.1.0" {
     / slash (("lbrackultick") as spelling) as symbols
     / slash (("smwhtlozenge") as spelling) as symbols
     / slash (("\\text{P[EE]}") as spelling) as symbols
+    / slash (("\\text{P[ox]}") as spelling) as symbols
   }
-  symbol_class_commands_run3_part38 = {
-      slash (("\\text{P[ox]}") as spelling) as symbols
-    / slash (("unicodecdots") as spelling) as symbols
+  symbol_class_commands_run3_part39 = {
+      slash (("unicodecdots") as spelling) as symbols
     / slash (("cupleftarrow") as spelling) as symbols
     / slash (("Longmapsfrom") as spelling) as symbols
     / slash (("downuparrows") as spelling) as symbols
@@ -1169,10 +1194,10 @@ grammar Latex version "0.1.0" {
     / slash (("NotLessTilde") as spelling) as symbols
     / slash (("\\text{P[Dd]}") as spelling) as symbols
     / slash (("rdiagovfdiag") as spelling) as symbols
+    / slash (("errbarcircle") as spelling) as symbols
   }
-  symbol_class_commands_run3_part39 = {
-      slash (("errbarcircle") as spelling) as symbols
-    / slash (("wedgemidvert") as spelling) as symbols
+  symbol_class_commands_run3_part40 = {
+      slash (("wedgemidvert") as spelling) as symbols
     / slash (("notbackslash") as spelling) as symbols
     / slash (("errbarsquare") as spelling) as symbols
     / slash (("lbracklltick") as spelling) as symbols
@@ -1187,10 +1212,10 @@ grammar Latex version "0.1.0" {
     / slash (("circleulquad") as spelling) as symbols
     / slash (("rbracklrtick") as spelling) as symbols
     / slash (("nvrightarrow") as spelling) as symbols
+    / slash (("leftdotarrow") as spelling) as symbols
   }
-  symbol_class_commands_run3_part40 = {
-      slash (("leftdotarrow") as spelling) as symbols
-    / slash (("mdblklozenge") as spelling) as symbols
+  symbol_class_commands_run3_part41 = {
+      slash (("mdblklozenge") as spelling) as symbols
     / slash (("eqqslantless") as spelling) as symbols
     / slash (("subsetapprox") as spelling) as symbols
     / slash (("rightdbltail") as spelling) as symbols
@@ -1205,10 +1230,10 @@ grammar Latex version "0.1.0" {
     / slash (("doublebarvee") as spelling) as symbols
     / slash (("squarehvfill") as spelling) as symbols
     / slash (("squarelrquad") as spelling) as symbols
+    / slash (("dottedsquare") as spelling) as symbols
   }
-  symbol_class_commands_run3_part41 = {
-      slash (("dottedsquare") as spelling) as symbols
-    / slash (("dottedcircle") as spelling) as symbols
+  symbol_class_commands_run3_part42 = {
+      slash (("dottedcircle") as spelling) as symbols
     / slash (("PropertyLine") as spelling) as symbols
     / slash (("LeftArrowBar") as spelling) as symbols
     / slash (("barleftarrow") as spelling) as symbols
@@ -1223,10 +1248,10 @@ grammar Latex version "0.1.0" {
     / slash (("\\text{P[>=]}") as spelling) as symbols
     / slash (("longdivision") as spelling) as symbols
     / slash (("triangleubar") as spelling) as symbols
+    / slash (("nsucccurlyeq") as spelling) as symbols
   }
-  symbol_class_commands_run3_part42 = {
-      slash (("nsucccurlyeq") as spelling) as symbols
-    / slash (("medblackstar") as spelling) as symbols
+  symbol_class_commands_run3_part43 = {
+      slash (("medblackstar") as spelling) as symbols
     / slash (("\\text{P[:.]}") as spelling) as symbols
     / slash (("nvRightarrow") as spelling) as symbols
     / slash (("\\text{P[~=]}") as spelling) as symbols
@@ -1241,13 +1266,10 @@ grammar Latex version "0.1.0" {
     / slash (("\\text{P[**]}") as spelling) as symbols
     / slash (("dingasterisk") as spelling) as symbols
     / slash (("leftfishtail") as spelling) as symbols
+    / slash (("\\text{P[o+]}") as spelling) as symbols
   }
-  symbol_class_commands_run3_part43 = {
-      slash (("\\text{P[o+]}") as spelling) as symbols
-    / slash (("\\text{P[uu]}") as spelling) as symbols
-    / slash (("\\text{P[oo]}") as spelling) as symbols
-  }
-  symbol_class_commands_run3_part44 = {
+  symbol_class_commands_run3_part44 = slash (("\\text{P[uu]}") as spelling) as symbols / slash (("\\text{P[oo]}") as spelling) as symbols
+  symbol_class_commands_run3_part45 = {
       symbol_class_commands_run3_part1
     / symbol_class_commands_run3_part2
     / symbol_class_commands_run3_part3
@@ -1265,7 +1287,7 @@ grammar Latex version "0.1.0" {
     / symbol_class_commands_run3_part15
     / symbol_class_commands_run3_part16
   }
-  symbol_class_commands_run3_part45 = {
+  symbol_class_commands_run3_part46 = {
       symbol_class_commands_run3_part17
     / symbol_class_commands_run3_part18
     / symbol_class_commands_run3_part19
@@ -1283,7 +1305,7 @@ grammar Latex version "0.1.0" {
     / symbol_class_commands_run3_part31
     / symbol_class_commands_run3_part32
   }
-  symbol_class_commands_run3_part46 = {
+  symbol_class_commands_run3_part47 = {
       symbol_class_commands_run3_part33
     / symbol_class_commands_run3_part34
     / symbol_class_commands_run3_part35
@@ -1295,6 +1317,7 @@ grammar Latex version "0.1.0" {
     / symbol_class_commands_run3_part41
     / symbol_class_commands_run3_part42
     / symbol_class_commands_run3_part43
+    / symbol_class_commands_run3_part44
   }
   symbol_class_commands_run4 = {
       symbol_class_commands_run4_part1
@@ -4466,17 +4489,17 @@ grammar Latex version "0.1.0" {
     / (slash ("xcancel") as unary (left_right__dot / intermediate_exp__dot) as first_value) as unary_functions
     / (slash ("vphantom") as unary (left_right__dot / intermediate_exp__dot) as first_value) as unary_functions
     / (slash ("hphantom") as unary (left_right__dot / intermediate_exp__dot) as first_value) as unary_functions
+    / (slash ("widehat") as unary (left_right__dot / intermediate_exp__dot) as first_value) as unary_functions
+    / (slash ("widetilde") as unary (left_right__dot / intermediate_exp__dot) as first_value) as unary_functions
     / (slash ("overrightarrow") as unary (left_right__dot / intermediate_exp__dot) as first_value) as unary_functions
     / (slash ("overleftarrow") as unary (left_right__dot / intermediate_exp__dot) as first_value) as unary_functions
     / (slash ("overleftrightarrow") as unary (left_right__dot / intermediate_exp__dot) as first_value) as unary_functions
     / (slash ("Overrightarrow") as unary (left_right__dot / intermediate_exp__dot) as first_value) as unary_functions
+    / (slash ("overgroup") as unary (left_right__dot / intermediate_exp__dot) as first_value) as unary_functions
+    / (slash ("overleftharpoon") as unary (left_right__dot / intermediate_exp__dot) as first_value) as unary_functions
+    / (slash ("overrightharpoon") as unary (left_right__dot / intermediate_exp__dot) as first_value) as unary_functions
     / (slash ("underleftarrow") as unary (left_right__dot / intermediate_exp__dot) as first_value) as unary_functions
     / (slash ("underrightarrow") as unary (left_right__dot / intermediate_exp__dot) as first_value) as unary_functions
-    / (slash ("underleftrightarrow") as unary (left_right__dot / intermediate_exp__dot) as first_value) as unary_functions
-    / (slash ("undergroup") as unary (left_right__dot / intermediate_exp__dot) as first_value) as unary_functions
-    / (slash (("blue") as literal) as binary (intermediate_exp__dot) as first_value) as binary
-    / (slash (("red") as literal) as binary (intermediate_exp__dot) as first_value) as binary
-    / (slash (("green") as literal) as binary (intermediate_exp__dot) as first_value) as binary
   }
   symbol_class_commands_part1__comma = {
       symbol_class_commands_run1
@@ -4484,17 +4507,17 @@ grammar Latex version "0.1.0" {
     / (slash ("xcancel") as unary (left_right__comma / intermediate_exp__comma) as first_value) as unary_functions
     / (slash ("vphantom") as unary (left_right__comma / intermediate_exp__comma) as first_value) as unary_functions
     / (slash ("hphantom") as unary (left_right__comma / intermediate_exp__comma) as first_value) as unary_functions
+    / (slash ("widehat") as unary (left_right__comma / intermediate_exp__comma) as first_value) as unary_functions
+    / (slash ("widetilde") as unary (left_right__comma / intermediate_exp__comma) as first_value) as unary_functions
     / (slash ("overrightarrow") as unary (left_right__comma / intermediate_exp__comma) as first_value) as unary_functions
     / (slash ("overleftarrow") as unary (left_right__comma / intermediate_exp__comma) as first_value) as unary_functions
     / (slash ("overleftrightarrow") as unary (left_right__comma / intermediate_exp__comma) as first_value) as unary_functions
     / (slash ("Overrightarrow") as unary (left_right__comma / intermediate_exp__comma) as first_value) as unary_functions
+    / (slash ("overgroup") as unary (left_right__comma / intermediate_exp__comma) as first_value) as unary_functions
+    / (slash ("overleftharpoon") as unary (left_right__comma / intermediate_exp__comma) as first_value) as unary_functions
+    / (slash ("overrightharpoon") as unary (left_right__comma / intermediate_exp__comma) as first_value) as unary_functions
     / (slash ("underleftarrow") as unary (left_right__comma / intermediate_exp__comma) as first_value) as unary_functions
     / (slash ("underrightarrow") as unary (left_right__comma / intermediate_exp__comma) as first_value) as unary_functions
-    / (slash ("underleftrightarrow") as unary (left_right__comma / intermediate_exp__comma) as first_value) as unary_functions
-    / (slash ("undergroup") as unary (left_right__comma / intermediate_exp__comma) as first_value) as unary_functions
-    / (slash (("blue") as literal) as binary (intermediate_exp__comma) as first_value) as binary
-    / (slash (("red") as literal) as binary (intermediate_exp__comma) as first_value) as binary
-    / (slash (("green") as literal) as binary (intermediate_exp__comma) as first_value) as binary
   }
   symbol_class_commands_part1__arabic = {
       symbol_class_commands_run1
@@ -4502,26 +4525,74 @@ grammar Latex version "0.1.0" {
     / (slash ("xcancel") as unary (left_right__arabic / intermediate_exp__arabic) as first_value) as unary_functions
     / (slash ("vphantom") as unary (left_right__arabic / intermediate_exp__arabic) as first_value) as unary_functions
     / (slash ("hphantom") as unary (left_right__arabic / intermediate_exp__arabic) as first_value) as unary_functions
+    / (slash ("widehat") as unary (left_right__arabic / intermediate_exp__arabic) as first_value) as unary_functions
+    / (slash ("widetilde") as unary (left_right__arabic / intermediate_exp__arabic) as first_value) as unary_functions
     / (slash ("overrightarrow") as unary (left_right__arabic / intermediate_exp__arabic) as first_value) as unary_functions
     / (slash ("overleftarrow") as unary (left_right__arabic / intermediate_exp__arabic) as first_value) as unary_functions
     / (slash ("overleftrightarrow") as unary (left_right__arabic / intermediate_exp__arabic) as first_value) as unary_functions
     / (slash ("Overrightarrow") as unary (left_right__arabic / intermediate_exp__arabic) as first_value) as unary_functions
+    / (slash ("overgroup") as unary (left_right__arabic / intermediate_exp__arabic) as first_value) as unary_functions
+    / (slash ("overleftharpoon") as unary (left_right__arabic / intermediate_exp__arabic) as first_value) as unary_functions
+    / (slash ("overrightharpoon") as unary (left_right__arabic / intermediate_exp__arabic) as first_value) as unary_functions
     / (slash ("underleftarrow") as unary (left_right__arabic / intermediate_exp__arabic) as first_value) as unary_functions
     / (slash ("underrightarrow") as unary (left_right__arabic / intermediate_exp__arabic) as first_value) as unary_functions
-    / (slash ("underleftrightarrow") as unary (left_right__arabic / intermediate_exp__arabic) as first_value) as unary_functions
-    / (slash ("undergroup") as unary (left_right__arabic / intermediate_exp__arabic) as first_value) as unary_functions
-    / (slash (("blue") as literal) as binary (intermediate_exp__arabic) as first_value) as binary
-    / (slash (("red") as literal) as binary (intermediate_exp__arabic) as first_value) as binary
-    / (slash (("green") as literal) as binary (intermediate_exp__arabic) as first_value) as binary
   }
   symbol_class_commands_part2__dot = {
-      slash ("htmlId") as fonts ("{" *(!("}") any_char) "}") ("{" (intermediate_exp__dot) as intermediate_exp "}") as intermediate_exp
-    / slash ("htmlStyle") as fonts ("{" *(!("}") any_char) "}") ("{" (intermediate_exp__dot) as intermediate_exp "}") as intermediate_exp
+      (slash ("underleftrightarrow") as unary (left_right__dot / intermediate_exp__dot) as first_value) as unary_functions
+    / (slash ("undergroup") as unary (left_right__dot / intermediate_exp__dot) as first_value) as unary_functions
+    / (slash ("underleftharpoon") as unary (left_right__dot / intermediate_exp__dot) as first_value) as unary_functions
+    / (slash ("underrightharpoon") as unary (left_right__dot / intermediate_exp__dot) as first_value) as unary_functions
+    / (slash (("blue") as literal) as binary (intermediate_exp__dot) as first_value) as binary
+    / (slash (("red") as literal) as binary (intermediate_exp__dot) as first_value) as binary
+    / (slash (("green") as literal) as binary (intermediate_exp__dot) as first_value) as binary
+    / slash ("htmlId") as fonts ("{" *(!("}") any_char) "}") ("{" (expression__dot) as expression "}") as intermediate_exp
+    / slash ("htmlStyle") as fonts ("{" *(!("}") any_char) "}") ("{" (expression__dot) as expression "}") as intermediate_exp
+    / slash ("mathchoice") as fonts "{" (expression__dot) as intermediate_exp "}" ("{" *(!("}") any_char) "}") ("{" *(!("}") any_char) "}") ("{" *(!("}") any_char) "}")
+    / (slash (("genfrac") as literal) as binary ("{" *(!("}") any_char) "}" / "\\" !("{") !("}") any_char / !("{") !("}") !("\\") any_char) ("{" *(!("}") any_char) "}" / "\\" !("{") !("}") any_char / !("{") !("}") !("\\") any_char) ("{" *(!("}") any_char) "}") ("{" *(!("}") any_char) "}") (intermediate_exp__dot) as first_value (intermediate_exp__dot) as second_value) as binary
+    / (slash "includegraphics" ["[" *(!("]") any_char) "]"] ("{" *(!("}") any_char) "}")) as space
     / (slash "rule" ("{" *(!("}") any_char) "}") ("{" *(!("}") any_char) "}")) as space
     / ("$") as space
     / slash ("smash") as fonts ["[" *(!("]") any_char) "]"] ("{" (intermediate_exp__dot) as intermediate_exp "}") as intermediate_exp
     / slash ("smash") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
-    / slash ("mathop") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+  }
+  symbol_class_commands_part2__comma = {
+      (slash ("underleftrightarrow") as unary (left_right__comma / intermediate_exp__comma) as first_value) as unary_functions
+    / (slash ("undergroup") as unary (left_right__comma / intermediate_exp__comma) as first_value) as unary_functions
+    / (slash ("underleftharpoon") as unary (left_right__comma / intermediate_exp__comma) as first_value) as unary_functions
+    / (slash ("underrightharpoon") as unary (left_right__comma / intermediate_exp__comma) as first_value) as unary_functions
+    / (slash (("blue") as literal) as binary (intermediate_exp__comma) as first_value) as binary
+    / (slash (("red") as literal) as binary (intermediate_exp__comma) as first_value) as binary
+    / (slash (("green") as literal) as binary (intermediate_exp__comma) as first_value) as binary
+    / slash ("htmlId") as fonts ("{" *(!("}") any_char) "}") ("{" (expression__comma) as expression "}") as intermediate_exp
+    / slash ("htmlStyle") as fonts ("{" *(!("}") any_char) "}") ("{" (expression__comma) as expression "}") as intermediate_exp
+    / slash ("mathchoice") as fonts "{" (expression__comma) as intermediate_exp "}" ("{" *(!("}") any_char) "}") ("{" *(!("}") any_char) "}") ("{" *(!("}") any_char) "}")
+    / (slash (("genfrac") as literal) as binary ("{" *(!("}") any_char) "}" / "\\" !("{") !("}") any_char / !("{") !("}") !("\\") any_char) ("{" *(!("}") any_char) "}" / "\\" !("{") !("}") any_char / !("{") !("}") !("\\") any_char) ("{" *(!("}") any_char) "}") ("{" *(!("}") any_char) "}") (intermediate_exp__comma) as first_value (intermediate_exp__comma) as second_value) as binary
+    / (slash "includegraphics" ["[" *(!("]") any_char) "]"] ("{" *(!("}") any_char) "}")) as space
+    / (slash "rule" ("{" *(!("}") any_char) "}") ("{" *(!("}") any_char) "}")) as space
+    / ("$") as space
+    / slash ("smash") as fonts ["[" *(!("]") any_char) "]"] ("{" (intermediate_exp__comma) as intermediate_exp "}") as intermediate_exp
+    / slash ("smash") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+  }
+  symbol_class_commands_part2__arabic = {
+      (slash ("underleftrightarrow") as unary (left_right__arabic / intermediate_exp__arabic) as first_value) as unary_functions
+    / (slash ("undergroup") as unary (left_right__arabic / intermediate_exp__arabic) as first_value) as unary_functions
+    / (slash ("underleftharpoon") as unary (left_right__arabic / intermediate_exp__arabic) as first_value) as unary_functions
+    / (slash ("underrightharpoon") as unary (left_right__arabic / intermediate_exp__arabic) as first_value) as unary_functions
+    / (slash (("blue") as literal) as binary (intermediate_exp__arabic) as first_value) as binary
+    / (slash (("red") as literal) as binary (intermediate_exp__arabic) as first_value) as binary
+    / (slash (("green") as literal) as binary (intermediate_exp__arabic) as first_value) as binary
+    / slash ("htmlId") as fonts ("{" *(!("}") any_char) "}") ("{" (expression__arabic) as expression "}") as intermediate_exp
+    / slash ("htmlStyle") as fonts ("{" *(!("}") any_char) "}") ("{" (expression__arabic) as expression "}") as intermediate_exp
+    / slash ("mathchoice") as fonts "{" (expression__arabic) as intermediate_exp "}" ("{" *(!("}") any_char) "}") ("{" *(!("}") any_char) "}") ("{" *(!("}") any_char) "}")
+    / (slash (("genfrac") as literal) as binary ("{" *(!("}") any_char) "}" / "\\" !("{") !("}") any_char / !("{") !("}") !("\\") any_char) ("{" *(!("}") any_char) "}" / "\\" !("{") !("}") any_char / !("{") !("}") !("\\") any_char) ("{" *(!("}") any_char) "}") ("{" *(!("}") any_char) "}") (intermediate_exp__arabic) as first_value (intermediate_exp__arabic) as second_value) as binary
+    / (slash "includegraphics" ["[" *(!("]") any_char) "]"] ("{" *(!("}") any_char) "}")) as space
+    / (slash "rule" ("{" *(!("}") any_char) "}") ("{" *(!("}") any_char) "}")) as space
+    / ("$") as space
+    / slash ("smash") as fonts ["[" *(!("]") any_char) "]"] ("{" (intermediate_exp__arabic) as intermediate_exp "}") as intermediate_exp
+    / slash ("smash") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+  }
+  symbol_class_commands_part3__dot = {
+      slash ("mathop") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash ("mathbin") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash ("mathrel") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash ("mathpunct") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
@@ -4531,15 +4602,15 @@ grammar Latex version "0.1.0" {
     / slash ("mathrlap") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash ("mathclap") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash ("llap") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+    / slash ("rlap") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+    / slash ("clap") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+    / slash ("raisebox") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+    / slash ("reflectbox") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+    / slash ("tag") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+    / slash ("hbox") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
   }
-  symbol_class_commands_part2__comma = {
-      slash ("htmlId") as fonts ("{" *(!("}") any_char) "}") ("{" (intermediate_exp__comma) as intermediate_exp "}") as intermediate_exp
-    / slash ("htmlStyle") as fonts ("{" *(!("}") any_char) "}") ("{" (intermediate_exp__comma) as intermediate_exp "}") as intermediate_exp
-    / (slash "rule" ("{" *(!("}") any_char) "}") ("{" *(!("}") any_char) "}")) as space
-    / ("$") as space
-    / slash ("smash") as fonts ["[" *(!("]") any_char) "]"] ("{" (intermediate_exp__comma) as intermediate_exp "}") as intermediate_exp
-    / slash ("smash") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
-    / slash ("mathop") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+  symbol_class_commands_part3__comma = {
+      slash ("mathop") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash ("mathbin") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash ("mathrel") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash ("mathpunct") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
@@ -4549,15 +4620,15 @@ grammar Latex version "0.1.0" {
     / slash ("mathrlap") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash ("mathclap") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash ("llap") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+    / slash ("rlap") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+    / slash ("clap") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+    / slash ("raisebox") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+    / slash ("reflectbox") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+    / slash ("tag") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+    / slash ("hbox") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
   }
-  symbol_class_commands_part2__arabic = {
-      slash ("htmlId") as fonts ("{" *(!("}") any_char) "}") ("{" (intermediate_exp__arabic) as intermediate_exp "}") as intermediate_exp
-    / slash ("htmlStyle") as fonts ("{" *(!("}") any_char) "}") ("{" (intermediate_exp__arabic) as intermediate_exp "}") as intermediate_exp
-    / (slash "rule" ("{" *(!("}") any_char) "}") ("{" *(!("}") any_char) "}")) as space
-    / ("$") as space
-    / slash ("smash") as fonts ["[" *(!("]") any_char) "]"] ("{" (intermediate_exp__arabic) as intermediate_exp "}") as intermediate_exp
-    / slash ("smash") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
-    / slash ("mathop") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+  symbol_class_commands_part3__arabic = {
+      slash ("mathop") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash ("mathbin") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash ("mathrel") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash ("mathpunct") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
@@ -4567,13 +4638,18 @@ grammar Latex version "0.1.0" {
     / slash ("mathrlap") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash ("mathclap") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash ("llap") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+    / slash ("rlap") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+    / slash ("clap") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+    / slash ("raisebox") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+    / slash ("reflectbox") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+    / slash ("tag") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+    / slash ("hbox") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
   }
-  symbol_class_commands_part3__dot = {
-      slash ("rlap") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
-    / slash ("clap") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
-    / slash ("raisebox") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
-    / slash ("reflectbox") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
-    / slash ("tag") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+  symbol_class_commands_part4__dot = {
+      slash ("widecheck") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+    / slash ("wideparen") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+    / slash ("widehatinner") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+    / slash ("widetildeinner") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / symbol_class_commands_run2
     / slash (("xrightarrow") as spelling) as symbols (intermediate_exp__dot) as subscript (intermediate_exp__dot) as supscript
     / slash (("xrightarrow") as spelling) as symbols (intermediate_exp__dot) as supscript (intermediate_exp__dot) as subscript
@@ -4585,13 +4661,13 @@ grammar Latex version "0.1.0" {
     / slash (("xleftarrow") as spelling) as symbols (intermediate_exp__dot) as supscript
     / slash (("xleftarrow") as spelling) as symbols (intermediate_exp__dot) as subscript
     / slash (("xleftarrow") as spelling) as symbols
+    / slash (("xleftrightarrow") as spelling) as symbols (intermediate_exp__dot) as subscript (intermediate_exp__dot) as supscript
   }
-  symbol_class_commands_part3__comma = {
-      slash ("rlap") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
-    / slash ("clap") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
-    / slash ("raisebox") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
-    / slash ("reflectbox") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
-    / slash ("tag") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+  symbol_class_commands_part4__comma = {
+      slash ("widecheck") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+    / slash ("wideparen") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+    / slash ("widehatinner") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+    / slash ("widetildeinner") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / symbol_class_commands_run2
     / slash (("xrightarrow") as spelling) as symbols (intermediate_exp__comma) as subscript (intermediate_exp__comma) as supscript
     / slash (("xrightarrow") as spelling) as symbols (intermediate_exp__comma) as supscript (intermediate_exp__comma) as subscript
@@ -4603,13 +4679,13 @@ grammar Latex version "0.1.0" {
     / slash (("xleftarrow") as spelling) as symbols (intermediate_exp__comma) as supscript
     / slash (("xleftarrow") as spelling) as symbols (intermediate_exp__comma) as subscript
     / slash (("xleftarrow") as spelling) as symbols
+    / slash (("xleftrightarrow") as spelling) as symbols (intermediate_exp__comma) as subscript (intermediate_exp__comma) as supscript
   }
-  symbol_class_commands_part3__arabic = {
-      slash ("rlap") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
-    / slash ("clap") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
-    / slash ("raisebox") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
-    / slash ("reflectbox") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
-    / slash ("tag") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+  symbol_class_commands_part4__arabic = {
+      slash ("widecheck") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+    / slash ("wideparen") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+    / slash ("widehatinner") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+    / slash ("widetildeinner") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / symbol_class_commands_run2
     / slash (("xrightarrow") as spelling) as symbols (intermediate_exp__arabic) as subscript (intermediate_exp__arabic) as supscript
     / slash (("xrightarrow") as spelling) as symbols (intermediate_exp__arabic) as supscript (intermediate_exp__arabic) as subscript
@@ -4621,10 +4697,10 @@ grammar Latex version "0.1.0" {
     / slash (("xleftarrow") as spelling) as symbols (intermediate_exp__arabic) as supscript
     / slash (("xleftarrow") as spelling) as symbols (intermediate_exp__arabic) as subscript
     / slash (("xleftarrow") as spelling) as symbols
+    / slash (("xleftrightarrow") as spelling) as symbols (intermediate_exp__arabic) as subscript (intermediate_exp__arabic) as supscript
   }
-  symbol_class_commands_part4__dot = {
-      slash (("xleftrightarrow") as spelling) as symbols (intermediate_exp__dot) as subscript (intermediate_exp__dot) as supscript
-    / slash (("xleftrightarrow") as spelling) as symbols (intermediate_exp__dot) as supscript (intermediate_exp__dot) as subscript
+  symbol_class_commands_part5__dot = {
+      slash (("xleftrightarrow") as spelling) as symbols (intermediate_exp__dot) as supscript (intermediate_exp__dot) as subscript
     / slash (("xleftrightarrow") as spelling) as symbols (intermediate_exp__dot) as supscript
     / slash (("xleftrightarrow") as spelling) as symbols (intermediate_exp__dot) as subscript
     / slash (("xleftrightarrow") as spelling) as symbols
@@ -4639,10 +4715,10 @@ grammar Latex version "0.1.0" {
     / slash (("xleftrightarrows") as spelling) as symbols (intermediate_exp__dot) as subscript
     / slash (("xleftrightarrows") as spelling) as symbols
     / slash (("xmapsto") as spelling) as symbols (intermediate_exp__dot) as subscript (intermediate_exp__dot) as supscript
+    / slash (("xmapsto") as spelling) as symbols (intermediate_exp__dot) as supscript (intermediate_exp__dot) as subscript
   }
-  symbol_class_commands_part4__comma = {
-      slash (("xleftrightarrow") as spelling) as symbols (intermediate_exp__comma) as subscript (intermediate_exp__comma) as supscript
-    / slash (("xleftrightarrow") as spelling) as symbols (intermediate_exp__comma) as supscript (intermediate_exp__comma) as subscript
+  symbol_class_commands_part5__comma = {
+      slash (("xleftrightarrow") as spelling) as symbols (intermediate_exp__comma) as supscript (intermediate_exp__comma) as subscript
     / slash (("xleftrightarrow") as spelling) as symbols (intermediate_exp__comma) as supscript
     / slash (("xleftrightarrow") as spelling) as symbols (intermediate_exp__comma) as subscript
     / slash (("xleftrightarrow") as spelling) as symbols
@@ -4657,10 +4733,10 @@ grammar Latex version "0.1.0" {
     / slash (("xleftrightarrows") as spelling) as symbols (intermediate_exp__comma) as subscript
     / slash (("xleftrightarrows") as spelling) as symbols
     / slash (("xmapsto") as spelling) as symbols (intermediate_exp__comma) as subscript (intermediate_exp__comma) as supscript
+    / slash (("xmapsto") as spelling) as symbols (intermediate_exp__comma) as supscript (intermediate_exp__comma) as subscript
   }
-  symbol_class_commands_part4__arabic = {
-      slash (("xleftrightarrow") as spelling) as symbols (intermediate_exp__arabic) as subscript (intermediate_exp__arabic) as supscript
-    / slash (("xleftrightarrow") as spelling) as symbols (intermediate_exp__arabic) as supscript (intermediate_exp__arabic) as subscript
+  symbol_class_commands_part5__arabic = {
+      slash (("xleftrightarrow") as spelling) as symbols (intermediate_exp__arabic) as supscript (intermediate_exp__arabic) as subscript
     / slash (("xleftrightarrow") as spelling) as symbols (intermediate_exp__arabic) as supscript
     / slash (("xleftrightarrow") as spelling) as symbols (intermediate_exp__arabic) as subscript
     / slash (("xleftrightarrow") as spelling) as symbols
@@ -4675,10 +4751,10 @@ grammar Latex version "0.1.0" {
     / slash (("xleftrightarrows") as spelling) as symbols (intermediate_exp__arabic) as subscript
     / slash (("xleftrightarrows") as spelling) as symbols
     / slash (("xmapsto") as spelling) as symbols (intermediate_exp__arabic) as subscript (intermediate_exp__arabic) as supscript
+    / slash (("xmapsto") as spelling) as symbols (intermediate_exp__arabic) as supscript (intermediate_exp__arabic) as subscript
   }
-  symbol_class_commands_part5__dot = {
-      slash (("xmapsto") as spelling) as symbols (intermediate_exp__dot) as supscript (intermediate_exp__dot) as subscript
-    / slash (("xmapsto") as spelling) as symbols (intermediate_exp__dot) as supscript
+  symbol_class_commands_part6__dot = {
+      slash (("xmapsto") as spelling) as symbols (intermediate_exp__dot) as supscript
     / slash (("xmapsto") as spelling) as symbols (intermediate_exp__dot) as subscript
     / slash (("xmapsto") as spelling) as symbols
     / slash (("xhookrightarrow") as spelling) as symbols (intermediate_exp__dot) as subscript (intermediate_exp__dot) as supscript
@@ -4693,10 +4769,10 @@ grammar Latex version "0.1.0" {
     / slash (("xhookleftarrow") as spelling) as symbols
     / slash (("xrightleftharpoons") as spelling) as symbols (intermediate_exp__dot) as subscript (intermediate_exp__dot) as supscript
     / slash (("xrightleftharpoons") as spelling) as symbols (intermediate_exp__dot) as supscript (intermediate_exp__dot) as subscript
+    / slash (("xrightleftharpoons") as spelling) as symbols (intermediate_exp__dot) as supscript
   }
-  symbol_class_commands_part5__comma = {
-      slash (("xmapsto") as spelling) as symbols (intermediate_exp__comma) as supscript (intermediate_exp__comma) as subscript
-    / slash (("xmapsto") as spelling) as symbols (intermediate_exp__comma) as supscript
+  symbol_class_commands_part6__comma = {
+      slash (("xmapsto") as spelling) as symbols (intermediate_exp__comma) as supscript
     / slash (("xmapsto") as spelling) as symbols (intermediate_exp__comma) as subscript
     / slash (("xmapsto") as spelling) as symbols
     / slash (("xhookrightarrow") as spelling) as symbols (intermediate_exp__comma) as subscript (intermediate_exp__comma) as supscript
@@ -4711,10 +4787,10 @@ grammar Latex version "0.1.0" {
     / slash (("xhookleftarrow") as spelling) as symbols
     / slash (("xrightleftharpoons") as spelling) as symbols (intermediate_exp__comma) as subscript (intermediate_exp__comma) as supscript
     / slash (("xrightleftharpoons") as spelling) as symbols (intermediate_exp__comma) as supscript (intermediate_exp__comma) as subscript
+    / slash (("xrightleftharpoons") as spelling) as symbols (intermediate_exp__comma) as supscript
   }
-  symbol_class_commands_part5__arabic = {
-      slash (("xmapsto") as spelling) as symbols (intermediate_exp__arabic) as supscript (intermediate_exp__arabic) as subscript
-    / slash (("xmapsto") as spelling) as symbols (intermediate_exp__arabic) as supscript
+  symbol_class_commands_part6__arabic = {
+      slash (("xmapsto") as spelling) as symbols (intermediate_exp__arabic) as supscript
     / slash (("xmapsto") as spelling) as symbols (intermediate_exp__arabic) as subscript
     / slash (("xmapsto") as spelling) as symbols
     / slash (("xhookrightarrow") as spelling) as symbols (intermediate_exp__arabic) as subscript (intermediate_exp__arabic) as supscript
@@ -4729,10 +4805,10 @@ grammar Latex version "0.1.0" {
     / slash (("xhookleftarrow") as spelling) as symbols
     / slash (("xrightleftharpoons") as spelling) as symbols (intermediate_exp__arabic) as subscript (intermediate_exp__arabic) as supscript
     / slash (("xrightleftharpoons") as spelling) as symbols (intermediate_exp__arabic) as supscript (intermediate_exp__arabic) as subscript
+    / slash (("xrightleftharpoons") as spelling) as symbols (intermediate_exp__arabic) as supscript
   }
-  symbol_class_commands_part6__dot = {
-      slash (("xrightleftharpoons") as spelling) as symbols (intermediate_exp__dot) as supscript
-    / slash (("xrightleftharpoons") as spelling) as symbols (intermediate_exp__dot) as subscript
+  symbol_class_commands_part7__dot = {
+      slash (("xrightleftharpoons") as spelling) as symbols (intermediate_exp__dot) as subscript
     / slash (("xrightleftharpoons") as spelling) as symbols
     / slash (("xleftrightharpoons") as spelling) as symbols (intermediate_exp__dot) as subscript (intermediate_exp__dot) as supscript
     / slash (("xleftrightharpoons") as spelling) as symbols (intermediate_exp__dot) as supscript (intermediate_exp__dot) as subscript
@@ -4747,10 +4823,10 @@ grammar Latex version "0.1.0" {
     / slash (("xtwoheadleftarrow") as spelling) as symbols (intermediate_exp__dot) as subscript (intermediate_exp__dot) as supscript
     / slash (("xtwoheadleftarrow") as spelling) as symbols (intermediate_exp__dot) as supscript (intermediate_exp__dot) as subscript
     / slash (("xtwoheadleftarrow") as spelling) as symbols (intermediate_exp__dot) as supscript
+    / slash (("xtwoheadleftarrow") as spelling) as symbols (intermediate_exp__dot) as subscript
   }
-  symbol_class_commands_part6__comma = {
-      slash (("xrightleftharpoons") as spelling) as symbols (intermediate_exp__comma) as supscript
-    / slash (("xrightleftharpoons") as spelling) as symbols (intermediate_exp__comma) as subscript
+  symbol_class_commands_part7__comma = {
+      slash (("xrightleftharpoons") as spelling) as symbols (intermediate_exp__comma) as subscript
     / slash (("xrightleftharpoons") as spelling) as symbols
     / slash (("xleftrightharpoons") as spelling) as symbols (intermediate_exp__comma) as subscript (intermediate_exp__comma) as supscript
     / slash (("xleftrightharpoons") as spelling) as symbols (intermediate_exp__comma) as supscript (intermediate_exp__comma) as subscript
@@ -4765,10 +4841,10 @@ grammar Latex version "0.1.0" {
     / slash (("xtwoheadleftarrow") as spelling) as symbols (intermediate_exp__comma) as subscript (intermediate_exp__comma) as supscript
     / slash (("xtwoheadleftarrow") as spelling) as symbols (intermediate_exp__comma) as supscript (intermediate_exp__comma) as subscript
     / slash (("xtwoheadleftarrow") as spelling) as symbols (intermediate_exp__comma) as supscript
+    / slash (("xtwoheadleftarrow") as spelling) as symbols (intermediate_exp__comma) as subscript
   }
-  symbol_class_commands_part6__arabic = {
-      slash (("xrightleftharpoons") as spelling) as symbols (intermediate_exp__arabic) as supscript
-    / slash (("xrightleftharpoons") as spelling) as symbols (intermediate_exp__arabic) as subscript
+  symbol_class_commands_part7__arabic = {
+      slash (("xrightleftharpoons") as spelling) as symbols (intermediate_exp__arabic) as subscript
     / slash (("xrightleftharpoons") as spelling) as symbols
     / slash (("xleftrightharpoons") as spelling) as symbols (intermediate_exp__arabic) as subscript (intermediate_exp__arabic) as supscript
     / slash (("xleftrightharpoons") as spelling) as symbols (intermediate_exp__arabic) as supscript (intermediate_exp__arabic) as subscript
@@ -4783,10 +4859,10 @@ grammar Latex version "0.1.0" {
     / slash (("xtwoheadleftarrow") as spelling) as symbols (intermediate_exp__arabic) as subscript (intermediate_exp__arabic) as supscript
     / slash (("xtwoheadleftarrow") as spelling) as symbols (intermediate_exp__arabic) as supscript (intermediate_exp__arabic) as subscript
     / slash (("xtwoheadleftarrow") as spelling) as symbols (intermediate_exp__arabic) as supscript
+    / slash (("xtwoheadleftarrow") as spelling) as symbols (intermediate_exp__arabic) as subscript
   }
-  symbol_class_commands_part7__dot = {
-      slash (("xtwoheadleftarrow") as spelling) as symbols (intermediate_exp__dot) as subscript
-    / slash (("xtwoheadleftarrow") as spelling) as symbols
+  symbol_class_commands_part8__dot = {
+      slash (("xtwoheadleftarrow") as spelling) as symbols
     / slash (("xrightequilibrium") as spelling) as symbols (intermediate_exp__dot) as subscript (intermediate_exp__dot) as supscript
     / slash (("xrightequilibrium") as spelling) as symbols (intermediate_exp__dot) as supscript (intermediate_exp__dot) as subscript
     / slash (("xrightequilibrium") as spelling) as symbols (intermediate_exp__dot) as supscript
@@ -4801,10 +4877,10 @@ grammar Latex version "0.1.0" {
     / slash (("xrightharpoonup") as spelling) as symbols (intermediate_exp__dot) as supscript (intermediate_exp__dot) as subscript
     / slash (("xrightharpoonup") as spelling) as symbols (intermediate_exp__dot) as supscript
     / slash (("xrightharpoonup") as spelling) as symbols (intermediate_exp__dot) as subscript
+    / slash (("xrightharpoonup") as spelling) as symbols
   }
-  symbol_class_commands_part7__comma = {
-      slash (("xtwoheadleftarrow") as spelling) as symbols (intermediate_exp__comma) as subscript
-    / slash (("xtwoheadleftarrow") as spelling) as symbols
+  symbol_class_commands_part8__comma = {
+      slash (("xtwoheadleftarrow") as spelling) as symbols
     / slash (("xrightequilibrium") as spelling) as symbols (intermediate_exp__comma) as subscript (intermediate_exp__comma) as supscript
     / slash (("xrightequilibrium") as spelling) as symbols (intermediate_exp__comma) as supscript (intermediate_exp__comma) as subscript
     / slash (("xrightequilibrium") as spelling) as symbols (intermediate_exp__comma) as supscript
@@ -4819,10 +4895,10 @@ grammar Latex version "0.1.0" {
     / slash (("xrightharpoonup") as spelling) as symbols (intermediate_exp__comma) as supscript (intermediate_exp__comma) as subscript
     / slash (("xrightharpoonup") as spelling) as symbols (intermediate_exp__comma) as supscript
     / slash (("xrightharpoonup") as spelling) as symbols (intermediate_exp__comma) as subscript
+    / slash (("xrightharpoonup") as spelling) as symbols
   }
-  symbol_class_commands_part7__arabic = {
-      slash (("xtwoheadleftarrow") as spelling) as symbols (intermediate_exp__arabic) as subscript
-    / slash (("xtwoheadleftarrow") as spelling) as symbols
+  symbol_class_commands_part8__arabic = {
+      slash (("xtwoheadleftarrow") as spelling) as symbols
     / slash (("xrightequilibrium") as spelling) as symbols (intermediate_exp__arabic) as subscript (intermediate_exp__arabic) as supscript
     / slash (("xrightequilibrium") as spelling) as symbols (intermediate_exp__arabic) as supscript (intermediate_exp__arabic) as subscript
     / slash (("xrightequilibrium") as spelling) as symbols (intermediate_exp__arabic) as supscript
@@ -4837,10 +4913,10 @@ grammar Latex version "0.1.0" {
     / slash (("xrightharpoonup") as spelling) as symbols (intermediate_exp__arabic) as supscript (intermediate_exp__arabic) as subscript
     / slash (("xrightharpoonup") as spelling) as symbols (intermediate_exp__arabic) as supscript
     / slash (("xrightharpoonup") as spelling) as symbols (intermediate_exp__arabic) as subscript
+    / slash (("xrightharpoonup") as spelling) as symbols
   }
-  symbol_class_commands_part8__dot = {
-      slash (("xrightharpoonup") as spelling) as symbols
-    / slash (("xrightharpoondown") as spelling) as symbols (intermediate_exp__dot) as subscript (intermediate_exp__dot) as supscript
+  symbol_class_commands_part9__dot = {
+      slash (("xrightharpoondown") as spelling) as symbols (intermediate_exp__dot) as subscript (intermediate_exp__dot) as supscript
     / slash (("xrightharpoondown") as spelling) as symbols (intermediate_exp__dot) as supscript (intermediate_exp__dot) as subscript
     / slash (("xrightharpoondown") as spelling) as symbols (intermediate_exp__dot) as supscript
     / slash (("xrightharpoondown") as spelling) as symbols (intermediate_exp__dot) as subscript
@@ -4855,10 +4931,10 @@ grammar Latex version "0.1.0" {
     / slash (("xleftharpoondown") as spelling) as symbols (intermediate_exp__dot) as supscript
     / slash (("xleftharpoondown") as spelling) as symbols (intermediate_exp__dot) as subscript
     / slash (("xleftharpoondown") as spelling) as symbols
+    / slash (("xRightarrow") as spelling) as symbols (intermediate_exp__dot) as subscript (intermediate_exp__dot) as supscript
   }
-  symbol_class_commands_part8__comma = {
-      slash (("xrightharpoonup") as spelling) as symbols
-    / slash (("xrightharpoondown") as spelling) as symbols (intermediate_exp__comma) as subscript (intermediate_exp__comma) as supscript
+  symbol_class_commands_part9__comma = {
+      slash (("xrightharpoondown") as spelling) as symbols (intermediate_exp__comma) as subscript (intermediate_exp__comma) as supscript
     / slash (("xrightharpoondown") as spelling) as symbols (intermediate_exp__comma) as supscript (intermediate_exp__comma) as subscript
     / slash (("xrightharpoondown") as spelling) as symbols (intermediate_exp__comma) as supscript
     / slash (("xrightharpoondown") as spelling) as symbols (intermediate_exp__comma) as subscript
@@ -4873,10 +4949,10 @@ grammar Latex version "0.1.0" {
     / slash (("xleftharpoondown") as spelling) as symbols (intermediate_exp__comma) as supscript
     / slash (("xleftharpoondown") as spelling) as symbols (intermediate_exp__comma) as subscript
     / slash (("xleftharpoondown") as spelling) as symbols
+    / slash (("xRightarrow") as spelling) as symbols (intermediate_exp__comma) as subscript (intermediate_exp__comma) as supscript
   }
-  symbol_class_commands_part8__arabic = {
-      slash (("xrightharpoonup") as spelling) as symbols
-    / slash (("xrightharpoondown") as spelling) as symbols (intermediate_exp__arabic) as subscript (intermediate_exp__arabic) as supscript
+  symbol_class_commands_part9__arabic = {
+      slash (("xrightharpoondown") as spelling) as symbols (intermediate_exp__arabic) as subscript (intermediate_exp__arabic) as supscript
     / slash (("xrightharpoondown") as spelling) as symbols (intermediate_exp__arabic) as supscript (intermediate_exp__arabic) as subscript
     / slash (("xrightharpoondown") as spelling) as symbols (intermediate_exp__arabic) as supscript
     / slash (("xrightharpoondown") as spelling) as symbols (intermediate_exp__arabic) as subscript
@@ -4891,10 +4967,10 @@ grammar Latex version "0.1.0" {
     / slash (("xleftharpoondown") as spelling) as symbols (intermediate_exp__arabic) as supscript
     / slash (("xleftharpoondown") as spelling) as symbols (intermediate_exp__arabic) as subscript
     / slash (("xleftharpoondown") as spelling) as symbols
+    / slash (("xRightarrow") as spelling) as symbols (intermediate_exp__arabic) as subscript (intermediate_exp__arabic) as supscript
   }
-  symbol_class_commands_part9__dot = {
-      slash (("xRightarrow") as spelling) as symbols (intermediate_exp__dot) as subscript (intermediate_exp__dot) as supscript
-    / slash (("xRightarrow") as spelling) as symbols (intermediate_exp__dot) as supscript (intermediate_exp__dot) as subscript
+  symbol_class_commands_part10__dot = {
+      slash (("xRightarrow") as spelling) as symbols (intermediate_exp__dot) as supscript (intermediate_exp__dot) as subscript
     / slash (("xRightarrow") as spelling) as symbols (intermediate_exp__dot) as supscript
     / slash (("xRightarrow") as spelling) as symbols (intermediate_exp__dot) as subscript
     / slash (("xRightarrow") as spelling) as symbols
@@ -4909,10 +4985,10 @@ grammar Latex version "0.1.0" {
     / slash (("xLeftrightarrow") as spelling) as symbols (intermediate_exp__dot) as subscript
     / slash (("xLeftrightarrow") as spelling) as symbols
     / slash ("scriptscriptstyle") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+    / slash ("scriptstyle") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
   }
-  symbol_class_commands_part9__comma = {
-      slash (("xRightarrow") as spelling) as symbols (intermediate_exp__comma) as subscript (intermediate_exp__comma) as supscript
-    / slash (("xRightarrow") as spelling) as symbols (intermediate_exp__comma) as supscript (intermediate_exp__comma) as subscript
+  symbol_class_commands_part10__comma = {
+      slash (("xRightarrow") as spelling) as symbols (intermediate_exp__comma) as supscript (intermediate_exp__comma) as subscript
     / slash (("xRightarrow") as spelling) as symbols (intermediate_exp__comma) as supscript
     / slash (("xRightarrow") as spelling) as symbols (intermediate_exp__comma) as subscript
     / slash (("xRightarrow") as spelling) as symbols
@@ -4927,10 +5003,10 @@ grammar Latex version "0.1.0" {
     / slash (("xLeftrightarrow") as spelling) as symbols (intermediate_exp__comma) as subscript
     / slash (("xLeftrightarrow") as spelling) as symbols
     / slash ("scriptscriptstyle") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+    / slash ("scriptstyle") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
   }
-  symbol_class_commands_part9__arabic = {
-      slash (("xRightarrow") as spelling) as symbols (intermediate_exp__arabic) as subscript (intermediate_exp__arabic) as supscript
-    / slash (("xRightarrow") as spelling) as symbols (intermediate_exp__arabic) as supscript (intermediate_exp__arabic) as subscript
+  symbol_class_commands_part10__arabic = {
+      slash (("xRightarrow") as spelling) as symbols (intermediate_exp__arabic) as supscript (intermediate_exp__arabic) as subscript
     / slash (("xRightarrow") as spelling) as symbols (intermediate_exp__arabic) as supscript
     / slash (("xRightarrow") as spelling) as symbols (intermediate_exp__arabic) as subscript
     / slash (("xRightarrow") as spelling) as symbols
@@ -4945,10 +5021,10 @@ grammar Latex version "0.1.0" {
     / slash (("xLeftrightarrow") as spelling) as symbols (intermediate_exp__arabic) as subscript
     / slash (("xLeftrightarrow") as spelling) as symbols
     / slash ("scriptscriptstyle") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+    / slash ("scriptstyle") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
   }
-  symbol_class_commands_part10__dot = {
-      slash ("scriptstyle") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
-    / slash ("textstyle") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+  symbol_class_commands_part11__dot = {
+      slash ("textstyle") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash ("normalsize") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash ("footnotesize") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash ("scriptsize") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
@@ -4963,10 +5039,10 @@ grammar Latex version "0.1.0" {
     / slash ("boldsymbol") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash ("mathnormal") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash ("mathscr") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+    / slash ("textnormal") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
   }
-  symbol_class_commands_part10__comma = {
-      slash ("scriptstyle") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
-    / slash ("textstyle") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+  symbol_class_commands_part11__comma = {
+      slash ("textstyle") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash ("normalsize") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash ("footnotesize") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash ("scriptsize") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
@@ -4981,10 +5057,10 @@ grammar Latex version "0.1.0" {
     / slash ("boldsymbol") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash ("mathnormal") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash ("mathscr") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+    / slash ("textnormal") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
   }
-  symbol_class_commands_part10__arabic = {
-      slash ("scriptstyle") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
-    / slash ("textstyle") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+  symbol_class_commands_part11__arabic = {
+      slash ("textstyle") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash ("normalsize") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash ("footnotesize") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash ("scriptsize") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
@@ -4999,10 +5075,10 @@ grammar Latex version "0.1.0" {
     / slash ("boldsymbol") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash ("mathnormal") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash ("mathscr") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+    / slash ("textnormal") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
   }
-  symbol_class_commands_part11__dot = {
-      slash ("textnormal") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
-    / slash ("textup") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+  symbol_class_commands_part12__dot = {
+      slash ("textup") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash ("textmd") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash ("textsl") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash ("textsc") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
@@ -5013,14 +5089,14 @@ grammar Latex version "0.1.0" {
     / slash ("sc") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash ("sl") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash ("it") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
-    / slash ("Biggl") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
-    / slash ("biggl") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
-    / slash ("Bigg") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
-    / slash ("bigg") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+    / slash ("Biggl") as fonts (binary_functions__dot / intermediate_exp__dot / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("biggl") as fonts (binary_functions__dot / intermediate_exp__dot / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("Bigg") as fonts (binary_functions__dot / intermediate_exp__dot / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("bigg") as fonts (binary_functions__dot / intermediate_exp__dot / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("Bigl") as fonts (binary_functions__dot / intermediate_exp__dot / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
   }
-  symbol_class_commands_part11__comma = {
-      slash ("textnormal") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
-    / slash ("textup") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+  symbol_class_commands_part12__comma = {
+      slash ("textup") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash ("textmd") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash ("textsl") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash ("textsc") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
@@ -5031,14 +5107,14 @@ grammar Latex version "0.1.0" {
     / slash ("sc") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash ("sl") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash ("it") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
-    / slash ("Biggl") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
-    / slash ("biggl") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
-    / slash ("Bigg") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
-    / slash ("bigg") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+    / slash ("Biggl") as fonts (binary_functions__comma / intermediate_exp__comma / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("biggl") as fonts (binary_functions__comma / intermediate_exp__comma / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("Bigg") as fonts (binary_functions__comma / intermediate_exp__comma / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("bigg") as fonts (binary_functions__comma / intermediate_exp__comma / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("Bigl") as fonts (binary_functions__comma / intermediate_exp__comma / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
   }
-  symbol_class_commands_part11__arabic = {
-      slash ("textnormal") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
-    / slash ("textup") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+  symbol_class_commands_part12__arabic = {
+      slash ("textup") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash ("textmd") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash ("textsl") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash ("textsc") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
@@ -5049,20 +5125,20 @@ grammar Latex version "0.1.0" {
     / slash ("sc") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash ("sl") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash ("it") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
-    / slash ("Biggl") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
-    / slash ("biggl") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
-    / slash ("Bigg") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
-    / slash ("bigg") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+    / slash ("Biggl") as fonts (binary_functions__arabic / intermediate_exp__arabic / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("biggl") as fonts (binary_functions__arabic / intermediate_exp__arabic / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("Bigg") as fonts (binary_functions__arabic / intermediate_exp__arabic / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("bigg") as fonts (binary_functions__arabic / intermediate_exp__arabic / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("Bigl") as fonts (binary_functions__arabic / intermediate_exp__arabic / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
   }
-  symbol_class_commands_part12__dot = {
-      slash ("Bigl") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
-    / slash ("bigl") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
-    / slash ("Bigm") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
-    / slash ("bigm") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
-    / slash ("Bigr") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
-    / slash ("bigr") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
-    / slash ("Big") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
-    / slash ("big") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+  symbol_class_commands_part13__dot = {
+      slash ("bigl") as fonts (binary_functions__dot / intermediate_exp__dot / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("Bigm") as fonts (binary_functions__dot / intermediate_exp__dot / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("bigm") as fonts (binary_functions__dot / intermediate_exp__dot / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("Bigr") as fonts (binary_functions__dot / intermediate_exp__dot / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("bigr") as fonts (binary_functions__dot / intermediate_exp__dot / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("Big") as fonts (binary_functions__dot / intermediate_exp__dot / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("big") as fonts (binary_functions__dot / intermediate_exp__dot / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
     / symbol_class_commands_run3
     / slash ("displaystyle") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / symbol_class_commands_run4
@@ -5071,16 +5147,16 @@ grammar Latex version "0.1.0" {
     / (slash ("underbrace") as unary (left_right__dot) as first_value) as unary_functions
     / (slash ("underbrace") as unary (intermediate_exp__dot) as first_value) as unary_functions
     / symbol_class_commands_run5
+    / slash ("mbfitsans") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
   }
-  symbol_class_commands_part12__comma = {
-      slash ("Bigl") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
-    / slash ("bigl") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
-    / slash ("Bigm") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
-    / slash ("bigm") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
-    / slash ("Bigr") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
-    / slash ("bigr") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
-    / slash ("Big") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
-    / slash ("big") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+  symbol_class_commands_part13__comma = {
+      slash ("bigl") as fonts (binary_functions__comma / intermediate_exp__comma / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("Bigm") as fonts (binary_functions__comma / intermediate_exp__comma / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("bigm") as fonts (binary_functions__comma / intermediate_exp__comma / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("Bigr") as fonts (binary_functions__comma / intermediate_exp__comma / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("bigr") as fonts (binary_functions__comma / intermediate_exp__comma / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("Big") as fonts (binary_functions__comma / intermediate_exp__comma / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("big") as fonts (binary_functions__comma / intermediate_exp__comma / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
     / symbol_class_commands_run3
     / slash ("displaystyle") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / symbol_class_commands_run4
@@ -5089,16 +5165,16 @@ grammar Latex version "0.1.0" {
     / (slash ("underbrace") as unary (left_right__comma) as first_value) as unary_functions
     / (slash ("underbrace") as unary (intermediate_exp__comma) as first_value) as unary_functions
     / symbol_class_commands_run5
+    / slash ("mbfitsans") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
   }
-  symbol_class_commands_part12__arabic = {
-      slash ("Bigl") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
-    / slash ("bigl") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
-    / slash ("Bigm") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
-    / slash ("bigm") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
-    / slash ("Bigr") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
-    / slash ("bigr") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
-    / slash ("Big") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
-    / slash ("big") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+  symbol_class_commands_part13__arabic = {
+      slash ("bigl") as fonts (binary_functions__arabic / intermediate_exp__arabic / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("Bigm") as fonts (binary_functions__arabic / intermediate_exp__arabic / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("bigm") as fonts (binary_functions__arabic / intermediate_exp__arabic / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("Bigr") as fonts (binary_functions__arabic / intermediate_exp__arabic / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("bigr") as fonts (binary_functions__arabic / intermediate_exp__arabic / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("Big") as fonts (binary_functions__arabic / intermediate_exp__arabic / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
+    / slash ("big") as fonts (binary_functions__arabic / intermediate_exp__arabic / (lparen) as intermediate_exp / (rparen) as intermediate_exp) as intermediate_exp
     / symbol_class_commands_run3
     / slash ("displaystyle") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / symbol_class_commands_run4
@@ -5107,10 +5183,10 @@ grammar Latex version "0.1.0" {
     / (slash ("underbrace") as unary (left_right__arabic) as first_value) as unary_functions
     / (slash ("underbrace") as unary (intermediate_exp__arabic) as first_value) as unary_functions
     / symbol_class_commands_run5
+    / slash ("mbfitsans") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
   }
-  symbol_class_commands_part13__dot = {
-      slash ("mbfitsans") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
-    / slash ("overbrace") as underover (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)
+  symbol_class_commands_part14__dot = {
+      slash ("overbrace") as underover (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)
     / slash ("overbrace") as underover (intermediate_exp__dot / "" as absent) as first_value (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)
     / symbol_class_commands_run6
     / (slash (("underset") as literal) as binary (intermediate_exp__dot) as first_value (intermediate_exp__dot) as second_value) as binary
@@ -5125,10 +5201,10 @@ grammar Latex version "0.1.0" {
     / slash ("mathbold") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / (slash (("stackrel") as literal) as binary (intermediate_exp__dot) as first_value (intermediate_exp__dot) as second_value) as binary
     / symbol_class_commands_run7
+    / slash ("mbfsans") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
   }
-  symbol_class_commands_part13__comma = {
-      slash ("mbfitsans") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
-    / slash ("overbrace") as underover (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)
+  symbol_class_commands_part14__comma = {
+      slash ("overbrace") as underover (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)
     / slash ("overbrace") as underover (intermediate_exp__comma / "" as absent) as first_value (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)
     / symbol_class_commands_run6
     / (slash (("underset") as literal) as binary (intermediate_exp__comma) as first_value (intermediate_exp__comma) as second_value) as binary
@@ -5143,10 +5219,10 @@ grammar Latex version "0.1.0" {
     / slash ("mathbold") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / (slash (("stackrel") as literal) as binary (intermediate_exp__comma) as first_value (intermediate_exp__comma) as second_value) as binary
     / symbol_class_commands_run7
+    / slash ("mbfsans") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
   }
-  symbol_class_commands_part13__arabic = {
-      slash ("mbfitsans") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
-    / slash ("overbrace") as underover (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)
+  symbol_class_commands_part14__arabic = {
+      slash ("overbrace") as underover (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)
     / slash ("overbrace") as underover (intermediate_exp__arabic / "" as absent) as first_value (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)
     / symbol_class_commands_run6
     / (slash (("underset") as literal) as binary (intermediate_exp__arabic) as first_value (intermediate_exp__arabic) as second_value) as binary
@@ -5161,10 +5237,10 @@ grammar Latex version "0.1.0" {
     / slash ("mathbold") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / (slash (("stackrel") as literal) as binary (intermediate_exp__arabic) as first_value (intermediate_exp__arabic) as second_value) as binary
     / symbol_class_commands_run7
+    / slash ("mbfsans") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
   }
-  symbol_class_commands_part14__dot = {
-      slash ("mbfsans") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
-    / slash ("mathcal") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+  symbol_class_commands_part15__dot = {
+      slash ("mathcal") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash (("phantom") as literal) as unary_functions (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)
     / (slash ("phantom") as unary (left_right__dot) as first_value) as unary_functions
     / (slash ("phantom") as unary (intermediate_exp__dot) as first_value) as unary_functions
@@ -5179,10 +5255,10 @@ grammar Latex version "0.1.0" {
     / slash ("mathrm") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash ("mathsf") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash ("mathit") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+    / slash ("textrm") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
   }
-  symbol_class_commands_part14__comma = {
-      slash ("mbfsans") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
-    / slash ("mathcal") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+  symbol_class_commands_part15__comma = {
+      slash ("mathcal") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash (("phantom") as literal) as unary_functions (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)
     / (slash ("phantom") as unary (left_right__comma) as first_value) as unary_functions
     / (slash ("phantom") as unary (intermediate_exp__comma) as first_value) as unary_functions
@@ -5197,10 +5273,10 @@ grammar Latex version "0.1.0" {
     / slash ("mathrm") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash ("mathsf") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash ("mathit") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+    / slash ("textrm") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
   }
-  symbol_class_commands_part14__arabic = {
-      slash ("mbfsans") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
-    / slash ("mathcal") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+  symbol_class_commands_part15__arabic = {
+      slash ("mathcal") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash (("phantom") as literal) as unary_functions (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)
     / (slash ("phantom") as unary (left_right__arabic) as first_value) as unary_functions
     / (slash ("phantom") as unary (intermediate_exp__arabic) as first_value) as unary_functions
@@ -5215,10 +5291,10 @@ grammar Latex version "0.1.0" {
     / slash ("mathrm") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash ("mathsf") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash ("mathit") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+    / slash ("textrm") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
   }
-  symbol_class_commands_part15__dot = {
-      slash ("textrm") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
-    / slash ("textbf") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+  symbol_class_commands_part16__dot = {
+      slash ("textbf") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash ("textit") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash (("arccos") as literal) as unary_functions (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)
     / (slash ("arccos") as unary (left_right__dot) as first_value) as unary_functions
@@ -5233,10 +5309,10 @@ grammar Latex version "0.1.0" {
     / (slash ("arcsin") as unary (intermediate_exp__dot) as first_value) as unary_functions
     / slash ("arcsin") as unary
     / slash (("arctan") as literal) as unary_functions (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)
+    / (slash ("arctan") as unary (left_right__dot) as first_value) as unary_functions
   }
-  symbol_class_commands_part15__comma = {
-      slash ("textrm") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
-    / slash ("textbf") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+  symbol_class_commands_part16__comma = {
+      slash ("textbf") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash ("textit") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash (("arccos") as literal) as unary_functions (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)
     / (slash ("arccos") as unary (left_right__comma) as first_value) as unary_functions
@@ -5251,10 +5327,10 @@ grammar Latex version "0.1.0" {
     / (slash ("arcsin") as unary (intermediate_exp__comma) as first_value) as unary_functions
     / slash ("arcsin") as unary
     / slash (("arctan") as literal) as unary_functions (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)
+    / (slash ("arctan") as unary (left_right__comma) as first_value) as unary_functions
   }
-  symbol_class_commands_part15__arabic = {
-      slash ("textrm") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
-    / slash ("textbf") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+  symbol_class_commands_part16__arabic = {
+      slash ("textbf") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash ("textit") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash (("arccos") as literal) as unary_functions (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)
     / (slash ("arccos") as unary (left_right__arabic) as first_value) as unary_functions
@@ -5269,10 +5345,10 @@ grammar Latex version "0.1.0" {
     / (slash ("arcsin") as unary (intermediate_exp__arabic) as first_value) as unary_functions
     / slash ("arcsin") as unary
     / slash (("arctan") as literal) as unary_functions (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)
+    / (slash ("arctan") as unary (left_right__arabic) as first_value) as unary_functions
   }
-  symbol_class_commands_part16__dot = {
-      (slash ("arctan") as unary (left_right__dot) as first_value) as unary_functions
-    / (slash ("arctan") as unary (intermediate_exp__dot) as first_value) as unary_functions
+  symbol_class_commands_part17__dot = {
+      (slash ("arctan") as unary (intermediate_exp__dot) as first_value) as unary_functions
     / slash ("arctan") as unary
     / slash (("limsup") as literal) as unary_functions (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)
     / (slash ("limsup") as unary (left_right__dot) as first_value) as unary_functions
@@ -5287,10 +5363,10 @@ grammar Latex version "0.1.0" {
     / (slash ("tilde") as unary (intermediate_exp__dot) as first_value) as unary_functions
     / slash ("tilde") as unary
     / slash ("msans") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+    / slash ("mbfit") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
   }
-  symbol_class_commands_part16__comma = {
-      (slash ("arctan") as unary (left_right__comma) as first_value) as unary_functions
-    / (slash ("arctan") as unary (intermediate_exp__comma) as first_value) as unary_functions
+  symbol_class_commands_part17__comma = {
+      (slash ("arctan") as unary (intermediate_exp__comma) as first_value) as unary_functions
     / slash ("arctan") as unary
     / slash (("limsup") as literal) as unary_functions (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)
     / (slash ("limsup") as unary (left_right__comma) as first_value) as unary_functions
@@ -5305,10 +5381,10 @@ grammar Latex version "0.1.0" {
     / (slash ("tilde") as unary (intermediate_exp__comma) as first_value) as unary_functions
     / slash ("tilde") as unary
     / slash ("msans") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+    / slash ("mbfit") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
   }
-  symbol_class_commands_part16__arabic = {
-      (slash ("arctan") as unary (left_right__arabic) as first_value) as unary_functions
-    / (slash ("arctan") as unary (intermediate_exp__arabic) as first_value) as unary_functions
+  symbol_class_commands_part17__arabic = {
+      (slash ("arctan") as unary (intermediate_exp__arabic) as first_value) as unary_functions
     / slash ("arctan") as unary
     / slash (("limsup") as literal) as unary_functions (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)
     / (slash ("limsup") as unary (left_right__arabic) as first_value) as unary_functions
@@ -5323,10 +5399,10 @@ grammar Latex version "0.1.0" {
     / (slash ("tilde") as unary (intermediate_exp__arabic) as first_value) as unary_functions
     / slash ("tilde") as unary
     / slash ("msans") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+    / slash ("mbfit") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
   }
-  symbol_class_commands_part17__dot = {
-      slash ("mbfit") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
-    / slash ("mfrak") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+  symbol_class_commands_part18__dot = {
+      slash ("mfrak") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / (slash (("binom") as literal) as binary (intermediate_exp__dot) as first_value (intermediate_exp__dot) as second_value) as binary
     / (slash (("color") as literal) as binary (intermediate_exp__dot) as first_value (intermediate_exp__dot) as second_value) as binary
     / symbol_class_commands_run11
@@ -5341,10 +5417,10 @@ grammar Latex version "0.1.0" {
     / (slash ("sinh") as unary (intermediate_exp__dot) as first_value) as unary_functions
     / slash ("sinh") as unary
     / slash (("coth") as literal) as unary_functions (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)
+    / (slash ("coth") as unary (left_right__dot) as first_value) as unary_functions
   }
-  symbol_class_commands_part17__comma = {
-      slash ("mbfit") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
-    / slash ("mfrak") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+  symbol_class_commands_part18__comma = {
+      slash ("mfrak") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / (slash (("binom") as literal) as binary (intermediate_exp__comma) as first_value (intermediate_exp__comma) as second_value) as binary
     / (slash (("color") as literal) as binary (intermediate_exp__comma) as first_value (intermediate_exp__comma) as second_value) as binary
     / symbol_class_commands_run11
@@ -5359,10 +5435,10 @@ grammar Latex version "0.1.0" {
     / (slash ("sinh") as unary (intermediate_exp__comma) as first_value) as unary_functions
     / slash ("sinh") as unary
     / slash (("coth") as literal) as unary_functions (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)
+    / (slash ("coth") as unary (left_right__comma) as first_value) as unary_functions
   }
-  symbol_class_commands_part17__arabic = {
-      slash ("mbfit") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
-    / slash ("mfrak") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+  symbol_class_commands_part18__arabic = {
+      slash ("mfrak") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / (slash (("binom") as literal) as binary (intermediate_exp__arabic) as first_value (intermediate_exp__arabic) as second_value) as binary
     / (slash (("color") as literal) as binary (intermediate_exp__arabic) as first_value (intermediate_exp__arabic) as second_value) as binary
     / symbol_class_commands_run11
@@ -5377,10 +5453,10 @@ grammar Latex version "0.1.0" {
     / (slash ("sinh") as unary (intermediate_exp__arabic) as first_value) as unary_functions
     / slash ("sinh") as unary
     / slash (("coth") as literal) as unary_functions (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)
+    / (slash ("coth") as unary (left_right__arabic) as first_value) as unary_functions
   }
-  symbol_class_commands_part18__dot = {
-      (slash ("coth") as unary (left_right__dot) as first_value) as unary_functions
-    / (slash ("coth") as unary (intermediate_exp__dot) as first_value) as unary_functions
+  symbol_class_commands_part19__dot = {
+      (slash ("coth") as unary (intermediate_exp__dot) as first_value) as unary_functions
     / slash ("coth") as unary
     / slash (("tanh") as literal) as unary_functions (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)
     / (slash ("tanh") as unary (left_right__dot) as first_value) as unary_functions
@@ -5395,10 +5471,10 @@ grammar Latex version "0.1.0" {
     / (slash ("ddot") as unary (intermediate_exp__dot) as first_value) as unary_functions
     / symbol_class_commands_run12
     / slash (("ker") as literal) as unary_functions (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)
+    / (slash ("ker") as unary (left_right__dot) as first_value) as unary_functions
   }
-  symbol_class_commands_part18__comma = {
-      (slash ("coth") as unary (left_right__comma) as first_value) as unary_functions
-    / (slash ("coth") as unary (intermediate_exp__comma) as first_value) as unary_functions
+  symbol_class_commands_part19__comma = {
+      (slash ("coth") as unary (intermediate_exp__comma) as first_value) as unary_functions
     / slash ("coth") as unary
     / slash (("tanh") as literal) as unary_functions (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)
     / (slash ("tanh") as unary (left_right__comma) as first_value) as unary_functions
@@ -5413,10 +5489,10 @@ grammar Latex version "0.1.0" {
     / (slash ("ddot") as unary (intermediate_exp__comma) as first_value) as unary_functions
     / symbol_class_commands_run12
     / slash (("ker") as literal) as unary_functions (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)
+    / (slash ("ker") as unary (left_right__comma) as first_value) as unary_functions
   }
-  symbol_class_commands_part18__arabic = {
-      (slash ("coth") as unary (left_right__arabic) as first_value) as unary_functions
-    / (slash ("coth") as unary (intermediate_exp__arabic) as first_value) as unary_functions
+  symbol_class_commands_part19__arabic = {
+      (slash ("coth") as unary (intermediate_exp__arabic) as first_value) as unary_functions
     / slash ("coth") as unary
     / slash (("tanh") as literal) as unary_functions (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)
     / (slash ("tanh") as unary (left_right__arabic) as first_value) as unary_functions
@@ -5431,10 +5507,10 @@ grammar Latex version "0.1.0" {
     / (slash ("ddot") as unary (intermediate_exp__arabic) as first_value) as unary_functions
     / symbol_class_commands_run12
     / slash (("ker") as literal) as unary_functions (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)
+    / (slash ("ker") as unary (left_right__arabic) as first_value) as unary_functions
   }
-  symbol_class_commands_part19__dot = {
-      (slash ("ker") as unary (left_right__dot) as first_value) as unary_functions
-    / (slash ("ker") as unary (intermediate_exp__dot) as first_value) as unary_functions
+  symbol_class_commands_part20__dot = {
+      (slash ("ker") as unary (intermediate_exp__dot) as first_value) as unary_functions
     / slash ("ker") as unary
     / slash (("sup") as literal) as unary_functions (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)
     / (slash ("sup") as unary (left_right__dot) as first_value) as unary_functions
@@ -5449,10 +5525,10 @@ grammar Latex version "0.1.0" {
     / (slash ("sin") as unary (intermediate_exp__dot) as first_value) as unary_functions
     / slash ("sin") as unary
     / slash (("sec") as literal) as unary_functions (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)
+    / (slash ("sec") as unary (left_right__dot) as first_value) as unary_functions
   }
-  symbol_class_commands_part19__comma = {
-      (slash ("ker") as unary (left_right__comma) as first_value) as unary_functions
-    / (slash ("ker") as unary (intermediate_exp__comma) as first_value) as unary_functions
+  symbol_class_commands_part20__comma = {
+      (slash ("ker") as unary (intermediate_exp__comma) as first_value) as unary_functions
     / slash ("ker") as unary
     / slash (("sup") as literal) as unary_functions (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)
     / (slash ("sup") as unary (left_right__comma) as first_value) as unary_functions
@@ -5467,10 +5543,10 @@ grammar Latex version "0.1.0" {
     / (slash ("sin") as unary (intermediate_exp__comma) as first_value) as unary_functions
     / slash ("sin") as unary
     / slash (("sec") as literal) as unary_functions (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)
+    / (slash ("sec") as unary (left_right__comma) as first_value) as unary_functions
   }
-  symbol_class_commands_part19__arabic = {
-      (slash ("ker") as unary (left_right__arabic) as first_value) as unary_functions
-    / (slash ("ker") as unary (intermediate_exp__arabic) as first_value) as unary_functions
+  symbol_class_commands_part20__arabic = {
+      (slash ("ker") as unary (intermediate_exp__arabic) as first_value) as unary_functions
     / slash ("ker") as unary
     / slash (("sup") as literal) as unary_functions (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)
     / (slash ("sup") as unary (left_right__arabic) as first_value) as unary_functions
@@ -5485,10 +5561,10 @@ grammar Latex version "0.1.0" {
     / (slash ("sin") as unary (intermediate_exp__arabic) as first_value) as unary_functions
     / slash ("sin") as unary
     / slash (("sec") as literal) as unary_functions (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)
+    / (slash ("sec") as unary (left_right__arabic) as first_value) as unary_functions
   }
-  symbol_class_commands_part20__dot = {
-      (slash ("sec") as unary (left_right__dot) as first_value) as unary_functions
-    / (slash ("sec") as unary (intermediate_exp__dot) as first_value) as unary_functions
+  symbol_class_commands_part21__dot = {
+      (slash ("sec") as unary (intermediate_exp__dot) as first_value) as unary_functions
     / slash ("sec") as unary
     / slash (("min") as literal) as unary_functions (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)
     / (slash ("min") as unary (left_right__dot) as first_value) as unary_functions
@@ -5503,10 +5579,10 @@ grammar Latex version "0.1.0" {
     / (slash ("gcd") as unary (intermediate_exp__dot) as first_value) as unary_functions
     / slash ("gcd") as unary
     / slash (("exp") as literal) as unary_functions (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)
+    / (slash ("exp") as unary (left_right__dot) as first_value) as unary_functions
   }
-  symbol_class_commands_part20__comma = {
-      (slash ("sec") as unary (left_right__comma) as first_value) as unary_functions
-    / (slash ("sec") as unary (intermediate_exp__comma) as first_value) as unary_functions
+  symbol_class_commands_part21__comma = {
+      (slash ("sec") as unary (intermediate_exp__comma) as first_value) as unary_functions
     / slash ("sec") as unary
     / slash (("min") as literal) as unary_functions (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)
     / (slash ("min") as unary (left_right__comma) as first_value) as unary_functions
@@ -5521,10 +5597,10 @@ grammar Latex version "0.1.0" {
     / (slash ("gcd") as unary (intermediate_exp__comma) as first_value) as unary_functions
     / slash ("gcd") as unary
     / slash (("exp") as literal) as unary_functions (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)
+    / (slash ("exp") as unary (left_right__comma) as first_value) as unary_functions
   }
-  symbol_class_commands_part20__arabic = {
-      (slash ("sec") as unary (left_right__arabic) as first_value) as unary_functions
-    / (slash ("sec") as unary (intermediate_exp__arabic) as first_value) as unary_functions
+  symbol_class_commands_part21__arabic = {
+      (slash ("sec") as unary (intermediate_exp__arabic) as first_value) as unary_functions
     / slash ("sec") as unary
     / slash (("min") as literal) as unary_functions (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)
     / (slash ("min") as unary (left_right__arabic) as first_value) as unary_functions
@@ -5539,10 +5615,10 @@ grammar Latex version "0.1.0" {
     / (slash ("gcd") as unary (intermediate_exp__arabic) as first_value) as unary_functions
     / slash ("gcd") as unary
     / slash (("exp") as literal) as unary_functions (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)
+    / (slash ("exp") as unary (left_right__arabic) as first_value) as unary_functions
   }
-  symbol_class_commands_part21__dot = {
-      (slash ("exp") as unary (left_right__dot) as first_value) as unary_functions
-    / (slash ("exp") as unary (intermediate_exp__dot) as first_value) as unary_functions
+  symbol_class_commands_part22__dot = {
+      (slash ("exp") as unary (intermediate_exp__dot) as first_value) as unary_functions
     / slash ("exp") as unary
     / slash (("dim") as literal) as unary_functions (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)
     / (slash ("dim") as unary (left_right__dot) as first_value) as unary_functions
@@ -5557,10 +5633,10 @@ grammar Latex version "0.1.0" {
     / (slash ("deg") as unary (intermediate_exp__dot) as first_value) as unary_functions
     / slash ("deg") as unary
     / slash (("csc") as literal) as unary_functions (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)
+    / (slash ("csc") as unary (left_right__dot) as first_value) as unary_functions
   }
-  symbol_class_commands_part21__comma = {
-      (slash ("exp") as unary (left_right__comma) as first_value) as unary_functions
-    / (slash ("exp") as unary (intermediate_exp__comma) as first_value) as unary_functions
+  symbol_class_commands_part22__comma = {
+      (slash ("exp") as unary (intermediate_exp__comma) as first_value) as unary_functions
     / slash ("exp") as unary
     / slash (("dim") as literal) as unary_functions (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)
     / (slash ("dim") as unary (left_right__comma) as first_value) as unary_functions
@@ -5575,10 +5651,10 @@ grammar Latex version "0.1.0" {
     / (slash ("deg") as unary (intermediate_exp__comma) as first_value) as unary_functions
     / slash ("deg") as unary
     / slash (("csc") as literal) as unary_functions (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)
+    / (slash ("csc") as unary (left_right__comma) as first_value) as unary_functions
   }
-  symbol_class_commands_part21__arabic = {
-      (slash ("exp") as unary (left_right__arabic) as first_value) as unary_functions
-    / (slash ("exp") as unary (intermediate_exp__arabic) as first_value) as unary_functions
+  symbol_class_commands_part22__arabic = {
+      (slash ("exp") as unary (intermediate_exp__arabic) as first_value) as unary_functions
     / slash ("exp") as unary
     / slash (("dim") as literal) as unary_functions (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)
     / (slash ("dim") as unary (left_right__arabic) as first_value) as unary_functions
@@ -5593,10 +5669,10 @@ grammar Latex version "0.1.0" {
     / (slash ("deg") as unary (intermediate_exp__arabic) as first_value) as unary_functions
     / slash ("deg") as unary
     / slash (("csc") as literal) as unary_functions (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)
+    / (slash ("csc") as unary (left_right__arabic) as first_value) as unary_functions
   }
-  symbol_class_commands_part22__dot = {
-      (slash ("csc") as unary (left_right__dot) as first_value) as unary_functions
-    / (slash ("csc") as unary (intermediate_exp__dot) as first_value) as unary_functions
+  symbol_class_commands_part23__dot = {
+      (slash ("csc") as unary (intermediate_exp__dot) as first_value) as unary_functions
     / slash ("csc") as unary
     / slash (("cot") as literal) as unary_functions (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)
     / (slash ("cot") as unary (left_right__dot) as first_value) as unary_functions
@@ -5611,10 +5687,10 @@ grammar Latex version "0.1.0" {
     / (slash ("tan") as unary (intermediate_exp__dot) as first_value) as unary_functions
     / slash ("tan") as unary
     / slash (("dot") as literal) as unary_functions (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)
+    / (slash ("dot") as unary (left_right__dot) as first_value) as unary_functions
   }
-  symbol_class_commands_part22__comma = {
-      (slash ("csc") as unary (left_right__comma) as first_value) as unary_functions
-    / (slash ("csc") as unary (intermediate_exp__comma) as first_value) as unary_functions
+  symbol_class_commands_part23__comma = {
+      (slash ("csc") as unary (intermediate_exp__comma) as first_value) as unary_functions
     / slash ("csc") as unary
     / slash (("cot") as literal) as unary_functions (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)
     / (slash ("cot") as unary (left_right__comma) as first_value) as unary_functions
@@ -5629,10 +5705,10 @@ grammar Latex version "0.1.0" {
     / (slash ("tan") as unary (intermediate_exp__comma) as first_value) as unary_functions
     / slash ("tan") as unary
     / slash (("dot") as literal) as unary_functions (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)
+    / (slash ("dot") as unary (left_right__comma) as first_value) as unary_functions
   }
-  symbol_class_commands_part22__arabic = {
-      (slash ("csc") as unary (left_right__arabic) as first_value) as unary_functions
-    / (slash ("csc") as unary (intermediate_exp__arabic) as first_value) as unary_functions
+  symbol_class_commands_part23__arabic = {
+      (slash ("csc") as unary (intermediate_exp__arabic) as first_value) as unary_functions
     / slash ("csc") as unary
     / slash (("cot") as literal) as unary_functions (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)
     / (slash ("cot") as unary (left_right__arabic) as first_value) as unary_functions
@@ -5647,10 +5723,10 @@ grammar Latex version "0.1.0" {
     / (slash ("tan") as unary (intermediate_exp__arabic) as first_value) as unary_functions
     / slash ("tan") as unary
     / slash (("dot") as literal) as unary_functions (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)
+    / (slash ("dot") as unary (left_right__arabic) as first_value) as unary_functions
   }
-  symbol_class_commands_part23__dot = {
-      (slash ("dot") as unary (left_right__dot) as first_value) as unary_functions
-    / (slash ("dot") as unary (intermediate_exp__dot) as first_value) as unary_functions
+  symbol_class_commands_part24__dot = {
+      (slash ("dot") as unary (intermediate_exp__dot) as first_value) as unary_functions
     / slash ("dot") as unary
     / slash (("vec") as literal) as unary_functions (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)
     / (slash ("vec") as unary (left_right__dot) as first_value) as unary_functions
@@ -5665,10 +5741,10 @@ grammar Latex version "0.1.0" {
     / slash ("mbf") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash ("mit") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash ("cal") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
+    / (slash ("int") as ternary_functions (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript) [(sequence__dot) as third_value]) as ternary_class
   }
-  symbol_class_commands_part23__comma = {
-      (slash ("dot") as unary (left_right__comma) as first_value) as unary_functions
-    / (slash ("dot") as unary (intermediate_exp__comma) as first_value) as unary_functions
+  symbol_class_commands_part24__comma = {
+      (slash ("dot") as unary (intermediate_exp__comma) as first_value) as unary_functions
     / slash ("dot") as unary
     / slash (("vec") as literal) as unary_functions (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)
     / (slash ("vec") as unary (left_right__comma) as first_value) as unary_functions
@@ -5683,10 +5759,10 @@ grammar Latex version "0.1.0" {
     / slash ("mbf") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash ("mit") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash ("cal") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
+    / (slash ("int") as ternary_functions (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript) [(sequence__comma) as third_value]) as ternary_class
   }
-  symbol_class_commands_part23__arabic = {
-      (slash ("dot") as unary (left_right__arabic) as first_value) as unary_functions
-    / (slash ("dot") as unary (intermediate_exp__arabic) as first_value) as unary_functions
+  symbol_class_commands_part24__arabic = {
+      (slash ("dot") as unary (intermediate_exp__arabic) as first_value) as unary_functions
     / slash ("dot") as unary
     / slash (("vec") as literal) as unary_functions (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)
     / (slash ("vec") as unary (left_right__arabic) as first_value) as unary_functions
@@ -5701,10 +5777,10 @@ grammar Latex version "0.1.0" {
     / slash ("mbf") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash ("mit") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash ("cal") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
+    / (slash ("int") as ternary_functions (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript) [(sequence__arabic) as third_value]) as ternary_class
   }
-  symbol_class_commands_part24__dot = {
-      (slash ("int") as ternary_functions (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript) [(sequence__dot) as third_value]) as ternary_class
-    / slash ("int") as ternary
+  symbol_class_commands_part25__dot = {
+      slash ("int") as ternary
     / (slash (("log") as literal) as binary (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)) as power_base
     / slash (("log") as literal) as binary
     / (slash (("lim") as literal) as binary (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)) as power_base
@@ -5719,10 +5795,10 @@ grammar Latex version "0.1.0" {
     / symbol_class_commands_run13
     / slash ("bf") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / slash (("lg") as literal) as unary_functions (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)
+    / (slash ("lg") as unary (left_right__dot) as first_value) as unary_functions
   }
-  symbol_class_commands_part24__comma = {
-      (slash ("int") as ternary_functions (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript) [(sequence__comma) as third_value]) as ternary_class
-    / slash ("int") as ternary
+  symbol_class_commands_part25__comma = {
+      slash ("int") as ternary
     / (slash (("log") as literal) as binary (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)) as power_base
     / slash (("log") as literal) as binary
     / (slash (("lim") as literal) as binary (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)) as power_base
@@ -5737,10 +5813,10 @@ grammar Latex version "0.1.0" {
     / symbol_class_commands_run13
     / slash ("bf") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / slash (("lg") as literal) as unary_functions (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)
+    / (slash ("lg") as unary (left_right__comma) as first_value) as unary_functions
   }
-  symbol_class_commands_part24__arabic = {
-      (slash ("int") as ternary_functions (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript) [(sequence__arabic) as third_value]) as ternary_class
-    / slash ("int") as ternary
+  symbol_class_commands_part25__arabic = {
+      slash ("int") as ternary
     / (slash (("log") as literal) as binary (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)) as power_base
     / slash (("log") as literal) as binary
     / (slash (("lim") as literal) as binary (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)) as power_base
@@ -5755,10 +5831,10 @@ grammar Latex version "0.1.0" {
     / symbol_class_commands_run13
     / slash ("bf") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / slash (("lg") as literal) as unary_functions (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)
+    / (slash ("lg") as unary (left_right__arabic) as first_value) as unary_functions
   }
-  symbol_class_commands_part25__dot = {
-      (slash ("lg") as unary (left_right__dot) as first_value) as unary_functions
-    / (slash ("lg") as unary (intermediate_exp__dot) as first_value) as unary_functions
+  symbol_class_commands_part26__dot = {
+      (slash ("lg") as unary (intermediate_exp__dot) as first_value) as unary_functions
     / slash ("lg") as unary
     / slash (("ln") as literal) as unary_functions (base (intermediate_exp__dot) as subscript power (intermediate_exp__dot) as supscript / power (intermediate_exp__dot) as supscript base (intermediate_exp__dot) as subscript / power (intermediate_exp__dot) as supscript / base (intermediate_exp__dot) as subscript)
     / (slash ("ln") as unary (left_right__dot) as first_value) as unary_functions
@@ -5767,9 +5843,8 @@ grammar Latex version "0.1.0" {
     / slash ("rm") as fonts (binary_functions__dot / intermediate_exp__dot) as intermediate_exp
     / symbol_class_commands_run14
   }
-  symbol_class_commands_part25__comma = {
-      (slash ("lg") as unary (left_right__comma) as first_value) as unary_functions
-    / (slash ("lg") as unary (intermediate_exp__comma) as first_value) as unary_functions
+  symbol_class_commands_part26__comma = {
+      (slash ("lg") as unary (intermediate_exp__comma) as first_value) as unary_functions
     / slash ("lg") as unary
     / slash (("ln") as literal) as unary_functions (base (intermediate_exp__comma) as subscript power (intermediate_exp__comma) as supscript / power (intermediate_exp__comma) as supscript base (intermediate_exp__comma) as subscript / power (intermediate_exp__comma) as supscript / base (intermediate_exp__comma) as subscript)
     / (slash ("ln") as unary (left_right__comma) as first_value) as unary_functions
@@ -5778,9 +5853,8 @@ grammar Latex version "0.1.0" {
     / slash ("rm") as fonts (binary_functions__comma / intermediate_exp__comma) as intermediate_exp
     / symbol_class_commands_run14
   }
-  symbol_class_commands_part25__arabic = {
-      (slash ("lg") as unary (left_right__arabic) as first_value) as unary_functions
-    / (slash ("lg") as unary (intermediate_exp__arabic) as first_value) as unary_functions
+  symbol_class_commands_part26__arabic = {
+      (slash ("lg") as unary (intermediate_exp__arabic) as first_value) as unary_functions
     / slash ("lg") as unary
     / slash (("ln") as literal) as unary_functions (base (intermediate_exp__arabic) as subscript power (intermediate_exp__arabic) as supscript / power (intermediate_exp__arabic) as supscript base (intermediate_exp__arabic) as subscript / power (intermediate_exp__arabic) as supscript / base (intermediate_exp__arabic) as subscript)
     / (slash ("ln") as unary (left_right__arabic) as first_value) as unary_functions
@@ -5789,7 +5863,7 @@ grammar Latex version "0.1.0" {
     / slash ("rm") as fonts (binary_functions__arabic / intermediate_exp__arabic) as intermediate_exp
     / symbol_class_commands_run14
   }
-  symbol_class_commands_part26__dot = {
+  symbol_class_commands_part27__dot = {
       symbol_class_commands_part1__dot
     / symbol_class_commands_part2__dot
     / symbol_class_commands_part3__dot
@@ -5807,7 +5881,7 @@ grammar Latex version "0.1.0" {
     / symbol_class_commands_part15__dot
     / symbol_class_commands_part16__dot
   }
-  symbol_class_commands_part26__comma = {
+  symbol_class_commands_part27__comma = {
       symbol_class_commands_part1__comma
     / symbol_class_commands_part2__comma
     / symbol_class_commands_part3__comma
@@ -5825,7 +5899,7 @@ grammar Latex version "0.1.0" {
     / symbol_class_commands_part15__comma
     / symbol_class_commands_part16__comma
   }
-  symbol_class_commands_part26__arabic = {
+  symbol_class_commands_part27__arabic = {
       symbol_class_commands_part1__arabic
     / symbol_class_commands_part2__arabic
     / symbol_class_commands_part3__arabic
@@ -5843,7 +5917,7 @@ grammar Latex version "0.1.0" {
     / symbol_class_commands_part15__arabic
     / symbol_class_commands_part16__arabic
   }
-  symbol_class_commands_part27__dot = {
+  symbol_class_commands_part28__dot = {
       symbol_class_commands_part17__dot
     / symbol_class_commands_part18__dot
     / symbol_class_commands_part19__dot
@@ -5853,8 +5927,9 @@ grammar Latex version "0.1.0" {
     / symbol_class_commands_part23__dot
     / symbol_class_commands_part24__dot
     / symbol_class_commands_part25__dot
+    / symbol_class_commands_part26__dot
   }
-  symbol_class_commands_part27__comma = {
+  symbol_class_commands_part28__comma = {
       symbol_class_commands_part17__comma
     / symbol_class_commands_part18__comma
     / symbol_class_commands_part19__comma
@@ -5864,8 +5939,9 @@ grammar Latex version "0.1.0" {
     / symbol_class_commands_part23__comma
     / symbol_class_commands_part24__comma
     / symbol_class_commands_part25__comma
+    / symbol_class_commands_part26__comma
   }
-  symbol_class_commands_part27__arabic = {
+  symbol_class_commands_part28__arabic = {
       symbol_class_commands_part17__arabic
     / symbol_class_commands_part18__arabic
     / symbol_class_commands_part19__arabic
@@ -5875,6 +5951,7 @@ grammar Latex version "0.1.0" {
     / symbol_class_commands_part23__arabic
     / symbol_class_commands_part24__arabic
     / symbol_class_commands_part25__arabic
+    / symbol_class_commands_part26__arabic
   }
   slash = "\\"
   binary_functions__dot = {
@@ -5882,6 +5959,7 @@ grammar Latex version "0.1.0" {
     / (slash (("frac") as literal) as binary ((%x30-39) as number) as first_value ((%x30-39) as number) as second_value) as binary
     / (slash (("dfrac") as literal) as binary (intermediate_exp__dot) as first_value (intermediate_exp__dot) as second_value) as binary
     / (slash (("tfrac") as literal) as binary (intermediate_exp__dot) as first_value (intermediate_exp__dot) as second_value) as binary
+    / (slash (("cfrac") as literal) as binary (intermediate_exp__dot) as first_value (intermediate_exp__dot) as second_value) as binary
     / (slash (("dbinom") as literal) as binary (intermediate_exp__dot) as first_value (intermediate_exp__dot) as second_value) as binary
     / (slash (("tbinom") as literal) as binary (intermediate_exp__dot) as first_value (intermediate_exp__dot) as second_value) as binary
     / (slash (("textcolor") as literal) as binary (color) as first_value [(intermediate_exp__dot) as second_value]) as binary
@@ -5898,6 +5976,7 @@ grammar Latex version "0.1.0" {
     / (slash (("frac") as literal) as binary ((%x30-39) as number) as first_value ((%x30-39) as number) as second_value) as binary
     / (slash (("dfrac") as literal) as binary (intermediate_exp__comma) as first_value (intermediate_exp__comma) as second_value) as binary
     / (slash (("tfrac") as literal) as binary (intermediate_exp__comma) as first_value (intermediate_exp__comma) as second_value) as binary
+    / (slash (("cfrac") as literal) as binary (intermediate_exp__comma) as first_value (intermediate_exp__comma) as second_value) as binary
     / (slash (("dbinom") as literal) as binary (intermediate_exp__comma) as first_value (intermediate_exp__comma) as second_value) as binary
     / (slash (("tbinom") as literal) as binary (intermediate_exp__comma) as first_value (intermediate_exp__comma) as second_value) as binary
     / (slash (("textcolor") as literal) as binary (color) as first_value [(intermediate_exp__comma) as second_value]) as binary
@@ -5914,6 +5993,7 @@ grammar Latex version "0.1.0" {
     / (slash (("frac") as literal) as binary ((%x30-39) as number) as first_value ((%x30-39) as number) as second_value) as binary
     / (slash (("dfrac") as literal) as binary (intermediate_exp__arabic) as first_value (intermediate_exp__arabic) as second_value) as binary
     / (slash (("tfrac") as literal) as binary (intermediate_exp__arabic) as first_value (intermediate_exp__arabic) as second_value) as binary
+    / (slash (("cfrac") as literal) as binary (intermediate_exp__arabic) as first_value (intermediate_exp__arabic) as second_value) as binary
     / (slash (("dbinom") as literal) as binary (intermediate_exp__arabic) as first_value (intermediate_exp__arabic) as second_value) as binary
     / (slash (("tbinom") as literal) as binary (intermediate_exp__arabic) as first_value (intermediate_exp__arabic) as second_value) as binary
     / (slash (("textcolor") as literal) as binary (color) as first_value [(intermediate_exp__arabic) as second_value]) as binary
@@ -6067,12 +6147,14 @@ grammar Latex version "0.1.0" {
     / not_rbrace parsing_text_values
     / *(not_rbrace) &(*(not_rbrace))
   }
-  environment = environment_part1 / (("split") as literal) as environment
+  environment = environment_part1 / environment_part2
   environment_part1 = {
-      (("alignedat") as literal) as environment
+      (("smallmatrix") as literal) as environment
+    / (("alignedat") as literal) as environment
     / (("equation") as literal) as environment
     / (("gathered") as literal) as environment
     / (("multline") as literal) as environment
+    / (("subarray") as literal) as environment
     / (("Bmatrix") as literal) as environment
     / (("Vmatrix") as literal) as environment
     / (("aligned") as literal) as environment
@@ -6083,8 +6165,12 @@ grammar Latex version "0.1.0" {
     / (("matrix") as literal) as environment
     / (("rcases") as literal) as environment
     / (("align") as literal) as environment
-    / (("array") as literal) as environment
+  }
+  environment_part2 = {
+      (("array") as literal) as environment
     / (("cases") as literal) as environment
+    / (("split") as literal) as environment
+    / (("CD") as literal) as environment
   }
   numeric_values = {
       ("zero") as numeric_values
@@ -6137,18 +6223,21 @@ grammar Latex version "0.1.0" {
   octal_number = ("0o" / "0O") (1*(%x30-37)) as octal_number
   over_class__dot = {
       ("{" ((*(expression__dot)) as items) as dividend "\\over" ((*(expression__dot)) as items) as divisor "}" / ((left_right__dot) as left_right) as power power intermediate_exp__dot / ((left_right__dot) as left_right) as base base intermediate_exp__dot) as over
+    / "{" ((*(expression__dot)) as items) as dividend "\\above" (*(%x30-39 / ".") ("mu" / "em" / "ex" / "px" / "pt" / "mm" / "cm" / "in" / "bp" / "dd" / "cc" / "sp")) ((*(expression__dot)) as items) as divisor "}"
     / ("{" ((*(expression__dot)) as items) as dividend "\\atop" ((*(expression__dot)) as items) as divisor "}" / ((left_right__dot) as left_right) as power power intermediate_exp__dot / ((left_right__dot) as left_right) as base base intermediate_exp__dot) as over
     / ("{" ((*(expression__dot)) as items) as dividend "\\brace" ((*(expression__dot)) as items) as divisor "}" / ((left_right__dot) as left_right) as power power intermediate_exp__dot / ((left_right__dot) as left_right) as base base intermediate_exp__dot) as over
     / ("{" ((*(expression__dot)) as items) as dividend "\\brack" ((*(expression__dot)) as items) as divisor "}" / ((left_right__dot) as left_right) as power power intermediate_exp__dot / ((left_right__dot) as left_right) as base base intermediate_exp__dot) as over
   }
   over_class__comma = {
       ("{" ((*(expression__comma)) as items) as dividend "\\over" ((*(expression__comma)) as items) as divisor "}" / ((left_right__comma) as left_right) as power power intermediate_exp__comma / ((left_right__comma) as left_right) as base base intermediate_exp__comma) as over
+    / "{" ((*(expression__comma)) as items) as dividend "\\above" (*(%x30-39 / ".") ("mu" / "em" / "ex" / "px" / "pt" / "mm" / "cm" / "in" / "bp" / "dd" / "cc" / "sp")) ((*(expression__comma)) as items) as divisor "}"
     / ("{" ((*(expression__comma)) as items) as dividend "\\atop" ((*(expression__comma)) as items) as divisor "}" / ((left_right__comma) as left_right) as power power intermediate_exp__comma / ((left_right__comma) as left_right) as base base intermediate_exp__comma) as over
     / ("{" ((*(expression__comma)) as items) as dividend "\\brace" ((*(expression__comma)) as items) as divisor "}" / ((left_right__comma) as left_right) as power power intermediate_exp__comma / ((left_right__comma) as left_right) as base base intermediate_exp__comma) as over
     / ("{" ((*(expression__comma)) as items) as dividend "\\brack" ((*(expression__comma)) as items) as divisor "}" / ((left_right__comma) as left_right) as power power intermediate_exp__comma / ((left_right__comma) as left_right) as base base intermediate_exp__comma) as over
   }
   over_class__arabic = {
       ("{" ((*(expression__arabic)) as items) as dividend "\\over" ((*(expression__arabic)) as items) as divisor "}" / ((left_right__arabic) as left_right) as power power intermediate_exp__arabic / ((left_right__arabic) as left_right) as base base intermediate_exp__arabic) as over
+    / "{" ((*(expression__arabic)) as items) as dividend "\\above" (*(%x30-39 / ".") ("mu" / "em" / "ex" / "px" / "pt" / "mm" / "cm" / "in" / "bp" / "dd" / "cc" / "sp")) ((*(expression__arabic)) as items) as divisor "}"
     / ("{" ((*(expression__arabic)) as items) as dividend "\\atop" ((*(expression__arabic)) as items) as divisor "}" / ((left_right__arabic) as left_right) as power power intermediate_exp__arabic / ((left_right__arabic) as left_right) as base base intermediate_exp__arabic) as over
     / ("{" ((*(expression__arabic)) as items) as dividend "\\brace" ((*(expression__arabic)) as items) as divisor "}" / ((left_right__arabic) as left_right) as power power intermediate_exp__arabic / ((left_right__arabic) as left_right) as base base intermediate_exp__arabic) as over
     / ("{" ((*(expression__arabic)) as items) as dividend "\\brack" ((*(expression__arabic)) as items) as divisor "}" / ((left_right__arabic) as left_right) as power power intermediate_exp__arabic / ((left_right__arabic) as left_right) as base base intermediate_exp__arabic) as over

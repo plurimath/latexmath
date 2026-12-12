@@ -510,11 +510,25 @@ class Generator
   # LaTeX mapper, which resolves the ones that stand for an existing class
   # (dfrac -> frac, pod -> mod, bcancel -> cancel, ...) and passes the
   # wrapper commands through to their argument.
-  EXTRA_ENVIRONMENTS = %w[aligned alignedat gather gathered equation rcases].freeze
+  EXTRA_ENVIRONMENTS = %w[aligned alignedat gather gathered equation rcases CD smallmatrix subarray].freeze
+  # The amscd arrows between CD cells: the plain forms read as symbols, the
+  # labelled forms (@<a<<, @A c A) carry their label as the arrow's text.
+  CD_ARROWS = %w[@<<< @>>> @VVV @AAA @= @|].freeze
+  CD_LABELLED_ARROWS = [
+    ["@<", "<<"], ["@>", ">>"], ["@A", "A"], ["@V", "V"],
+  ].freeze
+
+  # @<a<< : the label runs to the closing arrow pair; the whole token reads
+  # as one symbol carrying the raw text (the CD table keeps it as a cell).
+  def labelled_cd_arrow(open, close)
+    label = ["rep", 0, 5, "repetition",
+             ["seq", ["look", false, ["alt", *close.chars.map { |c| ["str", c] }]], ["re", "."]]]
+    [["as", "symbols", ["seq", ["str", open], label, ["str", close]]]]
+  end
   ROW_BREAKS = %w[cr newline].freeze
   ROW_BREAK_CAPTURE = "\\\\".freeze
   MOD_LITERALS = %w[pod].freeze
-  FRACTION_COMMANDS = %w[dfrac tfrac].freeze
+  FRACTION_COMMANDS = %w[dfrac tfrac cfrac].freeze
   BINOM_COMMANDS = %w[dbinom tbinom].freeze
   FONT_COMMANDS = %w[
     scriptscriptstyle scriptstyle textstyle normalsize footnotesize
@@ -528,31 +542,40 @@ class Generator
   # The data/latex-symbols.json spellings a stage name extends; they must
   # stay ahead of the stage commands (\bigcup, \smallsetminus, \slash, ...).
   CONFLICT_PREFIXES = %w[big small sc sl].freeze
-  UNARY_ALIASES = %w[bcancel xcancel vphantom hphantom].freeze
+  UNARY_ALIASES = %w[bcancel xcancel vphantom hphantom widehat widetilde].freeze
   # No Plurimath model wraps the argument, so these read through the fonts
   # node (a FontStyle the writers pass through for an unknown name); the
   # argument stays visible. (\atop is infix; see with_atop.)
   WRAP_IN_FONT = %w[
     mathop mathbin mathrel mathpunct mathord mathinner mathllap mathrlap
-    mathclap llap rlap clap raisebox reflectbox tag
+    mathclap llap rlap clap raisebox reflectbox tag hbox
+    widecheck wideparen widehatinner widetildeinner
   ].freeze
   # Consumed as a space: no Plurimath model for them (\nolimits still
   # leaves ^/_ as side scripts). \vcenter groups like \Set, whose braces
-  # stay as an ordinary group once the name is consumed.
-  CONSUME = %w[nolimits nobreak nonumber notag allowbreak ! startExp endExp vcenter].freeze
+  # stay as an ordinary group once the name is consumed; \mathstrut is an
+  # invisible strut; \includegraphics (with its arguments) is not math.
+  CONSUME = %w[nolimits nobreak nonumber notag allowbreak ! startExp endExp vcenter Set mathstrut].freeze
   # \kern 1em and friends read as a space.
   KERN_COMMANDS = %w[hspace kern mkern mskip].freeze
   KERN_UNITS = %w[mu em ex px pt mm cm in bp dd cc sp].freeze
   # \overrightarrow{AB}: the command reads as a unary accent over its body
   # (the sinh argument shape); Plurimath builds the arrow symbol itself.
   # \Overrightarrow is KaTeX's long-arrow spelling of the same shape.
-  OVERSET_ARROWS = %w[overrightarrow overleftarrow overleftrightarrow Overrightarrow].freeze
+  # \overgroup renders the overbrace glyph without its extender.
+  OVERSET_ARROWS = %w[
+    overrightarrow overleftarrow overleftrightarrow Overrightarrow overgroup
+    overleftharpoon overrightharpoon
+  ].freeze
   # \undergroup renders the underbrace glyph without its extender; Plurimath
   # reads it as an Underset of the brace glyph.
-  UNDERTSET_ARROWS = %w[underleftarrow underrightarrow underleftrightarrow undergroup].freeze
+  UNDERTSET_ARROWS = %w[
+    underleftarrow underrightarrow underleftrightarrow undergroup
+    underleftharpoon underrightharpoon
+  ].freeze
   SYMBOL_SPELLINGS = %w[
     lvert rvert rVert TeX LaTeX updownarrow KaTeX angl phase not
-    err fracerr superr suberr sqrterr
+    err fracerr superr suberr sqrterr { } hdashline
   ].freeze
   # \blue{a}: the colour shorthand IS the colour; Plurimath's mapper builds
   # Color(colour, body) from the binary capture with only a first value.
@@ -564,7 +587,7 @@ class Generator
     longrightarrow Longrightarrow longleftarrow Longleftarrow
     longleftrightarrow Longleftrightarrow longmapsto
   ].freeze
-  BARE_SYMBOLS = ["`"].freeze
+  BARE_SYMBOLS = ["`", ")", "]"].freeze
   EXTENSIBLE_ARROWS = %w[
     xrightarrow xleftarrow xleftrightarrow xrightleftarrows xleftrightarrows
     xmapsto xhookrightarrow xhookleftarrow
@@ -590,7 +613,58 @@ class Generator
       .then { |r| with_mod_family(r) }
       .then { |r| with_fraction_and_color_commands(r) }
       .then { |r| with_atop(r) }
+      .then { |r| with_above(r) }
+      .then { |r| with_over_cells(r) }
       .then { |r| with_command_vocabulary(r) }
+  end
+
+  # {a\above 1.0pt b}: the TeX primitive generalised fraction, a rule
+  # thickness between the dividend and the divisor. The bare shape sits in
+  # expression beside \over; over_class takes the braced shape (a bare
+  # dividend there would left-recurse through iteration).
+  def with_above(rules)
+    dimension = ["seq",
+      ["rep", 0, nil, "repetition", ["alt", ["re", "[0-9]"], ["str", "."]]],
+      ["alt", *KERN_UNITS.map { |u| ["str", u] }]]
+    bare = ["seq", ["as", "dividend", ["ref", "iteration"]], ["str", "\\above"],
+      dimension, ["as", "divisor", ["ref", "iteration"]],
+      ["rep", 0, 1, "maybe", ["ref", "expression"]]]
+    items = ["as", "items", ["rep", 0, nil, "repetition", ["ref", "expression"]]]
+    braced = ["seq", ["str", "{"], ["as", "dividend", items], ["str", "\\above"],
+      dimension, ["as", "divisor", items], ["str", "}"]]
+    insert = lambda do |exprs, rule, shape|
+      exprs.transform_values do |expr|
+        alts = expr.first == "alt" ? expr.drop(1) : [expr]
+        over = alts.index { |a| Array(a).flatten.include?("\\over") }
+        abort "\\over alternative not found in #{rule}" if over.nil?
+        ["alt", *alts.insert(over.next, shape)]
+      end
+    end
+    rules.merge("expression" => insert.(rules.fetch("expression"), "expression", bare))
+          .merge("over_class" => insert.(rules.fetch("over_class"), "over_class", braced))
+  end
+
+  # A bare \over inside a table cell: the cell's expression alone prefers
+  # its shorter match and strands the \over before \end, so the over shape
+  # (and the stacking variants) is tried ahead of it.
+  def with_over_cells(rules)
+    shapes =(["\\over"] + STACK_SYMBOLS).map do |sym|
+      ["seq", ["as", "dividend", ["ref", "iteration"]], ["str", sym],
+       ["as", "divisor", ["ref", "iteration"]],
+       ["rep", 0, 1, "maybe", ["ref", "expression"]]]
+    end
+    target = ["as", "table_data", ["ref", "expression"]]
+    replacement = ["as", "table_data", ["alt", *shapes, ["ref", "expression"]]]
+    rules.merge("sequence" => rules.fetch("sequence").transform_values { |expr|
+      deep_replace(expr, target, replacement)
+    })
+  end
+
+  def deep_replace(expr, target, replacement)
+    return replacement if expr == target
+    return expr unless expr.is_a?(Array)
+
+    expr.map { |node| deep_replace(node, target, replacement) }
   end
 
   # {a \atop b}, {a \brace b} and {a \brack b} stack like {a \over b};
@@ -714,6 +788,9 @@ class Generator
       *(OVERSET_ARROWS + UNDERTSET_ARROWS).map { |n| unary_alternative(n) },
       *COLOR_SHORTHANDS.map { |n| color_shorthand_alternative(n) },
       *ATTRIBUTE_WRAPPERS.map { |n| attribute_wrapper_alternative(n) },
+      mathchoice_alternative,
+      genfrac_alternative,
+      includegraphics_alternative,
       # \rule{width}{height}: a filled box reads as a space, both dimensions
       # consumed.
       ["as", "space", ["seq", ["ref", "slash"], ["str", "rule"], braced_any, braced_any]],
@@ -726,11 +803,13 @@ class Generator
       *KERN_COMMANDS.flat_map { |n| kern_alternatives(n) },
       *EXTENSIBLE_ARROWS.flat_map { |n| extensible_arrow_alternative(n) },
       *FONT_COMMANDS.map { |n| font_alternative(n) },
-      *SIZES.map { |n| font_alternative(n) },
+      *SIZES.map { |n| size_alternative(n) },
       *SYMBOL_SPELLINGS.map { |n| symbol_alternative(n) },
       *LONG_RELATIONS.map { |n| symbol_alternative(n) },
       *operatorname_alternatives,
       *BARE_SYMBOLS.map { |c| ["as", "symbols", ["str", c]] },
+      *CD_ARROWS.map { |c| ["as", "symbols", ["str", c]] },
+      *CD_LABELLED_ARROWS.flat_map { |(open, close)| labelled_cd_arrow(open, close) },
     ]
     rules.merge("symbol_class_commands" => rules.fetch("symbol_class_commands").transform_values do |expr|
       ["alt", *additions, *expr.drop(1)]
@@ -754,11 +833,45 @@ class Generator
   end
 
   # \htmlId{id}{body}: the attribute argument is consumed uncaptured and the
-  # braced body rides the fonts node, like \smash's optional bracket.
+  # braced body rides the fonts node, like \smash's optional bracket (the
+  # body is a full expression: \htmlId{a}{a+} keeps its hanging operator).
   def attribute_wrapper_alternative(name)
     ["seq", ["ref", "slash"], ["as", "fonts", ["str", name]], braced_any,
      ["as", "intermediate_exp", ["seq", ["str", "{"],
-       ["as", "intermediate_exp", ["ref", "intermediate_exp"]], ["str", "}"]]]]
+       ["as", "expression", ["ref", "expression"]], ["str", "}"]]]]
+  end
+
+  # \mathchoice{D}{T}{S}{SS}: the display variant is the one Plurimath can
+  # carry; the style, script and scriptscript variants are consumed.
+  def mathchoice_alternative
+    ["seq", ["ref", "slash"], ["as", "fonts", ["str", "mathchoice"]],
+     ["str", "{"], ["as", "intermediate_exp", ["ref", "expression"]], ["str", "}"],
+     braced_any, braced_any, braced_any]
+  end
+
+  # \genfrac{left}{right}{thickness}{style}{num}{den}: the delimiter,
+  # rule-thickness and style arguments are consumed (KaTeX also admits a
+  # bare delimiter token); the fraction reads like \frac.
+  def genfrac_alternative
+    not_brace = [["look", false, ["str", "{"]], ["look", false, ["str", "}"]]]
+    delim = ["alt", braced_any,
+             ["seq", ["str", "\\"], *not_brace, ["re", "."]],
+             ["seq", *not_brace, ["look", false, ["str", "\\"]], ["re", "."]]]
+    ["as", "binary", ["seq", ["ref", "slash"], ["as", "binary", ["str", "genfrac"]],
+      delim, delim, braced_any, braced_any,
+      ["as", "first_value", ["ref", "intermediate_exp"]],
+      ["as", "second_value", ["ref", "intermediate_exp"]]]]
+  end
+
+  # \includegraphics[...]{path}: an image is not math; both arguments are
+  # consumed.
+  def includegraphics_alternative
+    optional_bracket = ["rep", 0, 1, "maybe", ["seq",
+      ["str", "["],
+      ["rep", 0, nil, "repetition", ["seq", ["look", false, ["str", "]"]], ["re", "."]]],
+      ["str", "]"]]]
+    ["as", "space", ["seq", ["ref", "slash"], ["str", "includegraphics"],
+      optional_bracket, braced_any]]
   end
 
   def command_prefix(name)
@@ -826,6 +939,16 @@ class Generator
   def font_alternative(name)
     ["seq", ["ref", "slash"], ["as", "fonts", ["str", name]],
      ["as", "intermediate_exp", ["alt", ["ref", "binary_functions"], ["ref", "intermediate_exp"]]]]
+  end
+
+  # \bigl\{, \Bigr\}: a sized delimiter is the size command's operand; a
+  # bare paren node rides the fonts body beside the usual operands.
+  def size_alternative(name)
+    operand = ["alt", ["ref", "binary_functions"], ["ref", "intermediate_exp"],
+               ["as", "intermediate_exp", ["ref", "lparen"]],
+               ["as", "intermediate_exp", ["ref", "rparen"]]]
+    ["seq", ["ref", "slash"], ["as", "fonts", ["str", name]],
+     ["as", "intermediate_exp", operand]]
   end
 
   def symbol_alternative(name)
