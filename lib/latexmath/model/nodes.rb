@@ -345,8 +345,11 @@ module Latexmath
 
     # Capture +intermediate_exp+.
     class IntermediateExp < Lutaml::Model::Serializable
+      attribute :base, "Latexmath::Model::Base"
       attribute :binary, "Latexmath::Model::Binary"
       attribute :binary_number, :string
+      attribute :dividend, "Latexmath::Model::Dividend"
+      attribute :divisor, "Latexmath::Model::Divisor"
       attribute :environment, "Latexmath::Model::Environment"
       attribute :expression, "Latexmath::Model::Expression"
       attribute :first_value, "Latexmath::Model::FirstValue"
@@ -354,19 +357,26 @@ module Latexmath
       attribute :hex_number, :string
       attribute :intermediate_exp, "Latexmath::Model::IntermediateExp"
       attribute :left_paren, "Latexmath::Model::LeftParen"
+      attribute :left_right, "Latexmath::Model::LeftRight"
+      attribute :limits, "Latexmath::Model::Limits"
       attribute :number, :string
       attribute :numeric_values, :string
       attribute :octal_number, :string
       attribute :operant, :string
+      attribute :over, "Latexmath::Model::Over"
+      attribute :power, "Latexmath::Model::Power"
       attribute :power_base, "Latexmath::Model::PowerBase"
       attribute :right_paren, "Latexmath::Model::RightParen"
       attribute :row_break, :string
       attribute :second_value, "Latexmath::Model::SecondValue"
+      attribute :sequence, "Latexmath::Model::Sequence"
       attribute :space, :string
       attribute :subscript, "Latexmath::Model::Subscript"
+      attribute :substack, :string
       attribute :supscript, "Latexmath::Model::Supscript"
       attribute :symbol, "Latexmath::Model::SymbolNode"
       attribute :symbols, "Latexmath::Model::MathSymbol"
+      attribute :table_data, "Latexmath::Model::TableData"
       attribute :ternary, :string
       attribute :ternary_class, "Latexmath::Model::TernaryClass"
       attribute :text, :string
@@ -675,6 +685,8 @@ module Latexmath
       attribute :base, "Latexmath::Model::Base"
       attribute :binary, "Latexmath::Model::Binary"
       attribute :binary_number, :string
+      attribute :dividend, "Latexmath::Model::Dividend"
+      attribute :divisor, "Latexmath::Model::Divisor"
       attribute :environment, "Latexmath::Model::Environment"
       attribute :expression, "Latexmath::Model::Expression"
       attribute :first_value, "Latexmath::Model::FirstValue"
@@ -715,6 +727,8 @@ module Latexmath
       attribute :base, "Latexmath::Model::Base"
       attribute :binary, "Latexmath::Model::Binary"
       attribute :binary_number, :string
+      attribute :dividend, "Latexmath::Model::Dividend"
+      attribute :divisor, "Latexmath::Model::Divisor"
       attribute :environment, "Latexmath::Model::Environment"
       attribute :expression, "Latexmath::Model::Expression"
       attribute :first_value, "Latexmath::Model::FirstValue"
@@ -755,6 +769,8 @@ module Latexmath
       attribute :base, "Latexmath::Model::Base"
       attribute :binary, "Latexmath::Model::Binary"
       attribute :binary_number, :string
+      attribute :dividend, "Latexmath::Model::Dividend"
+      attribute :divisor, "Latexmath::Model::Divisor"
       attribute :environment, "Latexmath::Model::Environment"
       attribute :expression, "Latexmath::Model::Expression"
       attribute :first_value, "Latexmath::Model::FirstValue"
@@ -854,6 +870,8 @@ module Latexmath
       attribute :base, "Latexmath::Model::Base"
       attribute :binary, "Latexmath::Model::Binary"
       attribute :binary_number, :string
+      attribute :dividend, "Latexmath::Model::Dividend"
+      attribute :divisor, "Latexmath::Model::Divisor"
       attribute :environment, "Latexmath::Model::Environment"
       attribute :expression, "Latexmath::Model::Expression"
       attribute :first_value, "Latexmath::Model::FirstValue"
