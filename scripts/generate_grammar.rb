@@ -555,7 +555,7 @@ class Generator
   # leaves ^/_ as side scripts). \vcenter groups like \Set, whose braces
   # stay as an ordinary group once the name is consumed; \mathstrut is an
   # invisible strut; \includegraphics (with its arguments) is not math.
-  CONSUME = %w[nolimits nobreak nonumber notag allowbreak ! startExp endExp vcenter Set mathstrut].freeze
+  CONSUME = %w[nolimits nobreak nonumber notag allowbreak startExp endExp vcenter Set mathstrut].freeze
   # \kern 1em and friends read as a space.
   KERN_COMMANDS = %w[hspace kern mkern mskip].freeze
   KERN_UNITS = %w[mu em ex px pt mm cm in bp dd cc sp].freeze
@@ -794,8 +794,6 @@ class Generator
       # \rule{width}{height}: a filled box reads as a space, both dimensions
       # consumed.
       ["as", "space", ["seq", ["ref", "slash"], ["str", "rule"], braced_any, braced_any]],
-      # The $ math-mode toggle consumes itself (layout only, no content).
-      ["as", "space", ["str", "$"]],
       smash_alternative,
       font_alternative("smash"),
       *WRAP_IN_FONT.map { |n| font_alternative(n) },
