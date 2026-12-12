@@ -57,7 +57,8 @@ RSpec.describe Latexmath::RawParser do
 
   it "does not load Plurimath" do
     parse("a")
-    expect($LOADED_FEATURES.grep(%r{/plurimath[/.]})).to be_empty
+    # The constant, not the load path: a checkout under a directory named
+    # plurimath (the workspace) matches a path assertion without the gem.
     expect(defined?(Plurimath)).to be_nil
   end
 
