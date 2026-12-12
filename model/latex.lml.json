@@ -1297,12 +1297,24 @@
       "model": "Latexmath::Model::IntermediateExp",
       "attributes": [
         {
+          "name": "base",
+          "type": "Latexmath::Model::Base"
+        },
+        {
           "name": "binary",
           "type": "Latexmath::Model::Binary"
         },
         {
           "name": "binary_number",
           "type": "string"
+        },
+        {
+          "name": "dividend",
+          "type": "Latexmath::Model::Dividend"
+        },
+        {
+          "name": "divisor",
+          "type": "Latexmath::Model::Divisor"
         },
         {
           "name": "environment",
@@ -1333,6 +1345,14 @@
           "type": "Latexmath::Model::LeftParen"
         },
         {
+          "name": "left_right",
+          "type": "Latexmath::Model::LeftRight"
+        },
+        {
+          "name": "limits",
+          "type": "Latexmath::Model::Limits"
+        },
+        {
           "name": "number",
           "type": "string"
         },
@@ -1347,6 +1367,14 @@
         {
           "name": "operant",
           "type": "string"
+        },
+        {
+          "name": "over",
+          "type": "Latexmath::Model::Over"
+        },
+        {
+          "name": "power",
+          "type": "Latexmath::Model::Power"
         },
         {
           "name": "power_base",
@@ -1365,12 +1393,20 @@
           "type": "Latexmath::Model::SecondValue"
         },
         {
+          "name": "sequence",
+          "type": "Latexmath::Model::Sequence"
+        },
+        {
           "name": "space",
           "type": "string"
         },
         {
           "name": "subscript",
           "type": "Latexmath::Model::Subscript"
+        },
+        {
+          "name": "substack",
+          "type": "string"
         },
         {
           "name": "supscript",
@@ -1383,6 +1419,10 @@
         {
           "name": "symbols",
           "type": "Latexmath::Model::MathSymbol"
+        },
+        {
+          "name": "table_data",
+          "type": "Latexmath::Model::TableData"
         },
         {
           "name": "ternary",
@@ -2528,6 +2568,14 @@
           "type": "string"
         },
         {
+          "name": "dividend",
+          "type": "Latexmath::Model::Dividend"
+        },
+        {
+          "name": "divisor",
+          "type": "Latexmath::Model::Divisor"
+        },
+        {
           "name": "environment",
           "type": "Latexmath::Model::Environment"
         },
@@ -2679,6 +2727,14 @@
           "type": "string"
         },
         {
+          "name": "dividend",
+          "type": "Latexmath::Model::Dividend"
+        },
+        {
+          "name": "divisor",
+          "type": "Latexmath::Model::Divisor"
+        },
+        {
           "name": "environment",
           "type": "Latexmath::Model::Environment"
         },
@@ -2828,6 +2884,14 @@
         {
           "name": "binary_number",
           "type": "string"
+        },
+        {
+          "name": "dividend",
+          "type": "Latexmath::Model::Dividend"
+        },
+        {
+          "name": "divisor",
+          "type": "Latexmath::Model::Divisor"
         },
         {
           "name": "environment",
@@ -3188,6 +3252,14 @@
         {
           "name": "binary_number",
           "type": "string"
+        },
+        {
+          "name": "dividend",
+          "type": "Latexmath::Model::Dividend"
+        },
+        {
+          "name": "divisor",
+          "type": "Latexmath::Model::Divisor"
         },
         {
           "name": "environment",
