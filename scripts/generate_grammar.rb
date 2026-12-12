@@ -537,16 +537,29 @@ class Generator
     mathclap llap rlap clap raisebox reflectbox tag
   ].freeze
   # Consumed as a space: no Plurimath model for them (\nolimits still
-  # leaves ^/_ as side scripts).
-  CONSUME = %w[nolimits nobreak nonumber notag allowbreak].freeze
+  # leaves ^/_ as side scripts). \vcenter groups like \Set, whose braces
+  # stay as an ordinary group once the name is consumed.
+  CONSUME = %w[nolimits nobreak nonumber notag allowbreak ! startExp endExp vcenter].freeze
   # \kern 1em and friends read as a space.
   KERN_COMMANDS = %w[hspace kern mkern mskip].freeze
   KERN_UNITS = %w[mu em ex px pt mm cm in bp dd cc sp].freeze
   # \overrightarrow{AB}: the command reads as a unary accent over its body
   # (the sinh argument shape); Plurimath builds the arrow symbol itself.
-  OVERSET_ARROWS = %w[overrightarrow overleftarrow overleftrightarrow].freeze
-  UNDERTSET_ARROWS = %w[underleftarrow underrightarrow underleftrightarrow].freeze
-  SYMBOL_SPELLINGS = %w[lvert rvert rVert TeX LaTeX updownarrow].freeze
+  # \Overrightarrow is KaTeX's long-arrow spelling of the same shape.
+  OVERSET_ARROWS = %w[overrightarrow overleftarrow overleftrightarrow Overrightarrow].freeze
+  # \undergroup renders the underbrace glyph without its extender; Plurimath
+  # reads it as an Underset of the brace glyph.
+  UNDERTSET_ARROWS = %w[underleftarrow underrightarrow underleftrightarrow undergroup].freeze
+  SYMBOL_SPELLINGS = %w[
+    lvert rvert rVert TeX LaTeX updownarrow KaTeX angl phase not
+    err fracerr superr suberr sqrterr
+  ].freeze
+  # \blue{a}: the colour shorthand IS the colour; Plurimath's mapper builds
+  # Color(colour, body) from the binary capture with only a first value.
+  COLOR_SHORTHANDS = %w[blue red green].freeze
+  # \htmlId{id}{body} / \htmlStyle{css}{body}: the attribute argument is
+  # HTML-only, consumed uncaptured; the body reads through the fonts node.
+  ATTRIBUTE_WRAPPERS = %w[htmlId htmlStyle].freeze
   LONG_RELATIONS = %w[
     longrightarrow Longrightarrow longleftarrow Longleftarrow
     longleftrightarrow Longleftrightarrow longmapsto
@@ -699,6 +712,13 @@ class Generator
       *conflicting_spellings.map { |s| spelling_alternative(s) },
       *UNARY_ALIASES.map { |n| unary_alternative(n) },
       *(OVERSET_ARROWS + UNDERTSET_ARROWS).map { |n| unary_alternative(n) },
+      *COLOR_SHORTHANDS.map { |n| color_shorthand_alternative(n) },
+      *ATTRIBUTE_WRAPPERS.map { |n| attribute_wrapper_alternative(n) },
+      # \rule{width}{height}: a filled box reads as a space, both dimensions
+      # consumed.
+      ["as", "space", ["seq", ["ref", "slash"], ["str", "rule"], braced_any, braced_any]],
+      # The $ math-mode toggle consumes itself (layout only, no content).
+      ["as", "space", ["str", "$"]],
       smash_alternative,
       font_alternative("smash"),
       *WRAP_IN_FONT.map { |n| font_alternative(n) },
@@ -723,6 +743,22 @@ class Generator
     ["as", "unary_functions", ["seq", ["ref", "slash"],
       ["as", "unary", ["str", name]],
       ["as", "first_value", ["alt", ["ref", "left_right"], ["ref", "intermediate_exp"]]]]]
+  end
+
+  # \blue{a}: the shorthand's body is the ONLY argument (the colour rides on
+  # the command name; Plurimath's mapper builds Color(colour, body)).
+  def color_shorthand_alternative(name)
+    ["as", "binary", ["seq", ["ref", "slash"],
+      ["as", "binary", ["str", name]],
+      ["as", "first_value", ["ref", "intermediate_exp"]]]]
+  end
+
+  # \htmlId{id}{body}: the attribute argument is consumed uncaptured and the
+  # braced body rides the fonts node, like \smash's optional bracket.
+  def attribute_wrapper_alternative(name)
+    ["seq", ["ref", "slash"], ["as", "fonts", ["str", name]], braced_any,
+     ["as", "intermediate_exp", ["seq", ["str", "{"],
+       ["as", "intermediate_exp", ["ref", "intermediate_exp"]], ["str", "}"]]]]
   end
 
   def command_prefix(name)
