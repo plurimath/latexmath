@@ -6,6 +6,8 @@ module Latexmath
   # The legacy LaTeX input preprocessing (Plurimath::Latex::Parser at the
   # pinned commit, see docs/parser-contract.adoc), step for step:
   #
+  # 0. expand \def macros, read every \verb token as a \text group, and
+  #    drop the bare $ math-mode toggles (KaTeX screenshotter sources);
   # 1. remember every \mbox{...} and \text{...} group of the input;
   # 2. decode HTML entities, then encode the whole text with hexadecimal
   #    entities;
@@ -20,15 +22,46 @@ module Latexmath
     TEXT_OPEN = /\\(?:mbox|text)\{/
     TEXT_OPEN_LENGTH = "\\mbox{".length
     ENTITIES = HTMLEntities.new
+    DEF_MACRO = /\\def\s*\\([a-zA-Z@]+)\s*(?:\[\d\])?\s*\{/
+    VERB = /\\verb\*?(?<delim>.)(?<body>.*?)\k<delim>/m
 
     module_function
 
     # The grammar input for the normalized UTF-8 caller +input+.
     def call(input)
+      input = expand_def_macros(input)
+      input = verb_as_text(input)
+      input = input.gsub(/(?<!\\)\$/, "")
       text_functions = text_groups(input).map { |range| input[range] }
       text = ENTITIES.encode(ENTITIES.decode(input), :hexadecimal)
       text = gsub_space_and_unicodes(text)
       replace_text_groups(text) { text_functions.shift }
+    end
+
+    # \def\name{body} ... \name: the definition disappears and every use
+    # expands to the body (a command name ends at the next non-letter).
+    def expand_def_macros(input)
+      text = input.dup
+      while (match = DEF_MACRO.match(text))
+        body_start = match.end(0)
+        depth = 1
+        pos = body_start
+        while pos < text.size && depth.positive?
+          depth += 1 if text[pos] == "{"
+          depth -= 1 if text[pos] == "}"
+          pos += 1
+        end
+        body = text[body_start...(pos - 1)]
+        text[match.begin(0)...pos] = ""
+        text = text.gsub(/\\#{Regexp.escape(match[1])}(?![a-zA-Z])/, body)
+      end
+      text
+    end
+
+    # \verb<delim>...<delim> (and the starred \verb*) is verbatim text: it
+    # reads as a \text group, which the space stripping protects.
+    def verb_as_text(input)
+      input.gsub(VERB) { "\\text{#{Regexp.last_match(:body)}}" }
     end
 
     # Legacy: the matches of %r(\\(?:mbox|text)\{[^}]+\}), as index ranges.
