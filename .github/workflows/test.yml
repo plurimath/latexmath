@@ -67,7 +67,9 @@ jobs:
 
   parser:
     name: Artifact and parser specs on ruby ${{ matrix.ruby }}
-    runs-on: ubuntu-latest
+    # ubuntu-22.04: the rb-sys bindgen of the Ruby 3.2 headers needs the
+    # older libclang (the parsanol-ruby CI matrix's runner).
+    runs-on: ubuntu-22.04
     strategy:
       fail-fast: false
       matrix:
@@ -168,9 +170,11 @@ jobs:
         run: |
           gem spec ./latexmath-*.gem files | sed -n 's/^- //p' | sort > "$RUNNER_TEMP/files.txt"
           cat "$RUNNER_TEMP/files.txt"
-          unexpected=$(grep -Ev '^(lib/.*\.rb|artifacts/[^/]+|data/latex-symbols\.json|grammars/latex\.wrappers\.json|model/[^/]+|docs/[^/]+\.adoc|README\.adoc|CHANGELOG\.md|LICENSE\.md)$' "$RUNNER_TEMP/files.txt" || true)
+          # The extension and the Rust manifests ride the gem so the source
+          # install compiles the native engine (parsanol-ruby's layout).
+          unexpected=$(grep -Ev '^(lib/.*\.rb|artifacts/[^/]+|data/latex-symbols\.json|grammars/latex\.wrappers\.json|model/[^/]+|docs/[^/]+\.adoc|ext/latexmath_native/[^/]+|ext/latexmath_native/src/[^/]+|Cargo\.(toml|lock)|README\.adoc|CHANGELOG\.md|LICENSE\.md)$' "$RUNNER_TEMP/files.txt" || true)
           test -z "$unexpected" || { echo "unexpected files: $unexpected"; exit 1; }
-          for f in lib/latexmath.rb artifacts/latex.json artifacts/latex.bindings.ruby.json data/latex-symbols.json grammars/latex.wrappers.json LICENSE.md; do
+          for f in lib/latexmath.rb artifacts/latex.json artifacts/latex.bindings.ruby.json data/latex-symbols.json grammars/latex.wrappers.json LICENSE.md ext/latexmath_native/extconf.rb ext/latexmath_native/src/lib.rs Cargo.toml Cargo.lock; do
             grep -qx "$f" "$RUNNER_TEMP/files.txt" || { echo "missing $f"; exit 1; }
           done
 
