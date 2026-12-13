@@ -19,6 +19,7 @@ module Latexmath
   autoload :Configuration, "latexmath/parser/configuration"
   autoload :Engine, "latexmath/parser/engine"
   autoload :Model, "latexmath/model"
+  autoload :Native, "latexmath/native"
   autoload :Preprocessor, "latexmath/parser/preprocessor"
   autoload :RawParser, "latexmath/parser/raw_parser"
   autoload :SourceMap, "latexmath/parser/source_map"
@@ -91,7 +92,4 @@ module Latexmath
   end
 end
 
-# Installs a hook into Parsanol at load time, so these are required, not
-# autoloaded.
 require_relative "parser/errors"
-require_relative "parser/native_recursion_guard"

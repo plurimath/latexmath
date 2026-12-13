@@ -4,10 +4,13 @@ require_relative "parser_helper"
 
 RSpec.describe "Latexmath native recursion limit" do
   before do
-    skip "native extension unavailable" unless Parsanol::Native.available?
-    allow(Parsanol::Native).to receive(:parse)
-      .and_raise(Parsanol::RecursionLimitExceeded,
-                 "Recursion limit exceeded: depth 1001 exceeds limit of 1000")
+    skip "native extension unavailable" unless Latexmath::Native.available?
+    allow(Latexmath::Native).to receive(:envelope).and_return(
+      "error" => { "category" => "recursion_limit", "depth" => 1001, "max_depth" => 1000,
+                   "message" => "Recursion limit exceeded: depth 1001 exceeds limit of 1000",
+                   "byte_offset" => nil, "grammar_byte_offset" => nil,
+                   "offset_source" => "preprocessed_input" },
+    )
   end
 
   it "reruns on the Ruby engine under engine: :auto" do

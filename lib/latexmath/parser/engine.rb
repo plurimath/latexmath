@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
 module Latexmath
-  # Runs the grammar on the native or Ruby Parsanol engine with the legacy
+  # Runs the grammar on the pure-Ruby Parsanol engine with the legacy
   # grammar's settings (Parsanol's default, strict memo policy), maps
   # failures to Latexmath errors and records the engine that produced the
-  # result per thread.
+  # result per thread. The native tier runs the latexmath-rs engine through
+  # its magnus extension (Latexmath::Native); RawParser drives both and
+  # reruns the Ruby engine when the native tier hits its recursion limit.
   #
   # Internal.
   module Engine
@@ -19,12 +21,12 @@ module Latexmath
     end
 
     def native_available?
-      Parsanol::Native.available?
+      Latexmath::Native.available?
     rescue LoadError, StandardError
       false
     end
 
-    # The engine (:native or :ruby) that +engine+ (one of ENGINES) runs.
+    # The engine (:native or :ruby) that a parse under +engine+ runs.
     def resolve(engine)
       case engine
       when :auto then native_available? ? :native : :ruby
@@ -33,7 +35,7 @@ module Latexmath
         return :native if native_available?
 
         raise EngineUnavailable,
-              "engine: :native requested but the Parsanol native extension " \
+              "engine: :native requested but the Latexmath native extension " \
               "is not available on this platform (#{RUBY_PLATFORM}, Ruby #{RUBY_VERSION})"
       else
         raise ArgumentError,
@@ -41,14 +43,12 @@ module Latexmath
       end
     end
 
-    # Parses +text+ from +entry+ of the parse artifact +artifact+ on +mode+
-    # and returns the parse shape. Under +fallback+ (engine: :auto) input
-    # too deep for the native engine is rerun on Ruby. +source+ is the
-    # normalized caller input +text+ was preprocessed from; a ParseError
-    # reports its position in +source+ (and in +text+).
-    def run(artifact, entry, text, mode, fallback:, source:)
-      shape, ran = run_with_fallback(artifact, entry, text, mode, fallback: fallback)
-      record(ran)
+    # Parses the preprocessed grammar input +text+ (from +source+) on the
+    # Ruby engine and returns the grammar shape. A ParseError reports its
+    # position in +source+ (and in +text+).
+    def run(artifact, entry, text, source:)
+      record(:ruby)
+      shape = run_ruby(artifact, entry, text)
       shape
     rescue ParseError => e
       raise in_source(e, source)
@@ -70,26 +70,21 @@ module Latexmath
                                grammar_char_offset: error.char_offset)
     end
 
-    def run_with_fallback(artifact, entry, text, mode, fallback:)
-      if mode == :native && too_deep_for_native_thread?(text)
-        record(:native)
-        unless fallback
-          raise native_too_deep(text, "nesting depth over #{Configuration::THREAD_NATIVE_DEPTH} off the main thread")
-        end
-
-        return [run_mode(artifact, entry, text, :ruby), :ruby]
-      end
-
-      [run_mode(artifact, entry, text, mode), mode]
-    rescue NativeRecursionLimit => e
-      record(:native)
-      raise native_too_deep(text, e.message) unless fallback
-
-      [run_mode(artifact, entry, text, :ruby), :ruby]
-    rescue NestingTooDeep
-      raise unless fallback && mode == :native
-
-      [run_mode(artifact, entry, text, :ruby), :ruby]
+    # The native engine's refusal envelope as the ParseError the producer
+    # reports: +byte_offset+ in the caller's +source+, the grammar offsets
+    # in the preprocessed +grammar_text+.
+    def native_parse_error(error, source, grammar_text)
+      byte = error["byte_offset"]
+      char = byte && source.byteslice(0, byte).force_encoding(Encoding::UTF_8).scrub.length
+      grammar_byte = error["grammar_byte_offset"]
+      grammar_char = grammar_byte &&
+                     grammar_text.byteslice(0, grammar_byte).force_encoding(Encoding::UTF_8).scrub.length
+      where = byte ? " at character #{char} (byte #{byte})" : ""
+      detail = error["message"].lines.first.to_s.strip[0, 200]
+      ParseError.new("LaTeX input rejected#{where}: #{detail}",
+                     input: source, byte_offset: byte, char_offset: char,
+                     grammar_input: grammar_text, grammar_byte_offset: grammar_byte,
+                     grammar_char_offset: grammar_char)
     end
 
     def too_deep_for_native_thread?(text)
@@ -116,35 +111,23 @@ module Latexmath
       )
     end
 
-    def run_mode(artifact, entry, text, mode)
-      root = artifact.root_atom(entry)
-      reporter = nil
-      if mode == :native
-        NativeRecursionGuard.watch { Parsanol::Native.parse(root, text) }
-      else
-        reporter = Parsanol::ErrorReporter::Deepest.new
-        root.parse(text, reporter: reporter)
-      end
-    rescue Parsanol::RecursionLimitExceeded => e
-      # parsanol 1.3.134+ raises this for native deep nesting.
-      raise NativeRecursionLimit, e.message.lines.first.to_s.strip, cause: nil
+    def run_ruby(artifact, entry, text)
+      reporter = Parsanol::ErrorReporter::Deepest.new
+      artifact.root_atom(entry).parse(text, reporter: reporter)
     rescue Parsanol::ParseFailed => e
-      record(mode)
       raise parse_error(e, reporter, text)
     rescue SystemStackError
-      record(mode)
       raise NestingTooDeep.new(
-        "LaTeX input nests too deeply for the #{mode} engine (Ruby stack exhausted)",
+        "LaTeX input nests too deeply for the Ruby engine (Ruby stack exhausted)",
         input: text, byte_offset: nil, char_offset: nil,
       )
-    rescue Parsanol::PARG::Error, Parsanol::GrammarError, Parsanol::Native::UnsupportedGrammar => e
+    rescue Parsanol::PARG::Error, Parsanol::GrammarError => e
       raise ArtifactError, "the grammar artifact cannot be used: #{e.class}: #{e.message}"
     end
 
-    # The legacy grammar runs on the native engine, whose failure reports
-    # the furthest position any branch reached. The Ruby engine's raised
-    # cause is the root failure; its Deepest reporter holds the furthest
-    # leaf, which is the same position.
+    # The legacy grammar runs on the Ruby engine, whose raised cause is the
+    # root failure; its Deepest reporter holds the furthest leaf, which is
+    # the position the native engine reports directly.
     def parse_error(error, reporter, text)
       cause = reporter&.deepest_cause || error.parse_failure_cause
       byte = cause&.position
@@ -158,7 +141,6 @@ module Latexmath
       Thread.current[LAST_ENGINE_KEY] = mode
     end
 
-    private_class_method :in_source, :run_with_fallback, :native_too_deep, :run_mode, :parse_error,
-                         :record, :too_deep_for_native_thread?
+    private_class_method :in_source, :run_ruby, :parse_error
   end
 end

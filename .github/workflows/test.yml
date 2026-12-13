@@ -27,8 +27,8 @@ jobs:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
 
-      # The native-engine examples skip where Parsanol's native extension
-      # is not available; the parser job below requires it.
+      # The native-engine examples skip where the magnus extension was not
+      # compiled; the parser job below compiles it and requires it.
       - run: bundle exec rspec spec/parser spec/model spec/standalone
 
   artifact:
@@ -80,10 +80,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: ruby/setup-ruby@v1
+      - uses: oxidize-rb/actions/setup-ruby-and-rust@v1
         with:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
+          cargo-cache: 'false'
+
+      # The native engine is the magnus extension (ext/latexmath_native);
+      # compile it for the running Ruby before the required-native specs.
+      - run: bundle exec rake compile
 
       - run: bundle exec rspec spec/artifact spec/parser spec/model spec/standalone
 
