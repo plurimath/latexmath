@@ -36,7 +36,7 @@ env:
   # spec/fixtures/testsuite-pin.yml (a step checks it). The payloads are
   # generated from its generation 1, which every later generation keeps
   # byte for byte.
-  TESTSUITE_COMMIT: bcd1a578adcb7230639f6c366d034d85f933c7b2
+  TESTSUITE_COMMIT: a795cb133a4e45f869fc4cae1180f09a6035d1a3
   SOURCE_GENERATION: "1"
   SOURCE_DIGEST: sha256:9b362ce57706c5ca154bfc295b2037b9e626775d8a82a4557f3702c9ad2c74ba
   # Parsanol ships a precompiled native extension for x86_64 Linux; fail

@@ -11,10 +11,10 @@ named in `spec/fixtures/testsuite-pin.yml`:
 ----
 schema: plurimath-stage/pin/1
 repository: https://github.com/plurimath/plurimath-testsuite
-commit: bcd1a578adcb7230639f6c366d034d85f933c7b2
+commit: a795cb133a4e45f869fc4cae1180f09a6035d1a3
 language: latex
-generation: 4
-snapshot_digest: sha256:a657a0c61602ffdc9c02f3533f8671f92e38c42ee679d50ded38efd0e69ae0ce
+generation: 5
+snapshot_digest: sha256:d4897a5d39da9569ed88ff651beb0c3aa46c504e8b3783a2f9ade0c4591a0fe3
 ----
 
 Generation 2 keeps every case of generation 1 (the legacy corpus, produced by
@@ -37,10 +37,14 @@ Generation 4 keeps every payload of generation 3 byte for byte and adds 108
 revision-2 typed-model rows (`<id>-r2`) written by `scripts/stage_cases.rb`
 at the merged head of this gem's PR 68. Each supersedes the typed-model row of
 the same id: `Latexmath::Model::MathSymbol` now records its derived `value`
-and `kind` beside `spelling`. The replay compares the revision-2 rows in full
-and still compares the 108 superseded rows without the unrecorded derived
-attributes. All 139 raw-tree rows and all 247 typed-model rows match on the
-Ruby and the native engine.
+and `kind` beside `spelling`.
+
+Generation 5 keeps every payload of generation 4 byte for byte and adds
+revision-2 siblings (`latex-tilde.raw-r2` and `latex-tilde.model-r2`) for the
+bare non-breaking space `~`, which this gem now accepts as a symbol. The replay
+runs only the highest `-rN` revision of each id and keeps the superseded lower
+revisions for history; all 139 raw-tree rows and all 139 typed-model rows match
+on the Ruby and the native engine.
 
 == What CI checks
 
@@ -70,7 +74,7 @@ To run the replay locally:
 [source,sh]
 ----
 git clone https://github.com/plurimath/plurimath-testsuite tmp/testsuite
-git -C tmp/testsuite checkout bcd1a578adcb7230639f6c366d034d85f933c7b2
+git -C tmp/testsuite checkout a795cb133a4e45f869fc4cae1180f09a6035d1a3
 bundle exec ruby scripts/replay_corpus.rb --testsuite tmp/testsuite --report tmp/replay.json
 ----
 

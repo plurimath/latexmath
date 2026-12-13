@@ -24,7 +24,7 @@ defaults:
 # The testsuite commit is a literal here (not read from a step output) so the
 # checkout ref is fixed by this file; a step checks it against the pin.
 env:
-  TESTSUITE_COMMIT: bcd1a578adcb7230639f6c366d034d85f933c7b2
+  TESTSUITE_COMMIT: a795cb133a4e45f869fc4cae1180f09a6035d1a3
   PIN: spec/fixtures/testsuite-pin.yml
 
 jobs:
