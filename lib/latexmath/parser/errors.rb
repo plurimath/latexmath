@@ -45,7 +45,7 @@ module Latexmath
   # Latexmath never falls back to another artifact.
   class ArtifactError < Error; end
 
-  # engine: :native was requested but Parsanol's native extension is not
-  # available on this platform.
+  # engine: :native was requested but the Latexmath native extension (the
+  # latexmath-rs engine through magnus) is not available on this platform.
   class EngineUnavailable < Error; end
 end

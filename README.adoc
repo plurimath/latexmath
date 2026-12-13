@@ -110,11 +110,14 @@ marker.
 
 == Engines
 
-Latexmath runs on Parsanol's native engine where its extension is available,
-and on its pure Ruby engine elsewhere. Both give the same results. You can
-choose one with `engine: :native` or `engine: :ruby`. Asking for the native
-engine where it cannot run raises `Latexmath::EngineUnavailable` instead of
-quietly using Ruby. `Latexmath.last_engine` tells you which engine handled
+Latexmath runs on its native engine — the latexmath-rs crate, bound to Ruby
+through a magnus extension (`ext/latexmath_native`) — where that extension is
+available (platform gems ship it; a source install compiles it when a Rust
+toolchain is present), and on the pure Ruby Parsanol engine elsewhere. Both
+give the same results. You can choose one with `engine: :native` or
+`engine: :ruby`. Asking for the native engine where it cannot run raises
+`Latexmath::EngineUnavailable` instead of quietly using Ruby.
+`Latexmath.last_engine` tells you which engine handled
 the last call on the current thread.
 
 The native engine has a recursion limit. With the default `engine: :auto`,

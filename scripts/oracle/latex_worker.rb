@@ -72,7 +72,7 @@ def runtime
     "plurimath" => Plurimath::VERSION,
     "parsanol" => Gem.loaded_specs["parsanol"]&.version&.to_s,
     "parsanol_platform" => Gem.loaded_specs["parsanol"]&.platform&.to_s,
-    "parsanol_native" => defined?(Parsanol::Native) && Parsanol::Native.respond_to?(:available?) ? Parsanol::Native.available? : nil,
+    "native_engine" => defined?(Latexmath::Engine) && Latexmath::Engine.native_available? ? "latexmath-rs" : nil,
   }
 end
 

@@ -32,8 +32,10 @@ The raw-tree boundary already exists in this gem:
   requires a second compilation to give the same bytes;
 * `Latexmath::Preprocessor`, the legacy preprocessing described below;
 * `Latexmath::RawParser`, which runs preprocessing, the grammar and the
-  declared bindings on the Ruby or the native Parsanol engine, and returns
-  the preprocessed text and the legacy raw tree. It is internal;
+  declared bindings on the Ruby Parsanol engine or, through the magnus
+  extension (`lib/latexmath/native.rb` over `ext/latexmath_native`), on the
+  latexmath-rs engine, and returns the preprocessed text and the legacy raw
+  tree. It is internal;
 * `data/latex-symbols.json`, the legacy symbol table, and
   `Latexmath::Symbols`, which reads it (see <<Symbols>>).
 

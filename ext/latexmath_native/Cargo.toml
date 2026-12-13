@@ -1,0 +1,26 @@
+# Latexmath Native Extension
+#
+# The MRI tier of latexmath: a cdylib defining Latexmath::Native through
+# magnus, binding the engine's latexmath-rs crate directly.
+
+[package]
+name = "latexmath_native"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# rb-sys for Ruby C API - WITHOUT link-ruby for dynamic extension
+rb-sys = { version = "0.9.124", features = ["global-allocator"] }
+
+# magnus for Ruby bindings
+magnus = { version = "0.9" }
+
+# The engine with its magnus bindings, pinned to the engine revision the
+# gem ships; bumped with the engine's release train so platform gems stay
+# byte-reproducible.
+latexmath = { git = "https://github.com/plurimath/latexmath-rs", rev = "c3ac06dd132139baa4c5e9772df0b0a9ce4f6dfb", features = ["ruby"] }

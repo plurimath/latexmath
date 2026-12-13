@@ -27,8 +27,8 @@ jobs:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
 
-      # The native-engine examples skip where Parsanol's native extension
-      # is not available; the parser job below requires it.
+      # The native-engine examples skip where the magnus extension was not
+      # compiled; the parser job below compiles it and requires it.
       - run: bundle exec rspec spec/parser spec/model spec/standalone
 
   artifact:
@@ -67,7 +67,9 @@ jobs:
 
   parser:
     name: Artifact and parser specs on ruby ${{ matrix.ruby }}
-    runs-on: ubuntu-latest
+    # ubuntu-22.04: the rb-sys bindgen of the Ruby 3.2 headers needs the
+    # older libclang (the parsanol-ruby CI matrix's runner).
+    runs-on: ubuntu-22.04
     strategy:
       fail-fast: false
       matrix:
@@ -80,16 +82,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: ruby/setup-ruby@v1
+      - uses: oxidize-rb/actions/setup-ruby-and-rust@v1
         with:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
+          cargo-cache: 'false'
+
+      # The native engine is the magnus extension (ext/latexmath_native);
+      # compile it for the running Ruby before the required-native specs.
+      - run: bundle exec rake compile
 
       - run: bundle exec rspec spec/artifact spec/parser spec/model spec/standalone
 
   parity:
     name: Raw-tree parity with the pinned Plurimath (sample)
-    runs-on: ubuntu-latest
+    # ubuntu-22.04: rb-sys bindgen of Ruby < 3.4 headers fails on 24.04's
+    # newer libclang ("unknown type name 'bool'").
+    runs-on: ubuntu-22.04
 
     steps:
       - uses: actions/checkout@v4
@@ -107,10 +116,11 @@ jobs:
           persist-credentials: false
 
       # oracle.gemfile.lock was resolved with Bundler 4 on Ruby 4.0.
-      - uses: ruby/setup-ruby@v1
+      - uses: oxidize-rb/actions/setup-ruby-and-rust@v1
         with:
           ruby-version: '4.0'
           bundler-cache: true
+          cargo-cache: 'false'
 
       - name: Install the locked oracle bundle
         run: |
@@ -129,6 +139,9 @@ jobs:
           --inputs spec/parser/fixtures/oracle-sample.yaml
           --report tmp/oracle-sample.json
 
+      - name: Compile the native engine for the running Ruby
+        run: bundle exec rake compile
+
       - name: Replay them through the raw-tree boundary on both engines
         run: bundle exec rspec spec/parser/oracle_parity_spec.rb
         env:
@@ -144,7 +157,9 @@ jobs:
 
   gem:
     name: Gem build and installed gem smoke test on ruby ${{ matrix.ruby }}
-    runs-on: ubuntu-latest
+    # ubuntu-22.04: the source install compiles the extension, and rb-sys
+    # bindgen of Ruby 3.2 headers fails on 24.04's newer libclang.
+    runs-on: ubuntu-22.04
     strategy:
       fail-fast: false
       matrix:
@@ -163,9 +178,11 @@ jobs:
         run: |
           gem spec ./latexmath-*.gem files | sed -n 's/^- //p' | sort > "$RUNNER_TEMP/files.txt"
           cat "$RUNNER_TEMP/files.txt"
-          unexpected=$(grep -Ev '^(lib/.*\.rb|artifacts/[^/]+|data/latex-symbols\.json|grammars/latex\.wrappers\.json|model/[^/]+|docs/[^/]+\.adoc|README\.adoc|CHANGELOG\.md|LICENSE\.md)$' "$RUNNER_TEMP/files.txt" || true)
+          # The extension and the Rust manifests ride the gem so the source
+          # install compiles the native engine (parsanol-ruby's layout).
+          unexpected=$(grep -Ev '^(lib/.*\.rb|artifacts/[^/]+|data/latex-symbols\.json|grammars/latex\.wrappers\.json|model/[^/]+|docs/[^/]+\.adoc|ext/latexmath_native/[^/]+|ext/latexmath_native/src/[^/]+|Cargo\.(toml|lock)|README\.adoc|CHANGELOG\.md|LICENSE\.md)$' "$RUNNER_TEMP/files.txt" || true)
           test -z "$unexpected" || { echo "unexpected files: $unexpected"; exit 1; }
-          for f in lib/latexmath.rb artifacts/latex.json artifacts/latex.bindings.ruby.json data/latex-symbols.json grammars/latex.wrappers.json LICENSE.md; do
+          for f in lib/latexmath.rb artifacts/latex.json artifacts/latex.bindings.ruby.json data/latex-symbols.json grammars/latex.wrappers.json LICENSE.md ext/latexmath_native/extconf.rb ext/latexmath_native/src/lib.rs Cargo.toml Cargo.lock; do
             grep -qx "$f" "$RUNNER_TEMP/files.txt" || { echo "missing $f"; exit 1; }
           done
 

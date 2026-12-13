@@ -39,14 +39,17 @@ env:
   TESTSUITE_COMMIT: a795cb133a4e45f869fc4cae1180f09a6035d1a3
   SOURCE_GENERATION: "1"
   SOURCE_DIGEST: sha256:9b362ce57706c5ca154bfc295b2037b9e626775d8a82a4557f3702c9ad2c74ba
-  # Parsanol ships a precompiled native extension for x86_64 Linux; fail
-  # instead of skipping the native-engine examples if it is missing.
+  # The native engine is the magnus extension, compiled by the compile
+  # step below; fail instead of skipping the native-engine examples if it
+  # cannot be built.
   LATEXMATH_REQUIRE_NATIVE: "1"
 
 jobs:
   generate:
     name: Stage cases from latex generation 1
-    runs-on: ubuntu-24.04
+    # ubuntu-22.04: the rb-sys bindgen needs the older libclang (see the
+    # parser job in test.yml).
+    runs-on: ubuntu-22.04
     timeout-minutes: 90
 
     steps:
@@ -59,10 +62,14 @@ jobs:
           echo "PARSANOL_VERSION=$(awk '$1 == "compiler_version" { print $2 }' artifacts/latex.checksums.txt)" >> "$GITHUB_ENV"
           echo "ARTIFACT_RUBY=$(jq -r '.unicode_tables' artifacts/latex.json | sed -n 's/^onigmo (Ruby \(.*\))$/\1/p')" >> "$GITHUB_ENV"
 
-      - uses: ruby/setup-ruby@v1
+      - uses: oxidize-rb/actions/setup-ruby-and-rust@v1
         with:
           ruby-version: ${{ env.ARTIFACT_RUBY }}
           bundler-cache: true
+          cargo-cache: 'false'
+
+      - name: Compile the magnus native extension
+        run: bundle exec rake compile
 
       - name: Check TESTSUITE_COMMIT matches spec/fixtures/testsuite-pin.yml
         run: |

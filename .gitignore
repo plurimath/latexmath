@@ -20,3 +20,8 @@
 .DS_Store
 
 /dist/
+
+# native extension build artifacts (rake compile)
+/ext/latexmath_native/target/
+/target/
+/lib/latexmath/latexmath_native.bundle

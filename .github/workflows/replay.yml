@@ -47,7 +47,9 @@ defaults:
 jobs:
   fixtures:
     name: Full replay (shard ${{ matrix.shard }} of 8)
-    runs-on: ubuntu-latest
+    # ubuntu-22.04: the rb-sys bindgen needs the older libclang (see the
+    # parser job in test.yml).
+    runs-on: ubuntu-22.04
     timeout-minutes: 120
     strategy:
       fail-fast: false
@@ -58,8 +60,9 @@ jobs:
       # it); fixtures/ is unchanged there since 281059b.
       TESTSUITE_COMMIT: a795cb133a4e45f869fc4cae1180f09a6035d1a3
       FIXTURES_SHA256: 22ef60184fc547150c4f525f627b2bec22d9a3c4bb52794f772cf2a2dde78b59
-      # Parsanol ships a precompiled native extension for x86_64 Linux;
-      # fail instead of skipping the native-engine examples if it is missing.
+      # The native engine is the magnus extension, compiled by the compile
+      # step below; fail instead of skipping the native-engine examples if
+      # it cannot be built.
       LATEXMATH_REQUIRE_NATIVE: "1"
 
     steps:
@@ -93,12 +96,16 @@ jobs:
       # job runs the pinned Plurimath's code (also on the default branch, by
       # schedule or dispatch), so it installs gems without restoring or
       # saving any cache.
-      - uses: ruby/setup-ruby@v1
+      - uses: oxidize-rb/actions/setup-ruby-and-rust@v1
         with:
           ruby-version: "4.0"
           bundler-cache: false
+          cargo-cache: 'false'
 
       - run: bundle install
+
+      - name: Compile the magnus native extension
+        run: bundle exec rake compile
 
       - name: Install the locked oracle bundle
         run: |
@@ -151,7 +158,7 @@ jobs:
 
   authored:
     name: Authored rows replay (Ruby and native)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     timeout-minutes: 60
     env:
       LATEXMATH_REQUIRE_NATIVE: "1"
@@ -174,12 +181,16 @@ jobs:
       # This job runs the pinned Plurimath's code (also on the default
       # branch, by schedule or dispatch), so it installs gems without
       # restoring or saving any cache.
-      - uses: ruby/setup-ruby@v1
+      - uses: oxidize-rb/actions/setup-ruby-and-rust@v1
         with:
           ruby-version: "4.0"
           bundler-cache: false
+          cargo-cache: 'false'
 
       - run: bundle install
+
+      - name: Compile the magnus native extension
+        run: bundle exec rake compile
 
       - name: Install the locked oracle bundle
         run: |
