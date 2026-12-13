@@ -108,13 +108,31 @@ module LatexmathReplayCorpus
   end
 
   # Every row of the generation's +boundary+ payloads, with its payload path.
+  # Append-only supersession: a row whose id has an -rN sibling is kept for
+  # history and superseded by the sibling of the highest ordinal; only that
+  # one runs (the stage corpus contract's -r2 flow).
   def rows(dir, payload_paths, boundary)
-    payload_paths.flat_map do |rel|
+    rows = payload_paths.flat_map do |rel|
       doc = YAML.safe_load_file(File.join(dir, rel), aliases: false)
       next [] unless doc["boundary"] == boundary
 
       doc.fetch("cases").map { |row| [rel, row] }
     end
+    superseded = superseded_ids(rows)
+    rows.reject { |_, row| superseded.key?(row["id"]) && superseded[row["id"]] != row["id"] }
+  end
+
+  # The base id of every revision row mapped to the running revision's id:
+  # `<id>-r2` supersedes `<id>`, a later `-r3` supersedes `-r2` in turn.
+  def superseded_ids(rows)
+    revisions = Hash.new { |h, k| h[k] = [] }
+    rows.each do |_, row|
+      id = row["id"]
+      if (match = id.match(/^(.*)-r(\d+)\z/))
+        revisions[match[1]] << [match[2].to_i, id]
+      end
+    end
+    revisions.to_h { |base, list| [base, list.max_by { |ordinal, _| ordinal }.last] }
   end
 
   def raw_rows(dir, payload_paths)

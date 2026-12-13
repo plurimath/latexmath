@@ -535,7 +535,7 @@ class Generator
     scriptsize tiny Huge LARGE Large huge small large
     mathsfit boldsymbol mathnormal mathscr
     textnormal textup textmd textsl textsc textsf texttt
-    tt sf sc sl it
+    tt sf sc sl it bm emph
   ].freeze
   # Delimiter sizing: consumed with its operand (\big x keeps x).
   SIZES = %w[Biggl biggl Bigg bigg Bigl bigl Bigm bigm Bigr bigr Big big].freeze
@@ -574,7 +574,7 @@ class Generator
     underleftharpoon underrightharpoon
   ].freeze
   SYMBOL_SPELLINGS = %w[
-    lvert rvert rVert TeX LaTeX updownarrow KaTeX angl phase not
+    lvert rvert rVert TeX LaTeX updownarrow KaTeX angl phase not Upsilon
     err fracerr superr suberr sqrterr { } hdashline
   ].freeze
   # \blue{a}: the colour shorthand IS the colour; Plurimath's mapper builds
@@ -587,7 +587,7 @@ class Generator
     longrightarrow Longrightarrow longleftarrow Longleftarrow
     longleftrightarrow Longleftrightarrow longmapsto
   ].freeze
-  BARE_SYMBOLS = ["`", ")", "]"].freeze
+  BARE_SYMBOLS = ["`", ")", "]", "~"].freeze
   EXTENSIBLE_ARROWS = %w[
     xrightarrow xleftarrow xleftrightarrow xrightleftarrows xleftrightarrows
     xmapsto xhookrightarrow xhookleftarrow
