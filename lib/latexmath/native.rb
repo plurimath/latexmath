@@ -34,7 +34,8 @@ module Latexmath
       # the envelope Hash, with the refusal decoded when the engine refused.
       def envelope(input, decimal)
         native_load!
-        JSON.parse(parse_legacy_json(input, decimal))
+        # Raw trees nest deeper than JSON's default limit of 100.
+        JSON.parse(parse_legacy_json(input, decimal), max_nesting: false)
       end
 
       # The legacy raw tree from the envelope's bound data: Hashes with

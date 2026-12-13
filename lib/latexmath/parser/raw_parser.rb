@@ -73,8 +73,14 @@ module Latexmath
       end
 
       Engine.record(:native)
+      # The engine's preprocessed text must equal Ruby's (it does byte for
+      # byte); Result.text carries Ruby's copy, which keeps the legacy
+      # encoding label (US-ASCII when all-ASCII) the oracle records.
+      text = envelope.fetch("text")
+      raise ArtifactError, "the engines disagree on the preprocessed text" unless text == ruby_text
+
       bound = envelope.fetch("bound")
-      Result.new(input: source, text: envelope.fetch("text"),
+      Result.new(input: source, text: ruby_text,
                  raw: Latexmath::Native.raw_tree(bound.fetch(Configuration::TREE_CAPTURE.to_s)),
                  model: bound.fetch(Configuration::MODEL_CAPTURE.to_s), engine: :native)
     end
