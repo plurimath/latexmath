@@ -74,6 +74,9 @@ module Latexmath
     # reports: +byte_offset+ in the caller's +source+, the grammar offsets
     # in the preprocessed +grammar_text+.
     def native_parse_error(error, source, grammar_text)
+      # JSON.parse labels pure-ASCII payload strings US-ASCII; the Ruby
+      # engine's grammar text is UTF-8-labelled, and the parity spec pins it.
+      grammar_text = grammar_text.dup.force_encoding(Encoding::UTF_8) if grammar_text
       byte = error["byte_offset"]
       char = byte && source.byteslice(0, byte).force_encoding(Encoding::UTF_8).scrub.length
       grammar_byte = error["grammar_byte_offset"]

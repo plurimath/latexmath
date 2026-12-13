@@ -96,7 +96,9 @@ jobs:
 
   parity:
     name: Raw-tree parity with the pinned Plurimath (sample)
-    runs-on: ubuntu-latest
+    # ubuntu-22.04: rb-sys bindgen of Ruby < 3.4 headers fails on 24.04's
+    # newer libclang ("unknown type name 'bool'").
+    runs-on: ubuntu-22.04
 
     steps:
       - uses: actions/checkout@v4
@@ -114,10 +116,11 @@ jobs:
           persist-credentials: false
 
       # oracle.gemfile.lock was resolved with Bundler 4 on Ruby 4.0.
-      - uses: ruby/setup-ruby@v1
+      - uses: oxidize-rb/actions/setup-ruby-and-rust@v1
         with:
           ruby-version: '4.0'
           bundler-cache: true
+          cargo-cache: 'false'
 
       - name: Install the locked oracle bundle
         run: |
@@ -136,6 +139,9 @@ jobs:
           --inputs spec/parser/fixtures/oracle-sample.yaml
           --report tmp/oracle-sample.json
 
+      - name: Compile the native engine for the running Ruby
+        run: bundle exec rake compile
+
       - name: Replay them through the raw-tree boundary on both engines
         run: bundle exec rspec spec/parser/oracle_parity_spec.rb
         env:
@@ -151,7 +157,9 @@ jobs:
 
   gem:
     name: Gem build and installed gem smoke test on ruby ${{ matrix.ruby }}
-    runs-on: ubuntu-latest
+    # ubuntu-22.04: the source install compiles the extension, and rb-sys
+    # bindgen of Ruby 3.2 headers fails on 24.04's newer libclang.
+    runs-on: ubuntu-22.04
     strategy:
       fail-fast: false
       matrix:
