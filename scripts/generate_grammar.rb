@@ -539,9 +539,6 @@ class Generator
   ].freeze
   # Delimiter sizing: consumed with its operand (\big x keeps x).
   SIZES = %w[Biggl biggl Bigg bigg Bigl bigl Bigm bigm Bigr bigr Big big].freeze
-  # The data/latex-symbols.json spellings a stage name extends; they must
-  # stay ahead of the stage commands (\bigcup, \smallsetminus, \slash, ...).
-  CONFLICT_PREFIXES = %w[big small sc sl].freeze
   UNARY_ALIASES = %w[bcancel xcancel vphantom hphantom widehat widetilde].freeze
   # No Plurimath model wraps the argument, so these read through the fonts
   # node (a FontStyle the writers pass through for an unknown name); the
@@ -559,6 +556,9 @@ class Generator
   # \kern 1em and friends read as a space.
   KERN_COMMANDS = %w[hspace kern mkern mskip].freeze
   KERN_UNITS = %w[mu em ex px pt mm cm in bp dd cc sp].freeze
+  # Stage command names a longer symbol spelling may extend (\sqrtbottom
+  # before \sqrt, \errbarcircle before \err); see conflicting_spellings.
+  ARGUMENT_COMMANDS = %w[sqrt rule].freeze
   # \overrightarrow{AB}: the command reads as a unary accent over its body
   # (the sinh argument shape); Plurimath builds the arrow symbol itself.
   # \Overrightarrow is KaTeX's long-arrow spelling of the same shape.
@@ -574,7 +574,7 @@ class Generator
     underleftharpoon underrightharpoon
   ].freeze
   SYMBOL_SPELLINGS = %w[
-    lvert rvert rVert TeX LaTeX updownarrow KaTeX angl phase not Upsilon
+    lvert rvert rVert TeX LaTeX updownarrow KaTeX angl phase not Upsilon upUpsilon
     err fracerr superr suberr sqrterr { } hdashline
   ].freeze
   # \blue{a}: the colour shorthand IS the colour; Plurimath's mapper builds
@@ -597,11 +597,25 @@ class Generator
     xRightarrow xLeftarrow xLeftrightarrow
   ].freeze
 
+  def stage_command_names
+    @stage_command_names ||= (
+      FONT_COMMANDS + SIZES + UNARY_ALIASES + WRAP_IN_FONT + CONSUME +
+      KERN_COMMANDS + OVERSET_ARROWS + UNDERTSET_ARROWS + SYMBOL_SPELLINGS +
+      COLOR_SHORTHANDS + ATTRIBUTE_WRAPPERS + LONG_RELATIONS +
+      EXTENSIBLE_ARROWS + ARGUMENT_COMMANDS +
+      %w[mathchoice genfrac includegraphics smash operatorname]
+    ).select { |n| n.match?(/\A[A-Za-z]+\z/) }.uniq
+  end
+
+  # Every data/latex-symbols.json spelling that strictly extends a stage
+  # command name stays ahead of the stage commands (\bigcup before \big,
+  # \angle before \angl, \notin before \not, \updownarrows before
+  # \updownarrow, \smashtimes before \smash, ...).
   def conflicting_spellings
     @conflicting_spellings ||= begin
       data = JSON.parse(File.read(File.join(ROOT, "data/latex-symbols.json")))
       data.fetch("symbols").map { |s| s.fetch("spelling") }
-           .select { |spelling| CONFLICT_PREFIXES.any? { |p| spelling.start_with?(p) } }
+           .select { |spelling| stage_command_names.any? { |p| spelling.length > p.length && spelling.start_with?(p) } }
            .sort_by { |s| [-s.length, s] }
     end
   end
@@ -615,7 +629,27 @@ class Generator
       .then { |r| with_atop(r) }
       .then { |r| with_above(r) }
       .then { |r| with_over_cells(r) }
+      .then { |r| with_left_right_boundary(r) }
       .then { |r| with_command_vocabulary(r) }
+  end
+
+  # \left and \right are TeX control words followed by a delimiter (never a
+  # letter); without the lookahead, the optional "." fallback lets \left
+  # swallow \leftarrow, \leftrightarrow, \leftharpoonup and every other
+  # \left* spelling letterwise.
+  def with_left_right_boundary(rules)
+    no_letter = ["look", false, ["re", "[a-zA-Z]"]]
+    left_cap = ["as", "left", ["str", "\\left"]]
+    right_cap = ["as", "right", ["str", "\\right"]]
+    rules.merge(%w[left_right over_class].filter_map do |name|
+      next unless rules.key?(name)
+
+      [name, rules.fetch(name).transform_values do |expr|
+        expr
+          .then { |e| deep_replace(e, left_cap, ["seq", left_cap, no_letter]) }
+          .then { |e| deep_replace(e, right_cap, ["seq", right_cap, no_letter]) }
+      end]
+    end.to_h)
   end
 
   # {a\above 1.0pt b}: the TeX primitive generalised fraction, a rule
