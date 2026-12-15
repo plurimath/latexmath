@@ -32,14 +32,14 @@ failures = gems.flat_map do |gem|
   platform = spec.platform.to_s
   next [] if ENGINELESS.include?(platform)
 
-  family = EXTENSION.find { |name, _| platform.include?(name) }
-  abort "guard: #{File.basename(gem)} has an unknown platform #{platform}" unless family
+  dlext = EXTENSION.find { |name, _| platform.include?(name) }&.last
+  abort "guard: #{File.basename(gem)} has an unknown platform #{platform}" unless dlext
 
   versions = EXTENSION_VERSIONS.fetch(platform, RUBY_VERSIONS)
-  expected = versions.map { |version| "lib/latexmath/#{version}/latexmath_native.#{family}" }
+  expected = versions.map { |version| "lib/latexmath/#{version}/latexmath_native.#{dlext}" }
   missing = expected.reject { |path| spec.files.include?(path) }
   if missing.empty?
-    puts "guard: #{File.basename(gem)} carries latexmath_native.#{family} for Ruby #{versions.join(', ')}"
+    puts "guard: #{File.basename(gem)} carries latexmath_native.#{dlext} for Ruby #{versions.join(', ')}"
     next []
   end
 
