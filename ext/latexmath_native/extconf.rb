@@ -32,9 +32,12 @@ create_rust_makefile("latexmath/latexmath_native") do |r|
   # Persist RubyInstaller's headers into Make's later Cargo subprocess.
   if RUBY_PLATFORM.include?("mingw") && ENV.key?("RI_DEVKIT") && ENV.key?("MSYSTEM_PREFIX")
     sysroot = ENV.fetch("RI_DEVKIT").tr("\\", "/") + ENV.fetch("MSYSTEM_PREFIX")
+    # No FP16 header-guard defines: Clang 19+'s avx10 intrinsics headers
+    # need the __m512h/__v8hf types declared in avx512fp16intrin.h, so
+    # skipping that header with -D breaks bindgen; bindgen >= 0.69.3
+    # handles the FP16 types itself (rust-bindgen#2667).
     r.env["BINDGEN_EXTRA_CLANG_ARGS"] = ENV.fetch("BINDGEN_EXTRA_CLANG_ARGS") do
-      "--target=x86_64-pc-windows-gnu --sysroot=#{sysroot} " \
-        "-D__AVX512VLFP16INTRIN_H -D__AVX512FP16INTRIN_H"
+      "--target=x86_64-pc-windows-gnu --sysroot=#{sysroot}"
     end
   end
 
