@@ -9,8 +9,14 @@
 # falls back to the pure-Ruby engine at runtime (Engine resolves :auto to
 # :ruby when the extension is absent), so skipping the build here is
 # sufficient.
+# Windows (mingw): the magnus build links the engine crate's cdylib with
+# the MSVC linker and fails against the mingw Ruby (LINK: cannot open
+# input file 'pthread.lib'); the pure-Ruby engine serves on Windows
+# until the native Windows build is supported.
+
 if ENV["LATEXMATH_PURE_RUBY"] == "1" || ENV["LATEXMATH_NATIVE"] == "0" ||
-   RUBY_ENGINE != "ruby" || !system("cargo", "--version", out: File::NULL, err: File::NULL)
+   RUBY_ENGINE != "ruby" || RUBY_PLATFORM.include?("mingw") ||
+   !system("cargo", "--version", out: File::NULL, err: File::NULL)
   # No mkmf yet (and not wanted on engines without a C toolchain): the
   # hand-written no-op Makefile is the whole contract.
   File.write("Makefile", <<~MAKEFILE)
