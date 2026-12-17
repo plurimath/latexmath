@@ -23,4 +23,4 @@ magnus = { version = "0.9" }
 # The engine with its magnus bindings, pinned to the engine revision the
 # gem ships; bumped with the engine's release train so platform gems stay
 # byte-reproducible.
-latexmath = { git = "https://github.com/plurimath/latexmath-rs", rev = "bc4a3fbdd6db1c01eb028dfe25b3d2cad904bfe4", features = ["ruby"] }
+latexmath = { git = "https://github.com/plurimath/latexmath-rs", rev = "1ae46f5c4619ec809ef04c3548753e7418a12b8a", features = ["ruby"] }
