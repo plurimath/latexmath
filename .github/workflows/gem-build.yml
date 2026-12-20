@@ -205,6 +205,28 @@ jobs:
           gem install (Get-Item pkg/latexmath-*.gem).FullName --verbose
           ruby .github/scripts/test_installed_gem.rb
 
+  source:
+    name: Build source gem
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oxidize-rb/actions/setup-ruby-and-rust@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+          cargo-cache: true
+          cache-version: v2 # rs#305: stale ext caches masked real failures
+
+      - name: Build source gem
+        run: bundle exec rake gem:native:any
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cross-gem-any
+          path: pkg/*.gem
+          if-no-files-found: error
+
   # The no-op source build (parsanol-ruby's mingw32 stub): the legacy
   # x64-mingw32 platform has no Ruby >= 3.2 build, so a lib-only stub gem
   # completes the resolver matrix without pretending to carry an engine.
