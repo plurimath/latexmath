@@ -16,6 +16,9 @@ RSpec.describe "Ractor safety" do
     input = '\frac{a}{b} + \alpha'
     expected = Latexmath.parse(input, engine: :ruby)
     expected_symbol = Latexmath::Symbols.lookup("alpha").value
+    # Warm constants that the worker does not autoload on Ruby < 3.4.
+    Latexmath::SourceMap.call(input)
+    Latexmath.native_available?
 
     actual = ractor_value(Ractor.new(input) do |text|
       ruby_doc = Latexmath.parse(text, engine: :ruby)
