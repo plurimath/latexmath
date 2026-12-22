@@ -12,7 +12,7 @@ module Latexmath
   # The legacy transform looks a captured symbol up by its text, stripped;
   # text the table lacks stays a plain symbol of that text (#resolve).
   module Symbols
-    DATA_PATH = File.expand_path("../../data/latex-symbols.json", __dir__)
+    DATA_PATH = File.expand_path("../../data/latex-symbols.json", __dir__).freeze
     FORMAT = "latexmath-symbols/v1"
 
     # +spelling+: the captured text ("alpha", "&#x3b1;", "("); +value+: its
@@ -20,9 +20,6 @@ module Latexmath
     # +kind+: "symbol", "open", "close" or "paren"; +plurimath_class+: the
     # legacy class relative to Plurimath::Math::Symbols.
     Entry = Struct.new(:spelling, :value, :mathml, :kind, :plurimath_class, keyword_init: true)
-
-    @table = nil
-    @lock = Mutex.new
 
     module_function
 
@@ -50,7 +47,16 @@ module Latexmath
     end
 
     def table
-      @lock.synchronize { @table ||= load_table(DATA_PATH) }
+      state = ractor_state
+      state[:lock].synchronize { state[:table] ||= load_table(DATA_PATH) }
+    end
+
+    def ractor_state
+      if !defined?(Ractor) || Ractor.current == Ractor.main
+        @ractor_state ||= { lock: Mutex.new }
+      else
+        Ractor.current[:latexmath_symbols_state] ||= { lock: Mutex.new }
+      end
     end
 
     def load_table(path)
@@ -69,6 +75,6 @@ module Latexmath
       raise ArtifactError, "symbol table #{path} cannot be loaded: #{e.class}: #{e.message}"
     end
 
-    private_class_method :table, :load_table
+    private_class_method :table, :load_table, :ractor_state
   end
 end

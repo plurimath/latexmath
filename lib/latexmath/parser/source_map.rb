@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "htmlentities"
-
 module Latexmath
   # Maps positions in the preprocessed text back to the caller's text.
   #
@@ -20,21 +18,20 @@ module Latexmath
   #
   # Internal.
   module SourceMap
-    FLAVOR = "xhtml1" # HTMLEntities.new's default, as Preprocessor::ENTITIES
-    DECODE = HTMLEntities::Decoder.new(FLAVOR).instance_variable_get(:@entity_regexp)
-    NAMES = HTMLEntities::MAPPINGS.fetch(FLAVOR)
+    DECODE = Entities::ENTITY_PATTERN
+    NAMES = Entities::TABLE
     # HTMLEntities' :hexadecimal encoding: the basic characters and every
     # character outside U+0020..U+007E.
     ENCODE = /[<>'"&]|[^\u{20}-\u{7E}]/
 
     # Preprocessor.gsub_space_and_unicodes, as [pattern, literal replacement].
     STEPS = [
-      [/((?<!\\) )|\n+/, ""],
-      [/\\\\ /, "\\\\"],
-      [/&#x26;/, "&"],
-      [/&#x22;/, "\""],
-      [/(?<!\\\\)\\&#xa;/, "\\ "],
-      [/&#xa;/, ""],
+      [/((?<!\\) )|\n+/, ""].freeze,
+      [/\\\\ /, "\\\\"].freeze,
+      [/&#x26;/, "&"].freeze,
+      [/&#x22;/, "\""].freeze,
+      [/(?<!\\\\)\\&#xa;/, "\\ "].freeze,
+      [/&#xa;/, ""].freeze,
     ].freeze
 
     module_function
