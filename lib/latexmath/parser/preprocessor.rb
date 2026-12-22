@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "htmlentities"
-
 module Latexmath
   # The legacy LaTeX input preprocessing (Plurimath::Latex::Parser at the
   # pinned commit, see docs/parser-contract.adoc), step for step:
@@ -20,7 +18,7 @@ module Latexmath
   module Preprocessor
     TEXT_OPEN = /\\(?:mbox|text)\{/
     TEXT_OPEN_LENGTH = "\\mbox{".length
-    ENTITIES = HTMLEntities.new
+    ENTITIES = Entities
     DEF_MACRO = /\\def\s*\\([a-zA-Z@]+)\s*(?:\[\d\])?\s*\{/
     VERB = /\\verb\*?(?<delim>.)(?<body>.*?)\k<delim>/m
 

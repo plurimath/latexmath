@@ -18,6 +18,7 @@ module Latexmath
   autoload :Artifact, "latexmath/parser/artifact"
   autoload :Configuration, "latexmath/parser/configuration"
   autoload :Engine, "latexmath/parser/engine"
+  autoload :Entities, "latexmath/entities"
   autoload :Model, "latexmath/model"
   autoload :Native, "latexmath/native"
   autoload :Preprocessor, "latexmath/parser/preprocessor"
@@ -25,9 +26,6 @@ module Latexmath
   autoload :SourceMap, "latexmath/parser/source_map"
   autoload :Symbols, "latexmath/symbols"
   autoload :Unwrap, "latexmath/parser/unwrap"
-
-  @artifacts = nil
-  @artifacts_lock = Mutex.new
 
   class << self
     # Parses LaTeX math +input+ (a String, valid UTF-8 or convertible to it)
@@ -84,9 +82,18 @@ module Latexmath
     end
 
     def artifact_store
-      @artifacts_lock.synchronize do
-        @artifacts ||= Artifact.new(Configuration::DEFAULT_ARTIFACT_PATH,
-                                    Configuration::DEFAULT_BINDINGS_PATH)
+      state = ractor_state
+      state[:lock].synchronize do
+        state[:artifacts] ||= Artifact.new(Configuration::DEFAULT_ARTIFACT_PATH,
+                                           Configuration::DEFAULT_BINDINGS_PATH)
+      end
+    end
+
+    def ractor_state
+      if !defined?(Ractor) || Ractor.current == Ractor.main
+        @ractor_state ||= { lock: Mutex.new }
+      else
+        Ractor.current[:latexmath_state] ||= { lock: Mutex.new }
       end
     end
   end

@@ -13,9 +13,9 @@ module Latexmath
 
     ENGINES = %i[auto native ruby].freeze
 
-    ARTIFACT_DIR = File.expand_path("../../../artifacts", __dir__)
-    DEFAULT_ARTIFACT_PATH = File.join(ARTIFACT_DIR, "latex.json")
-    DEFAULT_BINDINGS_PATH = File.join(ARTIFACT_DIR, "latex.bindings.ruby.json")
+    ARTIFACT_DIR = File.expand_path("../../../artifacts", __dir__).freeze
+    DEFAULT_ARTIFACT_PATH = File.join(ARTIFACT_DIR, "latex.json").freeze
+    DEFAULT_BINDINGS_PATH = File.join(ARTIFACT_DIR, "latex.bindings.ruby.json").freeze
 
     # The capture under which the declared bindings carry the legacy tree.
     TREE_CAPTURE = :latex_tree
