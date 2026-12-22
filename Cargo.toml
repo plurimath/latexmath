@@ -8,7 +8,9 @@ lto = "off"
 codegen-units = 1
 debug = true
 
-# rb-sys is pinned to a git rev (daa12b65) that includes fixes not yet on
-# crates.io. magnus 0.9 is now on crates.io — no magnus patch is needed.
+# rb-sys is pinned to a git rev (abec4877) that includes fixes not yet on
+# crates.io — the arm-linux lld fix and the Ruby 4.1 rb_matchext_struct
+# opaque-list exclusion (#741). magnus 0.9 is now on crates.io — no
+# magnus patch is needed.
 [patch.crates-io]
-rb-sys = { git = "https://github.com/oxidize-rb/rb-sys.git", rev = "daa12b6521a0c442a705d7f9a929029119aab1d6" }
+rb-sys = { git = "https://github.com/oxidize-rb/rb-sys.git", rev = "abec487794e908039ccefb3744fcb8f464a0b67e" }

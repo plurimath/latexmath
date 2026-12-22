@@ -459,16 +459,16 @@ checksum = "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4"
 
 [[package]]
 name = "rb-sys"
-version = "0.9.126"
-source = "git+https://github.com/oxidize-rb/rb-sys.git?rev=daa12b6521a0c442a705d7f9a929029119aab1d6#daa12b6521a0c442a705d7f9a929029119aab1d6"
+version = "0.9.127"
+source = "git+https://github.com/oxidize-rb/rb-sys.git?rev=abec487794e908039ccefb3744fcb8f464a0b67e#abec487794e908039ccefb3744fcb8f464a0b67e"
 dependencies = [
  "rb-sys-build",
 ]
 
 [[package]]
 name = "rb-sys-build"
-version = "0.9.126"
-source = "git+https://github.com/oxidize-rb/rb-sys.git?rev=daa12b6521a0c442a705d7f9a929029119aab1d6#daa12b6521a0c442a705d7f9a929029119aab1d6"
+version = "0.9.127"
+source = "git+https://github.com/oxidize-rb/rb-sys.git?rev=abec487794e908039ccefb3744fcb8f464a0b67e#abec487794e908039ccefb3744fcb8f464a0b67e"
 dependencies = [
  "bindgen",
  "lazy_static",
