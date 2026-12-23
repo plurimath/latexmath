@@ -17,6 +17,7 @@ require_relative "version"
 module Latexmath
   autoload :Artifact, "latexmath/parser/artifact"
   autoload :Configuration, "latexmath/parser/configuration"
+  autoload :Context, "latexmath/context"
   autoload :Engine, "latexmath/parser/engine"
   autoload :Entities, "latexmath/entities"
   autoload :Model, "latexmath/model"
@@ -82,18 +83,9 @@ module Latexmath
     end
 
     def artifact_store
-      state = ractor_state
-      state[:lock].synchronize do
-        state[:artifacts] ||= Artifact.new(Configuration::DEFAULT_ARTIFACT_PATH,
-                                           Configuration::DEFAULT_BINDINGS_PATH)
-      end
-    end
-
-    def ractor_state
-      if !defined?(Ractor) || Ractor.current == Ractor.main
-        @ractor_state ||= { lock: Mutex.new }
-      else
-        Ractor.current[:latexmath_state] ||= { lock: Mutex.new }
+      Context.current.fetch(:artifacts) do
+        Artifact.new(Configuration::DEFAULT_ARTIFACT_PATH,
+                     Configuration::DEFAULT_BINDINGS_PATH)
       end
     end
   end

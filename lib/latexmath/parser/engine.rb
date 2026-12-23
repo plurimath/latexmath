@@ -4,20 +4,20 @@ module Latexmath
   # Runs the grammar on the pure-Ruby Parsanol engine with the legacy
   # grammar's settings (Parsanol's default, strict memo policy), maps
   # failures to Latexmath errors and records the engine that produced the
-  # result per thread. The native tier runs the latexmath-rs engine through
-  # its magnus extension (Latexmath::Native); RawParser drives both and
-  # reruns the Ruby engine when the native tier hits its recursion limit.
+  # result on the current Context. The native tier runs the latexmath-rs
+  # engine through its magnus extension (Latexmath::Native); RawParser
+  # drives both and reruns the Ruby engine when the native tier hits its
+  # recursion limit.
   #
   # Internal.
   module Engine
-    LAST_ENGINE_KEY = :latexmath_last_engine
     OPENING = ["(", "[", "{"].freeze
     CLOSING = [")", "]", "}"].freeze
 
     module_function
 
     def last_engine
-      Thread.current[LAST_ENGINE_KEY]
+      Latexmath::Context.current.last_engine
     end
 
     def native_available?
@@ -141,7 +141,7 @@ module Latexmath
     end
 
     def record(mode)
-      Thread.current[LAST_ENGINE_KEY] = mode
+      Latexmath::Context.current.last_engine = mode
     end
 
     private_class_method :in_source, :run_ruby, :parse_error

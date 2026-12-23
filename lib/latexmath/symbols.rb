@@ -47,16 +47,7 @@ module Latexmath
     end
 
     def table
-      state = ractor_state
-      state[:lock].synchronize { state[:table] ||= load_table(DATA_PATH) }
-    end
-
-    def ractor_state
-      if !defined?(Ractor) || Ractor.current == Ractor.main
-        @ractor_state ||= { lock: Mutex.new }
-      else
-        Ractor.current[:latexmath_symbols_state] ||= { lock: Mutex.new }
-      end
+      Context.current.fetch(:table) { load_table(DATA_PATH) }
     end
 
     def load_table(path)
@@ -75,6 +66,6 @@ module Latexmath
       raise ArtifactError, "symbol table #{path} cannot be loaded: #{e.class}: #{e.message}"
     end
 
-    private_class_method :table, :load_table, :ractor_state
+    private_class_method :table, :load_table
   end
 end

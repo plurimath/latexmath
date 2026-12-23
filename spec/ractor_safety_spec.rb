@@ -47,4 +47,18 @@ RSpec.describe "Ractor safety" do
     end
     expect(actual[7]).to eq(expected_symbol)
   end
+
+  it "scopes Context.with and restores the previous context" do
+    other = Latexmath::Context.new
+    scoped = Latexmath::Context.with(other) { Latexmath::Context.current }
+
+    expect([scoped, Latexmath::Context.current])
+      .to eq([other, Latexmath::Context.default])
+  end
+
+  it "keeps thread-local state to the Context's own scope" do
+    Latexmath.parse("x", engine: :ruby)
+
+    expect(Thread.current.keys.grep(/latexmath/)).to be_empty
+  end
 end

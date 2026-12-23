@@ -32,16 +32,7 @@ module Latexmath
 
     # The wrapper table of the bundled grammar.
     def wrappers
-      state = ractor_state
-      state[:lock].synchronize { state[:wrappers] ||= load(PATH).freeze }
-    end
-
-    def ractor_state
-      if !defined?(Ractor) || Ractor.current == Ractor.main
-        @ractor_state ||= { lock: Mutex.new }
-      else
-        Ractor.current[:latexmath_unwrap_state] ||= { lock: Mutex.new }
-      end
+      Latexmath::Context.current.fetch(:wrappers) { load(PATH).freeze }
     end
 
     def load(path)
@@ -92,6 +83,6 @@ module Latexmath
       end
     end
 
-    private_class_method :unwrap_hash, :part, :ractor_state
+    private_class_method :unwrap_hash, :part
   end
 end
