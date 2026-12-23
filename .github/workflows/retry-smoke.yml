@@ -1,0 +1,56 @@
+name: Retry cancelled release smoke tests
+
+# A smoke job can be cancelled before it ever runs when a hosted runner is
+# not assigned (2026-12-22: the macOS ARM64 smoke job sat queued for 40
+# minutes and was cancelled, which skipped the Release job). When the only
+# non-success jobs of a Release run are smoke jobs, re-run them
+# automatically (bounded: up to 3 attempts) instead of blocking the release
+# until someone retries by hand.
+on:
+  workflow_run:
+    workflows: ["Release"]
+    types: [completed]
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  retry-smoke:
+    if: >-
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.run_attempt < 3
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Re-run the failed or cancelled smoke jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          set -euo pipefail
+          jobs=$(gh api "repos/${REPO}/actions/runs/${RUN_ID}/jobs?per_page=100" --paginate \
+            --jq '.jobs[] | [.id, .name, .conclusion] | @tsv')
+          bad_smoke=$(printf '%s\n' "$jobs" | awk -F'\t' '
+            ($3 == "failure" || $3 == "cancelled" || $3 == "timed_out") && $2 ~ /^Smoke test/ { print $1 }
+          ')
+          other_bad=$(printf '%s\n' "$jobs" | awk -F'\t' '
+            ($3 == "failure" || $3 == "cancelled" || $3 == "timed_out") && $2 !~ /^Smoke test/ { print $2 }
+          ')
+          if [ -n "$other_bad" ]; then
+            echo "Not a smoke-only failure; leaving the run for a maintainer:"
+            printf '%s\n' "$other_bad"
+            exit 0
+          fi
+          if [ -z "$bad_smoke" ]; then
+            echo "No failed or cancelled smoke job; nothing to retry."
+            exit 0
+          fi
+          echo "Re-running failed/cancelled smoke jobs (attempt ${ATTEMPT}):"
+          printf '%s\n' "$bad_smoke" | while read -r job_id; do
+            echo "  job ${job_id}"
+            gh api -X POST "repos/${REPO}/actions/jobs/${job_id}/rerun" > /dev/null \
+              || echo "    rerun request for job ${job_id} was refused (it may already be queued)"
+          done
+          echo "Re-run requested; a re-run job includes the dependent Release job."
