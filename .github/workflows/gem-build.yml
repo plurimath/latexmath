@@ -5,6 +5,16 @@ on:
   workflow_dispatch:
   push:
     branches: [main, master, "cross-gem/*", "pkg/*"]
+  # Native-build preview: a PR that touches the native sources or the
+  # release workflow builds the same cross-platform gems and runs the same
+  # smoke tests as a release, before merge (the 0.12.38 native train failed
+  # on every platform from a workflow change that merged untested).
+  pull_request:
+    paths:
+      - "ext/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/**"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
