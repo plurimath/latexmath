@@ -59,6 +59,9 @@ jobs:
       - name: The model classes match the normalized grammar
         run: ruby scripts/generate_model.rb --check
 
+      - name: The entity tables match the HTMLEntities xhtml1 mapping
+        run: bundle exec ruby scripts/generate_entities.rb --check
+
       - name: Export and verify the model's LML documents
         run: bundle exec ruby scripts/verify_lml.rb
 
