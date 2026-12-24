@@ -6,7 +6,7 @@ require "lutaml/model"
 require "lutaml/model/lml"
 require "latexmath/model"
 
-abort "portable LML bundle API is unavailable in this lutaml-model" unless Lutaml::Model::Lml.respond_to?(:export_bundle)
+abort "portable LML bundle API is unavailable in this lutaml" unless Lutaml::Model::Lml.respond_to?(:export_bundle)
 abort "usage: ruby scripts/export_portable_models.rb OUTPUT" unless ARGV.length == 1
 
 # Make Ruby's implicit attribute mappings visible to foreign code generators

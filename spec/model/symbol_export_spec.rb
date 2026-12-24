@@ -27,7 +27,7 @@ RSpec.describe "MathSymbol value and kind" do
       entry = Latexmath::Symbols.lookup(spelling)
       expect(entry).not_to be_nil
       expect([symbol.value, symbol.kind]).to eq([entry.value, entry.kind])
-      # The symbol on its own: lutaml-model's to_json does not finish on the
+      # The symbol on its own: lutaml's to_json does not finish on the
       # recursive Document (the known 0.8.162 serializer issue).
       expect(symbol.to_json).to include(%("kind":"#{entry.kind}"))
       expect(Latexmath::Model::MathSymbol.from_json(symbol.to_json)).to eq(symbol)

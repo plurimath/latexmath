@@ -29,7 +29,7 @@
 # the declared model attributes. Each object is {node: <model class>,
 # fields: [...]} with its set fields in declaration order; nil fields are
 # left out. A walk of the built model through its declared attributes must
-# give the same value, or the run stops. lutaml-model serialization is never
+# give the same value, or the run stops. lutaml serialization is never
 # used. The producer block names the committed LML export (model/latex.lml.json).
 #
 # Values are written in the canonical tagged form of the testsuite's
