@@ -12,15 +12,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          repository: lutaml/lutaml-model
+          repository: lutaml/lutaml
           ref: fd2989fd8478b1ecb2508d98fa2d66792c09c72b
-          path: tmp/lutaml-model-candidate
+          path: tmp/lutaml-candidate
           persist-credentials: false
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.3'
           bundler-cache: true
-      - run: bundle exec ruby -I tmp/lutaml-model-candidate/lib scripts/export_portable_models.rb "$RUNNER_TEMP/latex.bundle.json"
+      - run: bundle exec ruby -I tmp/lutaml-candidate/lib scripts/export_portable_models.rb "$RUNNER_TEMP/latex.bundle.json"
       - uses: actions/upload-artifact@v4
         with:
           name: portable-model-bundle

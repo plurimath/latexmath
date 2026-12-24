@@ -31,7 +31,7 @@ gem "latexmath", "~> 1.0"
 
 Latexmath needs Ruby 3.2 or later. Its runtime dependencies are
 https://github.com/parsanol/parsanol-ruby[Parsanol],
-https://github.com/lutaml/lutaml-model[LutaML Model] and HTMLEntities. It
+https://github.com/lutaml/lutaml[LutaML Model] and HTMLEntities. It
 does not load Plurimath.
 
 == Usage
