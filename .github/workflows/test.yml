@@ -18,6 +18,11 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         ruby: ['3.2', '3.3', '3.4', '4.1']
+        # ruby/setup-ruby has no Ruby 4.1 build for the Windows runner yet
+        # (Unknown version 4.1 for ruby on windows-2025).
+        exclude:
+          - os: windows-latest
+            ruby: '4.1'
 
     steps:
       - uses: actions/checkout@v4
