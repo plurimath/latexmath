@@ -250,6 +250,10 @@ jobs:
         id: cross-gem
         with:
           platform: ${{ matrix.ruby-platform }}
+          # Ruby 4.1 joins this list (and stable-ruby-versions above) once
+          # rake-compiler-dock ships a 4.1.0 image: the 1.12.0 image bakes
+          # only 4.0.2, and the 1.13.0 line is pending Docker Hub's ruby:4.1
+          # (rake-compiler/rake-compiler-dock#222).
           ruby-versions: "3.2,3.3,3.4,4.0"
       # Every platform the matrix builds carries the magnus extension for
       # each supported Ruby (the logifos-ruby#20 guard, single-tier here:
