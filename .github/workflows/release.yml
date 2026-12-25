@@ -246,11 +246,21 @@ jobs:
         with:
           ruby-version: "3.4"
 
+      # The dock image and the cross ruby set are the ones gem-build.yml
+      # builds with (the parsanol-ruby#736 pattern: `tag` selects the
+      # 1.13-series image, RUBY_CC_VERSION names its cross rubies —
+      # 4.0.7/3.4.11/3.3.12/3.2.11; a `ruby-versions` list with no
+      # Gemfile.lock resolves the resolver's older default image). Ruby
+      # 4.1 joins the set once an rbsys/* image carries 4.1.0 final
+      # (rake-compiler-dock#222 / PR #226; oxidize-rb/actions#75) — in
+      # both workflows and stable-ruby-versions together.
       - uses: oxidize-rb/actions/cross-gem@v1.5.0
         id: cross-gem
+        env:
+          RUBY_CC_VERSION: "4.0.7:3.4.11:3.3.12:3.2.11"
         with:
           platform: ${{ matrix.ruby-platform }}
-          ruby-versions: "3.2,3.3,3.4,4.0"
+          tag: "docker-rake-compiler-dock-1.13"
       # Every platform the matrix builds carries the magnus extension for
       # each supported Ruby (the logifos-ruby#20 guard, single-tier here:
       # the pure-Ruby engine is the gem's own fallback).

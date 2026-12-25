@@ -61,11 +61,27 @@ jobs:
       # Pinned to the exact release: the floating major tag moves its
       # rake-compiler-dock image, and one runner/toolchain drift re-broke
       # every consumer's windows leg at once in the 2026-10 window.
+      #
+      # The dock image is selected explicitly (the parsanol-ruby#736
+      # pattern): no Gemfile.lock pins rb_sys here, so a `ruby-versions`
+      # list resolves the resolver's default image (rbsys/<platform>:
+      # 0.9.130 — dock 1.12, cross rubies 4.0.2/3.4.9/3.3.11/3.2.11). The
+      # 1.13-series image carries 4.0.7/3.4.11/3.3.12/3.2.11 — the set
+      # passed through RUBY_CC_VERSION, which rb-sys-dock reads directly.
+      #
+      # Ruby 4.1 stays out of the set on purpose: the published 1.13
+      # images carry 4.1.0-preview1/2 (rake-compiler-dock#222 — PR #226
+      # moves the image to 4.1.0 final; v1.13.0 is not released yet).
+      # Once an rbsys/* image carries 4.1.0 final, add `4.1.0:` here and
+      # in the sibling workflow, and 4.1 to stable-ruby-versions —
+      # together (oxidize-rb/actions#75 tracks the cross-gem side).
       - uses: oxidize-rb/actions/cross-gem@v1.5.0
         id: cross-gem
+        env:
+          RUBY_CC_VERSION: "4.0.7:3.4.11:3.3.12:3.2.11"
         with:
           platform: ${{ matrix.ruby-platform }}
-          ruby-versions: "3.2,3.3,3.4,4.0"
+          tag: "docker-rake-compiler-dock-1.13"
 
       # Every platform the matrix builds carries the magnus extension for
       # each supported Ruby (the logifos-ruby#20 guard, single-tier here:
