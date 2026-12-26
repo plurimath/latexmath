@@ -23,18 +23,16 @@ concurrency:
 # The cross-build image: the published rbsys/*:docker-rake-compiler-dock-1.13
 # images (2026-12-07) carry the 4.1.0-preview1 cross rubies (ABI 5), which
 # Ruby 4.1.0 final (ABI 8, the ABI preview2 declares too) would load silently
-# against a superseded ABI; rake-compiler-dock 1.13.0.rc2 carries the
-# preview2 cross rubies, and every 1.13.0.rc2-mri-<platform> base exists on
-# ghcr.io. rake-compiler/rake-compiler-dock#222 tracks the final-4.1 image
-# (v1.13.0): bump RB_SYS_DOCK_BASE to 1.13.0 once it ships and re-cut the
-# gems on the final toolchain. Each native job builds oxidize-rb/rb-sys's
+# against a superseded ABI; rake-compiler-dock v1.13.0 (2026-12-26) ships
+# the 4.1.0-final cross rubies, and every 1.13.0-mri-<platform> base exists
+# on ghcr.io. Each native job builds oxidize-rb/rb-sys's
 # image recipe at the pinned commit on that base
 # (actions/rb-sys-dock-image).
 #
 # The recipe installs the floating `stable` toolchain; pin the compiler the
 # shipped binaries are built with instead (bump deliberately, not passively).
 env:
-  RB_SYS_DOCK_BASE: "1.13.0.rc2"
+  RB_SYS_DOCK_BASE: "1.13.0"
   RB_SYS_DOCK_RECIPE_REV: "89f7dd964034567155c3dbf9a296402058659a1e"
   RB_SYS_DOCK_RUST_TOOLCHAIN: "1.100.1"
 
@@ -88,7 +86,7 @@ jobs:
 
       # The dock runs `bundle install` against this Gemfile before the cross
       # build, which resolves the gemspec's runtime dependencies (lutaml and,
-      # through it, parsanol) as well. The rc2 image's host Ruby is 4.1.0,
+      # through it, parsanol) as well. The image's host Ruby is 4.1.0,
       # for which neither publishes a prebuilt platform gem yet, so bundler
       # compiles their Rust extensions from source — and in the cross-build
       # environment rb-sys targets the cross rubies, where the 32-bit arm
@@ -111,7 +109,7 @@ jobs:
 
       # The cross ruby set: 4.1.0 on every platform except mingw-ucrt.
       # Ruby 4.1 makes rb_len_t 64-bit on 64-bit Windows (NEWS Feature
-      # #22400), so the rc2 dock builds the mingw cross rubies with
+      # #22400), so the dock builds the mingw cross rubies with
       # SIZEOF_RB_LEN_T=8; magnus (0.9.x) passes c_long (32-bit there) for
       # every length argument and does not compile against that ABI. The
       # Windows platform gems keep the 3.2-4.0 binaries and Ruby 4.1 on
