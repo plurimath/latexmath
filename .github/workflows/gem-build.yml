@@ -20,21 +20,19 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-# The cross-build image: the published rbsys/*:docker-rake-compiler-dock-1.13
-# images (2026-12-07) carry the 4.1.0-preview1 cross rubies (ABI 5), which
-# Ruby 4.1.0 final (ABI 8, the ABI preview2 declares too) would load silently
-# against a superseded ABI; rake-compiler-dock 1.13.0.rc2 carries the
-# preview2 cross rubies, and every 1.13.0.rc2-mri-<platform> base exists on
-# ghcr.io. rake-compiler/rake-compiler-dock#222 tracks the final-4.1 image
-# (v1.13.0): bump RB_SYS_DOCK_BASE to 1.13.0 once it ships and re-cut the
-# gems on the final toolchain. Each native job builds oxidize-rb/rb-sys's
-# image recipe at the pinned commit on that base
+# The cross-build image: rake-compiler-dock 1.13.0 (2026-12-26) is the stable
+# line that cross-compiles Ruby 4.1.0 final: its images carry the 4.1.0 (ABI 8)
+# cross rubies next to 4.0.7 / 3.4.11 / 3.3.12 / 3.2.11, and every
+# 1.13.0-mri-<platform> base is on ghcr.io. The published rbsys/* images are
+# still built from the 1.12 line (rb_sys 0.9.130 pins rake-compiler-dock
+# 1.12.0, whose 4.1 is preview1 ABI 5), so each native job builds
+# oxidize-rb/rb-sys's image recipe at the pinned commit on the 1.13.0 base
 # (actions/rb-sys-dock-image).
 #
 # The recipe installs the floating `stable` toolchain; pin the compiler the
 # shipped binaries are built with instead (bump deliberately, not passively).
 env:
-  RB_SYS_DOCK_BASE: "1.13.0.rc2"
+  RB_SYS_DOCK_BASE: "1.13.0"
   RB_SYS_DOCK_RECIPE_REV: "89f7dd964034567155c3dbf9a296402058659a1e"
   RB_SYS_DOCK_RUST_TOOLCHAIN: "1.100.1"
 

@@ -91,6 +91,9 @@ runs:
         # symbols stayed undefined in the arm64 bundle (dyld: "missing
         # symbol called" on first use). Give the wrappers a shebang and put
         # osxcross on the image PATH.
+        # rake-compiler-dock 1.13.0 ships those shebangs itself (#223), so on
+        # that base only the PATH export is load-bearing; the loop stays as a
+        # guard for older bases.
         printf 'FROM %s\nENV PATH="/opt/osxcross/target/bin:$PATH"\nRUN for f in /opt/osxcross/target/bin/*; do if grep -Iq "" "$f" 2>/dev/null && ! head -n 1 "$f" | grep -q "^#!"; then sed -i "1i #!/bin/sh" "$f"; fi; done\n' "$recipe_image" \
           | docker build --platform linux/amd64 -t "$image" -
 
