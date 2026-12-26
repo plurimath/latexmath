@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        ruby: ['3.2', '3.3', '3.4', '4.1']
+        ruby: ['3.2', '3.3', '3.4', '4.1', "ruby-head"]
         # ruby/setup-ruby has no Ruby 4.1 build for the Windows runner yet
         # (Unknown version 4.1 for ruby on windows-2025).
         exclude:
@@ -78,6 +78,8 @@ jobs:
     # ubuntu-22.04: the rb-sys bindgen of the Ruby 3.2 headers needs the
     # older libclang (the parsanol-ruby CI matrix's runner).
     runs-on: ubuntu-22.04
+    # ruby-head is the canary leg (#119): informational.
+    continue-on-error: ${{ matrix.ruby == 'ruby-head' }}
     strategy:
       fail-fast: false
       matrix:
