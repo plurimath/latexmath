@@ -20,6 +20,24 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# The cross-build image: the published rbsys/*:docker-rake-compiler-dock-1.13
+# images (2026-12-07) carry the 4.1.0-preview1 cross rubies (ABI 5), which
+# Ruby 4.1.0 final (ABI 8, the ABI preview2 declares too) would load silently
+# against a superseded ABI; rake-compiler-dock 1.13.0.rc2 carries the
+# preview2 cross rubies, and every 1.13.0.rc2-mri-<platform> base exists on
+# ghcr.io. rake-compiler/rake-compiler-dock#222 tracks the final-4.1 image
+# (v1.13.0): bump RB_SYS_DOCK_BASE to 1.13.0 once it ships and re-cut the
+# gems on the final toolchain. Each native job builds oxidize-rb/rb-sys's
+# image recipe at the pinned commit on that base
+# (actions/rb-sys-dock-image).
+#
+# The recipe installs the floating `stable` toolchain; pin the compiler the
+# shipped binaries are built with instead (bump deliberately, not passively).
+env:
+  RB_SYS_DOCK_BASE: "1.13.0.rc2"
+  RB_SYS_DOCK_RECIPE_REV: "89f7dd964034567155c3dbf9a296402058659a1e"
+  RB_SYS_DOCK_RUST_TOOLCHAIN: "1.100.1"
+
 jobs:
   ci-data:
     runs-on: ubuntu-22.04
@@ -41,7 +59,7 @@ jobs:
           supported-ruby-platforms: |
             exclude: [x64-mingw32]
           stable-ruby-versions: |
-            only: [3.2, 3.3, 3.4, 4.0]
+            only: [3.2, 3.3, 3.4, 4.0, 4.1]
 
   native:
     name: Build native gems
@@ -58,14 +76,48 @@ jobs:
         with:
           ruby-version: "3.4"
 
+      # Build the Ruby 4.1-capable dock image for this platform (the
+      # workflow-level RB_SYS_DOCK_* comment) and point rb-sys-dock at it
+      # through RCD_IMAGE.
+      - uses: ./.github/actions/rb-sys-dock-image
+        with:
+          platform: ${{ matrix.ruby-platform }}
+          base: ${{ env.RB_SYS_DOCK_BASE }}
+          recipe-rev: ${{ env.RB_SYS_DOCK_RECIPE_REV }}
+          rust-toolchain: ${{ env.RB_SYS_DOCK_RUST_TOOLCHAIN }}
+
+      # The cross ruby set: 4.1.0 on every platform except mingw-ucrt.
+      # Ruby 4.1 makes rb_len_t 64-bit on 64-bit Windows (NEWS Feature
+      # #22400), so the rc2 dock builds the mingw cross rubies with
+      # SIZEOF_RB_LEN_T=8; magnus (0.9.x) passes c_long (32-bit there) for
+      # every length argument and does not compile against that ABI. The
+      # Windows platform gems keep the 3.2-4.0 binaries and Ruby 4.1 on
+      # Windows runs the pure-Ruby engine. Restore 4.1.0 for mingw once
+      # magnus carries rb_len_t.
+      - name: Name the cross ruby set for this platform
+        id: rubies
+        env:
+          PLATFORM: ${{ matrix.ruby-platform }}
+        run: |
+          if [[ "$PLATFORM" == *mingw* ]]; then
+            echo "ruby_cc_version=4.0.7:3.4.11:3.3.12:3.2.11" >> "$GITHUB_OUTPUT"
+          else
+            echo "ruby_cc_version=4.1.0:4.0.7:3.4.11:3.3.12:3.2.11" >> "$GITHUB_OUTPUT"
+          fi
+
       # Pinned to the exact release: the floating major tag moves its
       # rake-compiler-dock image, and one runner/toolchain drift re-broke
       # every consumer's windows leg at once in the 2026-10 window.
+      # Pass the ruby set via RUBY_CC_VERSION, which rb-sys-dock reads
+      # directly when --ruby-versions is omitted (the resolver would consult
+      # the rake-compiler-dock map pinned by the installed rb_sys 0.9.130,
+      # whose 1.12.0 dock has no 4.1).
       - uses: oxidize-rb/actions/cross-gem@v1.5.0
         id: cross-gem
+        env:
+          RUBY_CC_VERSION: ${{ steps.rubies.outputs.ruby_cc_version }}
         with:
           platform: ${{ matrix.ruby-platform }}
-          ruby-versions: "3.2,3.3,3.4,4.0"
 
       # Every platform the matrix builds carries the magnus extension for
       # each supported Ruby (the logifos-ruby#20 guard, single-tier here:
@@ -79,17 +131,23 @@ jobs:
           path: ${{ steps.cross-gem.outputs.gem-path }}
           if-no-files-found: error
 
-  # Smoke test Linux x86_64 gem
+  # Smoke test Linux x86_64 gem (the 4.1 leg proves the prebuilt gem's 4.1
+  # cdylib actually loads: test_installed_gem.rb aborts unless the native
+  # engine ran)
   smoke-linux:
-    name: Smoke test Linux x86_64
+    name: Smoke test Linux x86_64 (${{ matrix.ruby-version }})
     needs: native
     runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby-version: ["3.4", "4.1"]
     steps:
       - uses: actions/checkout@v4
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.4"
+          ruby-version: ${{ matrix.ruby-version }}
 
       - uses: actions/download-artifact@v4
         with:
@@ -101,17 +159,21 @@ jobs:
           gem install pkg/latexmath-*.gem --verbose
           ruby .github/scripts/test_installed_gem.rb
 
-  # Smoke test Linux ARM64 gem
+  # Smoke test Linux ARM64 gem (4.1 leg: see smoke-linux)
   smoke-linux-arm:
-    name: Smoke test Linux ARM64
+    name: Smoke test Linux ARM64 (${{ matrix.ruby-version }})
     needs: native
     runs-on: ubuntu-22.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby-version: ["3.4", "4.1"]
     steps:
       - uses: actions/checkout@v4
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.4"
+          ruby-version: ${{ matrix.ruby-version }}
 
       - uses: actions/download-artifact@v4
         with:
@@ -123,17 +185,21 @@ jobs:
           gem install pkg/latexmath-*.gem --verbose
           ruby .github/scripts/test_installed_gem.rb
 
-  # Smoke test macOS Apple Silicon gem
+  # Smoke test macOS Apple Silicon gem (4.1 leg: see smoke-linux)
   smoke-macos-arm:
-    name: Smoke test macOS ARM64
+    name: Smoke test macOS ARM64 (${{ matrix.ruby-version }})
     needs: native
     runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby-version: ["3.4", "4.1"]
     steps:
       - uses: actions/checkout@v4
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.4"
+          ruby-version: ${{ matrix.ruby-version }}
 
       - uses: actions/download-artifact@v4
         with:
@@ -145,17 +211,21 @@ jobs:
           gem install pkg/latexmath-*.gem --verbose
           ruby .github/scripts/test_installed_gem.rb
 
-  # Smoke test macOS Intel gem
+  # Smoke test macOS Intel gem (4.1 leg: see smoke-linux)
   smoke-macos-intel:
-    name: Smoke test macOS x86_64
+    name: Smoke test macOS x86_64 (${{ matrix.ruby-version }})
     needs: native
     runs-on: macos-15-intel
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby-version: ["3.4", "4.1"]
     steps:
       - uses: actions/checkout@v4
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.4"
+          ruby-version: ${{ matrix.ruby-version }}
 
       - uses: actions/download-artifact@v4
         with:
