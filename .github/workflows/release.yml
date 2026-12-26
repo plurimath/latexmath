@@ -274,6 +274,29 @@ jobs:
           recipe-rev: ${{ env.RB_SYS_DOCK_RECIPE_REV }}
           rust-toolchain: ${{ env.RB_SYS_DOCK_RUST_TOOLCHAIN }}
 
+      # The dock runs `bundle install` against this Gemfile before the cross
+      # build, which resolves the gemspec's runtime dependencies (lutaml and,
+      # through it, parsanol) as well. The rc2 image's host Ruby is 4.1.0,
+      # for which neither publishes a prebuilt platform gem yet, so bundler
+      # compiles their Rust extensions from source — and in the cross-build
+      # environment rb-sys targets the cross rubies, where the 32-bit arm
+      # and musl builds fail its `sizeof(long) == 8` asserts (the latexmath
+      # arm-linux-musl leg). The cross build itself needs only rake,
+      # rake-compiler, rb_sys and the Rakefile's load-time gems (rspec,
+      # through rspec/core/rake_task), none of which compiles a native
+      # extension: give the dock a build-only Gemfile.
+      - name: Use the build-only Gemfile for the cross-gem bundle
+        run: |
+          cat > Gemfile <<'GEMFILE'
+          source "https://rubygems.org"
+
+          gem "rake"
+          gem "rake-compiler"
+          gem "rb_sys"
+          gem "rspec"
+          GEMFILE
+          rm -f Gemfile.lock
+
       # The cross ruby set: 4.1.0 on every platform except mingw-ucrt.
       # Ruby 4.1 makes rb_len_t 64-bit on 64-bit Windows (NEWS Feature
       # #22400), so the rc2 dock builds the mingw cross rubies with
