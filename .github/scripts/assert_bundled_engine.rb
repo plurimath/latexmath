@@ -9,11 +9,18 @@
 
 require "rubygems/package"
 
-RUBY_VERSIONS = %w[3.2 3.3 3.4 4.0].freeze
+RUBY_VERSIONS = %w[3.2 3.3 3.4 4.0 4.1].freeze
 ENGINELESS = %w[ruby x64-mingw32].freeze
 # Windows ARM64 has no Ruby 3.2 or 3.3 build: rake-compiler finds no rbconfig
 # for them and builds the extension for 3.4 and 4.0 alone.
-EXTENSION_VERSIONS = { "aarch64-mingw-ucrt" => %w[3.4 4.0] }.freeze
+# The mingw gems
+# carry no Ruby 4.1 binary: Ruby 4.1 makes rb_len_t 64-bit on 64-bit Windows
+# (NEWS Feature #22400) and magnus 0.9 does not compile against that ABI —
+# Ruby 4.1 on Windows runs the pure-Ruby engine.
+EXTENSION_VERSIONS = {
+  "aarch64-mingw-ucrt" => %w[3.4 4.0],
+  "x64-mingw-ucrt" => %w[3.2 3.3 3.4 4.0],
+}.freeze
 # The extension takes the Ruby build's DLEXT (so on Linux and mingw, bundle
 # on darwin).
 EXTENSION = {
