@@ -13,6 +13,8 @@ jobs:
   build:
     name: Parser and model specs on ${{ matrix.os }} ruby ${{ matrix.ruby }}
     runs-on: ${{ matrix.os }}
+    # ruby-head is the canary leg (#119): informational.
+    continue-on-error: ${{ matrix.ruby == 'ruby-head' }}
     strategy:
       fail-fast: false
       matrix:

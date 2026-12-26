@@ -1,6 +1,11 @@
 [workspace]
 resolver = "2"
 members = ["ext/latexmath_native"]
+# Gems installed into the checkout (vendor/bundle) that carry Rust
+# extensions (lutaml, parsanol, ...) build as standalone packages: without
+# this, cargo walks up from the gem's ext dir and finds this workspace
+# ("current package believes it is in a workspace when it is not").
+exclude = ["vendor"]
 
 [profile.release]
 opt-level = 3
