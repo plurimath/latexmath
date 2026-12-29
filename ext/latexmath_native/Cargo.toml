@@ -18,7 +18,7 @@ crate-type = ["cdylib"]
 rb-sys = { version = "0.9.124", features = ["global-allocator"] }
 
 # magnus for Ruby bindings
-magnus = { version = "0.9" }
+magnus = { version = "0.9.5" }
 
 # The engine with its magnus bindings, pinned to the engine revision the
 # gem ships; bumped with the engine's release train so platform gems stay
