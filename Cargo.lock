@@ -252,7 +252,7 @@ dependencies = [
 [[package]]
 name = "latexmath"
 version = "0.1.1"
-source = "git+https://github.com/plurimath/latexmath-rs?rev=1ae46f5c4619ec809ef04c3548753e7418a12b8a#1ae46f5c4619ec809ef04c3548753e7418a12b8a"
+source = "git+https://github.com/plurimath/latexmath-rs?rev=7cc1586353a914d5dafdb4c0b98f6b5b456128de#7cc1586353a914d5dafdb4c0b98f6b5b456128de"
 dependencies = [
  "lutaml-rs",
  "magnus",
