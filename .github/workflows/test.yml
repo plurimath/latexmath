@@ -85,7 +85,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby: ['3.2', '3.3', '3.4']
+        ruby: ['3.2', '3.3', '3.4', '4.1']
     env:
       # Parsanol ships a precompiled native extension for x86_64 Linux;
       # fail instead of skipping the native-engine examples if it is missing.
@@ -175,7 +175,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby: ['3.2', '3.4']
+        ruby: ['3.2', '3.4', '4.1']
 
     steps:
       - uses: actions/checkout@v4
@@ -221,7 +221,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby: ['3.2', '3.3', '3.4']
+        ruby: ['3.2', '3.3', '3.4', '4.1']
 
     steps:
       - uses: actions/checkout@v4
