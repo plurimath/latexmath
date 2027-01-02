@@ -84,7 +84,7 @@ jobs:
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.4"
+          ruby-version: "4.1"
 
       - name: Install gem-release
         run: gem install gem-release
@@ -260,7 +260,7 @@ jobs:
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.4"
+          ruby-version: "4.1"
 
       # Build the Ruby 4.1-capable dock image for this platform (the
       # workflow-level RB_SYS_DOCK_* comment) and point rb-sys-dock at it
@@ -353,7 +353,7 @@ jobs:
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.4"
+          ruby-version: "4.1"
 
       - name: Build lib-only platform stub
         run: |
@@ -471,7 +471,8 @@ jobs:
           gem install pkg/latexmath-*.gem --verbose
           ruby .github/scripts/test_installed_gem.rb
 
-  # Smoke test Windows x64 gem
+  # Smoke test Windows x64 gem (3.4 only: ruby/setup-ruby ships no Windows
+  # 4.1 build yet, and the mingw gems carry no 4.1 binary)
   smoke-windows:
     name: Smoke test Windows x64
     needs: build
@@ -530,7 +531,7 @@ jobs:
 
       - uses: oxidize-rb/actions/setup-ruby-and-rust@v1
         with:
-          ruby-version: "3.4"
+          ruby-version: "4.1"
           bundler-cache: true
           cargo-cache: true
           cache-version: v2 # rs#305: stale ext caches masked real failures
